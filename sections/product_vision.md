@@ -1,0 +1,3 @@
+**"Turn reading into a shared adventure people play together, so no reader reads alone and no reading habit fades."**
+
+**Extended version:** For people who live reading as a lifestyle, ReadChamp! is where reading stays exciting book after book. Every book becomes a challenge to take on with others, every club becomes a team moving forward page by page, and every day of reading counts as visible progress worth celebrating. We see a future where dedicated readers grow their habit inside a community that keeps them motivated, accountable and coming back.
