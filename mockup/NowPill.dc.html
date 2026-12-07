@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Now reading pill</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 72px; box-sizing: border-box; padding: 6px 12px 10px; font-family: Figtree, system-ui, sans-serif">
+  <div style="height: 56px; border-radius: 28px; background: #1F1B2D; color: #FBF7F0; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 8px; box-shadow: 0 10px 24px rgba(31, 27, 45, 0.28)">
+    <a href="Timer.dc.html" aria-label="Open reading timer" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: #FBF7F0; text-decoration: none">
+      <dc-import name="Cover" t="Letters to a Quiet Harbour" a="Maya Ellison" bg="#EBC1B0" fg="#4A1E22" ac="#C24A1A" m="wave" w="28" hint-size="28px,42px"></dc-import>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Letters to a Quiet Harbour</span>
+        <span style="font-size: 12px; color: #CFC8DA; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F08A4B"></span>{{label}} · {{time}}</span>
+      </span>
+    </a>
+    <button type="button" aria-label="{{btnLabel}}" onClick="{{toggle}}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #E8692F; color: #1F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none">
+      <sc-if value="{{running}}" hint-placeholder-val="{{ true }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#1F1B2D"></rect><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#1F1B2D"></rect></svg>
+      </sc-if>
+      <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z" fill="#1F1B2D"></path></svg>
+      </sc-if>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":72}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { s: 724, paused: false };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (!this.state.paused) this.setState({ s: this.state.s + 1 });
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const s = this.state.s;
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    const paused = this.state.paused;
+    return {
+      time: mm + ':' + ss,
+      running: !paused,
+      paused,
+      label: paused ? 'Paused' : 'Reading',
+      btnLabel: paused ? 'Resume timer' : 'Pause timer',
+      toggle: () => this.setState({ paused: !this.state.paused })
+    };
+  }
+}
+</script>
+</body>
+</html>

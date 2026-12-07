@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create a challenge group</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F0; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; padding: 54px 20px 34px">
+  <div style="height: 56px; display: flex; align-items: center; gap: 8px">
+    <a href="Compete.dc.html" aria-label="Cancel" style="width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1F1B2D">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">New challenge group</h1>
+  </div>
+  <label for="gname" style="margin-top: 18px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Name</label>
+  <input id="gname" type="text" value="{{name}}" onChange="{{setName}}" style="margin-top: 8px; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 1px solid #E2D9CB; background: #FFFFFF; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; color: #1F1B2D; outline-color: #E8692F">
+  <div style="margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Compete on</div>
+  <div role="radiogroup" aria-label="Metric" style="margin-top: 8px; padding: 4px; border-radius: 14px; background: #F1EADF; display: flex">
+    <sc-for list="{{metrics}}" as="m" hint-placeholder-count="3">
+      <button type="button" role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="flex: 1; height: 40px; border: 0; border-radius: 11px; background: {{m.bg}}; box-shadow: {{m.shadow}}; color: {{m.color}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{m.label}}</button>
+    </sc-for>
+  </div>
+  <div style="margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Duration</div>
+  <div role="radiogroup" aria-label="Duration" style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap">
+    <sc-for list="{{durations}}" as="d" hint-placeholder-count="4">
+      <button type="button" role="radio" aria-checked="{{d.sel}}" onClick="{{d.pick}}" style="height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid {{d.border}}; background: {{d.bg}}; color: {{d.color}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{d.label}}</button>
+    </sc-for>
+  </div>
+  <div style="margin-top: 22px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Invite friends</div>
+  <div style="margin-top: 8px; padding: 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #ECE5DA; display: flex; gap: 16px; align-items: center">
+    <div role="img" aria-label="QR code to join the group" style="width: 112px; height: 112px; flex: none; padding: 6px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1px solid #ECE5DA; display: grid; grid-template-columns: repeat(21, minmax(0, 1fr))">
+      <sc-for list="{{qr}}" as="c" hint-placeholder-count="441">
+        <span style="background: {{c}}"></span>
+      </sc-for>
+    </div>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 14px; color: #5E5868">Scan the code or share the link</div>
+      <div style="margin-top: 4px; font-weight: 700; font-size: 15px">bookchamp.app/j/7KQ2</div>
+      <button type="button" onClick="{{copy}}" style="margin-top: 10px; height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #E2D9CB; background: #FBF7F0; color: #1F1B2D; font-family: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>
+        {{copyLabel}}
+      </button>
+    </div>
+  </div>
+  <div style="flex: 1"></div>
+  <a href="GroupDetail.dc.html" style="height: 60px; border-radius: 30px; background: #C24A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-decoration: none">Create group</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { name: 'January Kick-off', metric: 'minutes', dur: '1m', copied: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const metrics = [
+      { id: 'minutes', label: 'Minutes' },
+      { id: 'pages', label: 'Pages' },
+      { id: 'books', label: 'Books' }
+    ].map((m) => {
+      const on = m.id === st.metric;
+      return { ...m, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(31,27,45,0.1)' : 'none', color: on ? '#1F1B2D' : '#5E5868', pick: () => this.setState({ metric: m.id }) };
+    });
+    const durations = [
+      { id: '1w', label: '1 week' },
+      { id: '2w', label: '2 weeks' },
+      { id: '1m', label: '1 month' },
+      { id: 'c', label: 'Custom' }
+    ].map((d) => {
+      const on = d.id === st.dur;
+      return { ...d, sel: on ? 'true' : 'false', bg: on ? '#1F1B2D' : '#FFFFFF', color: on ? '#FFFFFF' : '#1F1B2D', border: on ? '#1F1B2D' : '#E2D9CB', pick: () => this.setState({ dur: d.id }) };
+    });
+    const qr = [];
+    const finder = (x, y) => {
+      const spots = [[0, 0], [14, 0], [0, 14]];
+      for (const [ox, oy] of spots) {
+        const fx = x - ox;
+        const fy = y - oy;
+        if (fx >= -1 && fx <= 7 && fy >= -1 && fy <= 7) {
+          if (fx < 0 || fy < 0 || fx > 6 || fy > 6) return 0;
+          return (fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4)) ? 1 : 0;
+        }
+      }
+      return -1;
+    };
+    for (let y = 0; y < 21; y++) {
+      for (let x = 0; x < 21; x++) {
+        const f = finder(x, y);
+        const on = f === -1 ? ((x * 7 + y * 13 + x * y * 3) % 5 < 2) : f === 1;
+        qr.push(on ? '#1F1B2D' : 'transparent');
+      }
+    }
+    return {
+      name: st.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      metrics,
+      durations,
+      qr,
+      copyLabel: st.copied ? 'Copied' : 'Copy link',
+      copy: () => this.setState({ copied: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

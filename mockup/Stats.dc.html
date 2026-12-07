@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Streak and stats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F0; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; padding-top: 54px">
+  <div style="height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 8px">
+    <a href="Main.dc.html" aria-label="Back to Home" style="width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1F1B2D">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">Streak and stats</h1>
+  </div>
+  <div style="flex: 1; overflow: auto; padding: 10px 20px 30px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="padding: 14px 16px; border-radius: 18px; background: #FCE7DA; display: flex; align-items: center; gap: 12px">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.1 2-5.2 3.6-7 .4 1.8 1.4 3 2.6 3.6C11 7.6 12.4 5 15 3c-.3 3 1 4.6 2.4 6.3 1 1.3 1.6 2.7 1.6 4.6 0 4-3.1 7.1-7 7.1z" fill="#E8692F"></path></svg>
+        <div><div style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1">12 days</div><div style="margin-top: 2px; font-size: 13px; color: #8A3412; font-weight: 700">Current streak</div></div>
+      </div>
+      <div style="padding: 14px 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE5DA; display: flex; align-items: center; gap: 12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B88A1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"></path></svg>
+        <div><div style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1">31 days</div><div style="margin-top: 2px; font-size: 13px; color: #5E5868; font-weight: 700">Best · March</div></div>
+      </div>
+    </div>
+    <section aria-label="Reading calendar" style="margin-top: 12px; padding: 14px 14px 16px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE5DA">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <button type="button" onClick="{{prev}}" aria-label="Previous month" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F6F1E9; color: {{prevInk}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        </button>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600">{{monthLabel}}</h2>
+        <button type="button" onClick="{{next}}" aria-label="Next month" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F6F1E9; color: {{nextInk}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+      <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 12px; font-weight: 800; color: #5E5868">
+        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+      </div>
+      <div style="margin-top: 6px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <span title="{{c.tip}}" style="height: 38px; display: flex; align-items: center; justify-content: center">
+            <span style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: {{c.bg}}; border: {{c.border}}; color: {{c.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: {{c.weight}}">{{c.d}}</span>
+          </span>
+        </sc-for>
+      </div>
+      <div style="margin-top: 10px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 12px; color: #5E5868">
+        Less
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #F1EADF"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #FBD9C4"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #F4A577"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #E8692F"></span>
+        More
+      </div>
+    </section>
+    <div role="tablist" aria-label="Period" style="margin-top: 16px; padding: 4px; border-radius: 14px; background: #F1EADF; display: flex">
+      <sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{p.sel}}" onClick="{{p.pick}}" style="flex: 1; height: 38px; border: 0; border-radius: 11px; background: {{p.bg}}; box-shadow: {{p.shadow}}; color: {{p.color}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{p.label}}</button>
+      </sc-for>
+    </div>
+    <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+        <div style="padding: 14px 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE5DA">
+          <div style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 700">{{t.v}}</div>
+          <div style="font-size: 13px; color: #5E5868">{{t.l}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { month: 'dec', period: 'week' };
+  }
+  renderVals() {
+    const months = {
+      nov: { label: 'November 2026', offset: 6, days: 30, mins: [22, 35, 0, 41, 18, 25, 30, 0, 12, 45, 38, 20, 0, 55, 33, 28, 40, 0, 15, 22, 61, 0, 0, 37, 42, 25, 31, 48, 26, 32], today: 0 },
+      dec: { label: 'December 2026', offset: 1, days: 31, mins: [45, 32, 60, 28, 51, 18], today: 6 }
+    };
+    const m = months[this.state.month];
+    const cells = [];
+    for (let i = 0; i < m.offset; i++) cells.push({ d: '', bg: 'transparent', border: '0', ink: '#1F1B2D', weight: 500, tip: '' });
+    for (let d = 1; d <= m.days; d++) {
+      const v = m.mins[d - 1];
+      const future = v === undefined;
+      let bg = '#F1EADF';
+      if (!future && v > 0) bg = v < 20 ? '#FBD9C4' : v < 40 ? '#F4A577' : '#E8692F';
+      if (future) bg = 'transparent';
+      const isToday = d === m.today;
+      cells.push({
+        d,
+        bg,
+        border: isToday ? '2px solid #1F1B2D' : '0',
+        ink: future ? '#9C95A6' : '#1F1B2D',
+        weight: isToday ? 800 : 600,
+        tip: future ? '' : d + ' ' + m.label.split(' ')[0] + ': ' + v + ' min'
+      });
+    }
+    const data = {
+      week: [['266', 'minutes'], ['248', 'pages'], ['1', 'book finished'], ['38 min', 'average per day']],
+      month: [['234', 'minutes so far'], ['214', 'pages'], ['1', 'book finished'], ['39 min', 'average per day']],
+      year: [['9,840', 'minutes'], ['11,200', 'pages'], ['38', 'books finished'], ['29 min', 'average per day']]
+    };
+    const periods = [
+      { id: 'week', label: 'Week' },
+      { id: 'month', label: 'Month' },
+      { id: 'year', label: 'Year' }
+    ].map((p) => {
+      const on = p.id === this.state.period;
+      return { ...p, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(31,27,45,0.1)' : 'none', color: on ? '#1F1B2D' : '#5E5868', pick: () => this.setState({ period: p.id }) };
+    });
+    const isDec = this.state.month === 'dec';
+    return {
+      cells,
+      monthLabel: m.label,
+      prevInk: isDec ? '#1F1B2D' : '#B5AEA3',
+      nextInk: isDec ? '#B5AEA3' : '#1F1B2D',
+      prev: () => this.setState({ month: 'nov' }),
+      next: () => this.setState({ month: 'dec' }),
+      periods,
+      tiles: data[this.state.period].map(([v, l]) => ({ v, l }))
+    };
+  }
+}
+</script>
+</body>
+</html>

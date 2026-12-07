@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New language goal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #8F8A96; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden">
+  <a href="Languages.dc.html" aria-label="Close" style="position: absolute; left: 0; top: 0; right: 0; height: 160px"></a>
+  <section aria-labelledby="lg-title" style="position: absolute; left: 0; right: 0; bottom: 0; height: 690px; box-sizing: border-box; background: #FBF7F0; border-radius: 28px 28px 0 0; padding: 12px 22px 34px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D9D1C4"></div>
+    <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between">
+      <h1 id="lg-title" style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">New language goal</h1>
+      <a href="Languages.dc.html" aria-label="Close" style="width: 40px; height: 40px; border-radius: 50%; background: #F1EADF; color: #1F1B2D; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </a>
+    </div>
+    <div style="margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Language</div>
+    <div role="radiogroup" aria-label="Language" style="margin-top: 8px; display: flex; gap: 8px">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{l.sel}}" onClick="{{l.pick}}" style="flex: 1; height: 48px; border-radius: 16px; border: 2px solid {{l.ring}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 15px; font-weight: 700; color: #1F1B2D; cursor: pointer">
+          <sc-if value="{{l.gb}}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="15" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#1F3E8F"></rect><path d="M0 0L30 20M30 0L0 20" stroke="#FFFFFF" stroke-width="4"></path><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"></path><rect x="12" width="6" height="20" fill="#FFFFFF"></rect><rect y="7" width="30" height="6" fill="#FFFFFF"></rect><rect x="13.3" width="3.4" height="20" fill="#C8102E"></rect><rect y="8.3" width="30" height="3.4" fill="#C8102E"></rect></svg>
+          </sc-if>
+          <sc-if value="{{l.fr}}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="15" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#1F4BA5"></rect><rect x="10" width="10" height="20" fill="#FFFFFF"></rect><rect x="20" width="10" height="20" fill="#D7263D"></rect><rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="#E2D9CB"></rect></svg>
+          </sc-if>
+          <sc-if value="{{l.es}}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="15" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#C8102E"></rect><rect y="5" width="30" height="10" fill="#F4C300"></rect></svg>
+          </sc-if>
+          {{l.name}}
+        </button>
+      </sc-for>
+    </div>
+    <div style="margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Measure</div>
+    <div role="radiogroup" aria-label="Metric" style="margin-top: 8px; padding: 4px; border-radius: 14px; background: #F1EADF; display: flex">
+      <sc-for list="{{metrics}}" as="m" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="flex: 1; height: 40px; border: 0; border-radius: 11px; background: {{m.bg}}; box-shadow: {{m.shadow}}; color: {{m.color}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{m.label}}</button>
+      </sc-for>
+    </div>
+    <div style="margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Period</div>
+    <div role="radiogroup" aria-label="Period" style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap">
+      <sc-for list="{{periods}}" as="p" hint-placeholder-count="5">
+        <button type="button" role="radio" aria-checked="{{p.sel}}" onClick="{{p.pick}}" style="height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.color}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{p.label}}</button>
+      </sc-for>
+    </div>
+    <div style="margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">Target</div>
+    <div style="margin-top: 8px; display: flex; align-items: center; gap: 12px">
+      <button type="button" onClick="{{dec}}" aria-label="Lower target" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #E2D9CB; background: #FFFFFF; font-size: 24px; color: #1F1B2D; cursor: pointer">−</button>
+      <div style="flex: 1; height: 60px; border-radius: 18px; background: #FFFFFF; border: 2px solid #E8692F; display: flex; align-items: baseline; justify-content: center; gap: 8px; padding-top: 10px; box-sizing: border-box">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1">{{target}}</span>
+        <span style="font-size: 16px; color: #5E5868">{{unit}}</span>
+      </div>
+      <button type="button" onClick="{{inc}}" aria-label="Raise target" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #E2D9CB; background: #FFFFFF; font-size: 24px; color: #1F1B2D; cursor: pointer">+</button>
+    </div>
+    <p style="margin: 18px 0 0; padding: 12px 14px; border-radius: 14px; background: #EFE8FC; color: #2E2160; font-size: 15px; font-weight: 600; text-align: center">{{summary}}</p>
+    <div style="flex: 1"></div>
+    <a href="Languages.dc.html" style="height: 60px; border-radius: 30px; background: #C24A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-decoration: none">Add goal</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'fr', metric: 'minutes', period: 'month', target: 300 };
+  }
+  renderVals() {
+    const st = this.state;
+    const names = { en: 'English', fr: 'French', es: 'Spanish' };
+    const cfg = { books: { step: 1, def: 2, unit: 'books' }, minutes: { step: 30, def: 300, unit: 'min' }, pages: { step: 50, def: 500, unit: 'pages' } };
+    const periodWords = { day: 'every day', week: 'every week', month: 'this month', quarter: 'this quarter', year: 'this year' };
+    const langs = ['en', 'fr', 'es'].map((k) => {
+      const on = k === st.lang;
+      return { name: names[k], gb: k === 'en', fr: k === 'fr', es: k === 'es', sel: on ? 'true' : 'false', ring: on ? '#1F1B2D' : '#ECE5DA', pick: () => this.setState({ lang: k }) };
+    });
+    const metrics = [
+      { id: 'books', label: 'Books' },
+      { id: 'minutes', label: 'Minutes' },
+      { id: 'pages', label: 'Pages' }
+    ].map((m) => {
+      const on = m.id === st.metric;
+      return { ...m, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(31,27,45,0.1)' : 'none', color: on ? '#1F1B2D' : '#5E5868', pick: () => this.setState({ metric: m.id, target: cfg[m.id].def }) };
+    });
+    const periods = [
+      { id: 'day', label: 'Day' },
+      { id: 'week', label: 'Week' },
+      { id: 'month', label: 'Month' },
+      { id: 'quarter', label: 'Quarter' },
+      { id: 'year', label: 'Year' }
+    ].map((p) => {
+      const on = p.id === st.period;
+      return { ...p, sel: on ? 'true' : 'false', bg: on ? '#1F1B2D' : '#FFFFFF', color: on ? '#FFFFFF' : '#1F1B2D', border: on ? '#1F1B2D' : '#E2D9CB', pick: () => this.setState({ period: p.id }) };
+    });
+    const c = cfg[st.metric];
+    const unit = st.metric === 'books' && st.target === 1 ? 'book' : c.unit;
+    const verb = st.metric === 'books' ? 'Finish ' : 'Read ';
+    return {
+      langs, metrics, periods,
+      target: st.target.toLocaleString('en-GB'),
+      unit,
+      summary: verb + st.target.toLocaleString('en-GB') + ' ' + unit + ' in ' + names[st.lang] + ' ' + periodWords[st.period],
+      dec: () => this.setState({ target: Math.max(c.step, this.state.target - c.step) }),
+      inc: () => this.setState({ target: this.state.target + c.step })
+    };
+  }
+}
+</script>
+</body>
+</html>

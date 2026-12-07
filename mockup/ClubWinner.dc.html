@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Round 8 winner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B45A0}a:hover{color:#3E2D7A}
+@keyframes bc-rise{0%{transform:translateY(24px) scale(.92);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EFE8FC; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 54px 24px 34px">
+  <svg width="390" height="400" viewBox="0 0 390 400" aria-hidden="true" style="position: absolute; left: 0; top: 80px">
+    <rect x="50" y="60" width="10" height="16" rx="3" fill="#E8692F" transform="rotate(-20 55 68)"></rect>
+    <circle cx="330" cy="90" r="6" fill="#A88FE6"></circle>
+    <rect x="320" y="250" width="9" height="14" rx="3" fill="#E2B33C" transform="rotate(25 324 257)"></rect>
+    <circle cx="40" cy="260" r="5" fill="#E2B33C"></circle>
+    <rect x="290" y="20" width="8" height="12" rx="2" fill="#E8692F" transform="rotate(30 294 26)"></rect>
+    <circle cx="90" cy="20" r="4" fill="#A88FE6"></circle>
+  </svg>
+  <div style="position: relative; margin-top: 46px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #4B3790">Marta's Book Club · Round 8</div>
+  <h1 style="position: relative; margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; text-align: center">This round's book is</h1>
+  <div style="position: relative; margin-top: 26px; animation: bc-rise 800ms cubic-bezier(.2,1.1,.4,1) both">
+    <dc-import name="Cover" t="The Winter Bookshop" a="Hana Okafor" bg="#C9D8E6" fg="#233047" ac="#FFFFFF" m="sun" w="164" hint-size="164px,246px"></dc-import>
+    <div style="position: absolute; right: -58px; bottom: -22px">
+      <dc-import name="Pet" mood="happy" size="96" hint-size="96px,96px"></dc-import>
+    </div>
+  </div>
+  <div style="position: relative; margin-top: 26px; font-family: Fraunces, Georgia, serif; font-size: 28px; font-weight: 600; text-align: center">The Winter Bookshop</div>
+  <p style="position: relative; margin: 6px 0 0; font-size: 15px; color: #4A4458; text-align: center">Hana Okafor · picked by Marta · 4 of 10 votes</p>
+  <div style="position: relative; margin-top: 18px; padding: 8px 14px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #2E2160">Starts 21 Dec · chapter chats open as you read</div>
+  <div style="flex: 1"></div>
+  <a href="Library.dc.html" style="position: relative; width: 100%; height: 60px; border-radius: 30px; background: #C24A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-decoration: none">Add to my library</a>
+  <a href="ClubDetail.dc.html" style="position: relative; margin-top: 10px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none; color: #4B3790">Back to club</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
