@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main" style="width: 390px; height: 84px; box-sizing: border-box; padding: 8px 6px 24px; display: flex; background: {{bg}}; border-top: 1px solid {{line}}; font-family: Figtree, system-ui, sans-serif">
+  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+    <a href="{{t.href}}" aria-current="{{t.current}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; text-decoration: none; color: {{t.color}}; font-size: 11px; font-weight: {{t.weight}}">
+      <span style="width: 54px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: {{t.pill}}; color: {{t.icon}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>
+      </span>
+      <span>{{t.label}}</span>
+    </a>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","library","compete","clubs","languages"],"default":"home"},"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const dark = this.props.dark === true || this.props.dark === 'true';
+    const list = [
+      { id: 'home', label: 'Home', href: 'Main.dc.html', d: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z' },
+      { id: 'library', label: 'Library', href: 'Library.dc.html', d: 'M5 4h4v16H5zM10 4h4v16h-4zM15 5.2l3.6-.9 3 14.6-3.6.9z' },
+      { id: 'compete', label: 'Compete', href: 'Compete.dc.html', d: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M9.5 17h5' },
+      { id: 'clubs', label: 'Clubs', href: 'Clubs.dc.html', d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 2.7-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .6 3 2.4 3 5' },
+      { id: 'languages', label: 'Languages', href: 'Languages.dc.html', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9' }
+    ];
+    const tabs = list.map((t) => {
+      const on = t.id === active;
+      return {
+        ...t,
+        current: on ? 'page' : 'false',
+        color: on ? (dark ? '#F5F0E8' : '#1F1B2D') : (dark ? '#ADA5BB' : '#6B6675'),
+        weight: on ? 700 : 500,
+        pill: on ? (dark ? '#3D2A22' : '#FCE7DA') : 'transparent',
+        icon: on ? (dark ? '#F08A4B' : '#C24A1A') : (dark ? '#ADA5BB' : '#6B6675')
+      };
+    });
+    return {
+      tabs,
+      bg: dark ? '#1B1726' : '#FFFDF9',
+      line: dark ? '#2E2940' : '#ECE5DA'
+    };
+  }
+}
+</script>
+</body>
+</html>

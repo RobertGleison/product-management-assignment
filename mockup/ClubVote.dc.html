@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Round 8 vote</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F0; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; padding: 54px 20px 34px">
+  <div style="height: 56px; display: flex; align-items: center; gap: 8px">
+    <a href="ClubDetail.dc.html" aria-label="Back to club" style="width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1F1B2D">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">Round 8 vote</h1>
+  </div>
+  <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #5E5868">{{intro}}</p>
+  <div role="radiogroup" aria-label="Submitted books" style="margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{books}}" as="b" hint-placeholder-count="4">
+      <button type="button" role="radio" aria-checked="{{b.sel}}" onClick="{{b.pick}}" style="position: relative; padding: 12px; border-radius: 20px; border: 2px solid {{b.ring}}; background: {{b.bg}}; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: inherit; color: #1F1B2D; cursor: pointer">
+        <dc-import name="Cover" t="{{b.t}}" a="{{b.a}}" bg="{{b.cbg}}" fg="{{b.fg}}" ac="{{b.ac}}" m="{{b.m}}" w="96" hint-size="96px,144px"></dc-import>
+        <span style="font-size: 13px; font-weight: 600; color: #5E5868">Picked by {{b.by}}</span>
+        <sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+          <span style="width: 100%; display: flex; align-items: center; gap: 8px">
+            <span style="flex: 1; height: 6px; border-radius: 3px; background: #F1EADF"><span style="display: block; height: 6px; border-radius: 3px; background: {{b.barColor}}; width: {{b.pct}}%"></span></span>
+            <span style="font-size: 13px; font-weight: 800">{{b.votes}}</span>
+          </span>
+        </sc-if>
+        <sc-if value="{{b.check}}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: #C24A1A; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+          </span>
+        </sc-if>
+      </button>
+    </sc-for>
+  </div>
+  <div style="flex: 1"></div>
+  <sc-if value="{{canVote}}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{vote}}" disabled="{{noPick}}" style="height: 60px; border-radius: 30px; border: 0; background: {{voteBg}}; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">{{voteLabel}}</button>
+  </sc-if>
+  <sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+    <a href="ClubWinner.dc.html" style="height: 60px; border-radius: 30px; background: #C24A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-decoration: none">See this round's book</a>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pick: null, revealed: false };
+  }
+  renderVals() {
+    const list = [
+      { id: 'winter', t: 'The Winter Bookshop', a: 'Hana Okafor', cbg: '#C9D8E6', fg: '#233047', ac: '#FFFFFF', m: 'sun', by: 'Marta', base: 4 },
+      { id: 'tide', t: 'The Long Tide', a: 'Noah Whitlock', cbg: '#DCE6F0', fg: '#1F3E73', ac: '#5A86C2', m: 'wave', by: 'Ana', base: 2 },
+      { id: 'ember', t: 'Ember and Ash', a: 'Sera Quinn', cbg: '#7A2E1F', fg: '#F7D9B0', ac: '#F08A4B', m: 'sun', by: 'Tiago', base: 2 },
+      { id: 'glass', t: 'The Glass Detective', a: 'R. M. Hale', cbg: '#3B2B4F', fg: '#EDE2FA', ac: '#B99CF0', m: 'lines', by: 'You', base: 1 }
+    ];
+    const st = this.state;
+    const books = list.map((b) => {
+      const on = st.pick === b.id;
+      const votes = b.base + (st.revealed && on ? 1 : 0);
+      return {
+        ...b,
+        sel: on ? 'true' : 'false',
+        ring: on ? '#E8692F' : '#ECE5DA',
+        bg: on ? '#FFF6F0' : '#FFFFFF',
+        check: on,
+        votes: votes + (votes === 1 ? ' vote' : ' votes'),
+        pct: Math.round((votes / 10) * 100),
+        barColor: b.id === 'winter' ? '#E8692F' : '#B9A6E8',
+        pick: () => { if (!this.state.revealed) this.setState({ pick: b.id }); }
+      };
+    });
+    return {
+      books,
+      revealed: st.revealed,
+      canVote: !st.revealed,
+      noPick: st.pick === null,
+      voteBg: st.pick === null ? '#D9B7A6' : '#C24A1A',
+      voteLabel: st.pick === null ? 'Tap a cover to vote' : 'Lock in my vote',
+      intro: st.revealed ? 'Everyone has voted. Here is how it landed.' : 'Tap a cover to vote. Counts stay hidden until all 10 members have voted (9 so far).',
+      vote: () => { if (this.state.pick) this.setState({ revealed: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

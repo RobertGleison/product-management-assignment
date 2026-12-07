@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badge: Romance Champion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F0; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; padding: 54px 20px 34px">
+  <div style="height: 56px; display: flex; align-items: center">
+    <a href="Badges.dc.html" aria-label="Back to badges" style="width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1F1B2D">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+    <dc-import name="Medal" icon="heart" tier="bronze" tint="#FBE1E4" size="128" hint-size="128px,128px"></dc-import>
+    <h1 style="margin: 16px 0 0; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">Romance Champion</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; color: #5E5868">Bronze · unlocked 6 December 2026</p>
+    <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600">You read 5 romance books</p>
+  </div>
+  <div aria-label="Tiers" style="margin-top: 22px; padding: 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #ECE5DA">
+    <div style="position: relative; display: flex; justify-content: space-between">
+      <div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; top: 15px; height: 4px; border-radius: 2px; background: #F1EADF"><div style="width: 0%; height: 4px; background: #C98A5B"></div></div>
+      <sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
+        <div style="position: relative; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: {{t.bg}}; border: 3px solid {{t.ring}}; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+          </span>
+          <span style="font-size: 13px; font-weight: 800">{{t.n}}</span>
+          <span style="font-size: 12px; color: #5E5868">{{t.goal}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top: 12px; font-size: 13px; color: #5E5868; text-align: center">10 more romance books to Silver</div>
+  </div>
+  <h2 style="margin: 22px 0 12px; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600">Books that counted</h2>
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{books}}" as="b" hint-placeholder-count="5">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <dc-import name="Cover" t="{{b.t}}" a="{{b.a}}" bg="{{b.bg}}" fg="{{b.fg}}" ac="{{b.ac}}" m="{{b.m}}" w="62" hint-size="62px,93px"></dc-import>
+        <span style="font-size: 11px; font-weight: 600; color: #5E5868">{{b.when}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="flex: 1"></div>
+  <button type="button" style="height: 60px; border-radius: 30px; border: 0; background: #C24A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>
+    Share badge
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      tiers: [
+        { n: 'Bronze', goal: '5 books', done: true, bg: '#C98A5B', ring: '#C98A5B' },
+        { n: 'Silver', goal: '15 books', done: false, bg: '#FFFFFF', ring: '#A9B0BC' },
+        { n: 'Gold', goal: '30 books', done: false, bg: '#FFFFFF', ring: '#E2B33C' }
+      ],
+      books: [
+        { t: 'Letters to a Quiet Harbour', a: 'Maya Ellison', bg: '#EBC1B0', fg: '#4A1E22', ac: '#C24A1A', m: 'wave', when: '6 Dec' },
+        { t: 'Summer at Casa Azul', a: 'Clara Monteiro', bg: '#F2C46D', fg: '#5A2A10', ac: '#2C6FB0', m: 'wave', when: '14 Nov' },
+        { t: 'Pride and Prejudice', a: 'Jane Austen', bg: '#F4E4D0', fg: '#6B2A3A', ac: '#6B2A3A', m: 'lines', when: '2 Nov' },
+        { t: 'Harbour Lights', a: 'E. Moreno', bg: '#F6CFC4', fg: '#5A1E2A', ac: '#C24A1A', m: 'sun', when: '9 Sep' },
+        { t: 'Second Spring in Porto', a: 'Rita Almeida', bg: '#E9D9F2', fg: '#3E2D7A', ac: '#A88FE6', m: 'arch', when: '21 Jun' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

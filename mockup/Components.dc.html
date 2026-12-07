@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BookChamp component sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 1480px; height: 1500px; box-sizing: border-box; background: #F4EEE4; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; padding: 64px; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+    <div>
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 56px; font-weight: 600; letter-spacing: -0.02em">BookChamp components</h1>
+      <p style="margin: 8px 0 0; font-size: 18px; color: #5E5868">Calm, warm and bookish. One accent for progress and actions, ginger Pip, lilac for celebrations.</p>
+    </div>
+    <div style="display: flex; gap: 14px">
+      <sc-for list="{{swatches}}" as="s" hint-placeholder-count="6">
+        <div style="width: 92px">
+          <div style="height: 64px; border-radius: 16px; background: {{s.c}}; border: 1px solid rgba(31,27,45,0.08)"></div>
+          <div style="margin-top: 6px; font-size: 13px; font-weight: 700">{{s.n}}</div>
+          <div style="font-size: 12px; color: #5E5868">{{s.c}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </header>
+  <div style="display: flex; gap: 40px; align-items: baseline; padding: 20px 24px; border-radius: 20px; background: #FFFFFF">
+    <span style="font-family: Fraunces, Georgia, serif; font-size: 40px; font-weight: 600">Fraunces for headings</span>
+    <span style="font-size: 20px; font-weight: 600">Figtree for interface text</span>
+    <span style="font-size: 15px; color: #5E5868">Body 15 · Labels 13 · Tabs 11</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Tab bar · light and dark</h2>
+        <div style="border-radius: 14px; overflow: hidden; border: 1px solid #ECE5DA">
+          <dc-import name="TabBar" active="compete" hint-size="390px,84px"></dc-import>
+        </div>
+        <div style="margin-top: 12px; border-radius: 14px; overflow: hidden">
+          <dc-import name="TabBar" active="home" dark="true" hint-size="390px,84px"></dc-import>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Now reading pill</h2>
+        <div style="margin: 0 -12px">
+          <dc-import name="NowPill" hint-size="390px,72px"></dc-import>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #2B2540; color: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #CFC8DA">Lock-screen timer and Dynamic Island</h2>
+        <div style="padding: 16px; border-radius: 24px; background: #15121F">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <dc-import name="Cover" t="Letters to a Quiet Harbour" a="Maya Ellison" bg="#EBC1B0" fg="#4A1E22" ac="#C24A1A" m="wave" w="36" hint-size="36px,54px"></dc-import>
+            <div style="flex: 1; min-width: 0"><div style="font-size: 11px; font-weight: 700; color: #ADA5BB; letter-spacing: 0.04em">BOOKCHAMP · READING</div><div style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Letters to a Quiet Harbour</div></div>
+            <div style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; color: #F08A4B">08:12</div>
+          </div>
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px"><div style="flex: 1; height: 6px; border-radius: 3px; background: #342E47"><div style="width: 87%; height: 6px; border-radius: 3px; background: #F08A4B"></div></div><span style="font-size: 12px; color: #CFC8DA">26 / 30 min</span></div>
+          <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <span style="height: 40px; border-radius: 20px; background: #2F2944; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">Pause</span>
+            <span style="height: 40px; border-radius: 20px; background: #E8692F; color: #1F1B2D; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">Stop</span>
+          </div>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <div style="height: 37px; width: 220px; padding: 0 10px; box-sizing: border-box; border-radius: 19px; background: #000000; display: flex; align-items: center; justify-content: space-between">
+            <span style="width: 20px; height: 20px; border-radius: 5px; background: #EBC1B0"></span>
+            <span style="font-size: 13px; font-weight: 700; color: #F08A4B">8:12</span>
+          </div>
+          <div style="width: 100%; box-sizing: border-box; padding: 14px 18px; border-radius: 32px; background: #000000; display: flex; align-items: center; gap: 12px">
+            <span style="width: 34px; height: 50px; border-radius: 6px; background: #EBC1B0; flex: none"></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Quiet Harbour · 26/30 min</span><span style="height: 5px; border-radius: 3px; background: #342E47"><span style="display: block; width: 87%; height: 5px; border-radius: 3px; background: #F08A4B"></span></span></span>
+            <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; color: #F08A4B">8:12</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Book card</h2>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 20px; background: #FBF7F0; border: 1px solid #ECE5DA">
+          <dc-import name="Cover" t="A Map of Small Hours" a="Tomás Reis" bg="#1F2A44" fg="#F2C46D" ac="#F2C46D" m="arch" w="64" hint-size="64px,96px"></dc-import>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-family: Fraunces, Georgia, serif; font-size: 18px; font-weight: 600">A Map of Small Hours</span>
+            <span style="font-size: 14px; color: #5E5868">Tomás Reis</span>
+            <span style="margin-top: 8px; display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 6px; border-radius: 3px; background: #F1EADF"><span style="display: block; width: 48%; height: 6px; border-radius: 3px; background: #E8692F"></span></span><span style="font-size: 13px; font-weight: 700; color: #5E5868">48%</span></span>
+          </span>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Leaderboard row · default and you</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 56px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE5DA; display: flex; align-items: center; gap: 12px">
+            <span style="width: 22px; font-weight: 800; color: #5E5868">4</span>
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #FBEBC7; color: #6B4A0A; display: flex; align-items: center; justify-content: center; font-weight: 700">T</span>
+            <span style="flex: 1; font-weight: 600">Tiago</span><span style="font-weight: 700">301</span>
+          </div>
+          <div style="height: 56px; padding: 0 16px; border-radius: 16px; background: #FCE7DA; border: 1px solid #F1C3A6; display: flex; align-items: center; gap: 12px">
+            <span style="width: 22px; font-weight: 800; color: #5E5868">5</span>
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #EFE8FC; color: #4B3790; display: flex; align-items: center; justify-content: center; font-weight: 700">I</span>
+            <span style="flex: 1; font-weight: 800">You</span><span style="font-weight: 700">280</span>
+          </div>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Progress ring</h2>
+        <div style="display: flex; justify-content: space-around">
+          <sc-for list="{{rings}}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+              <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="36" fill="{{r.fill}}" stroke="#EFE6DA" stroke-width="8"></circle><circle cx="44" cy="44" r="36" fill="none" stroke="#E8692F" stroke-width="8" stroke-linecap="round" stroke-dasharray="{{r.dash}} 226" transform="rotate(-90 44 44)"></circle></svg>
+              <span style="font-size: 13px; font-weight: 700">{{r.label}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Chat bubbles</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: #FBF7F0">
+          <div style="display: flex; align-items: flex-end; gap: 8px; max-width: 300px">
+            <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #DCEBDF; color: #24563A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">A</span>
+            <div style="padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: #FFFFFF; border: 1px solid #ECE5DA"><div style="font-size: 12px; font-weight: 700; color: #24563A">Ana</div><div style="font-size: 15px">Double session tomorrow.</div></div>
+          </div>
+          <div style="align-self: flex-end; padding: 10px 14px; border-radius: 18px 18px 6px 18px; background: #1F1B2D; color: #F5F0E8; font-size: 15px">Bring it on.</div>
+          <div style="align-self: center; padding: 6px 12px; border-radius: 999px; background: #E3F1E6; color: #1E5A34; font-size: 13px; font-weight: 700">Inês moved up to #1</div>
+        </div>
+      </section>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Chapter row · open and locked</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 64px; padding: 0 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #F1C3A6; display: flex; align-items: center; gap: 12px">
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #C24A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-weight: 700">6</span>
+            <span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">Borrowed Hours</span><span style="font-size: 13px; color: #5E5868">8 messages</span></span>
+            <span style="padding: 4px 8px; border-radius: 999px; background: #FCE7DA; color: #8A3412; font-size: 11px; font-weight: 800">You're here</span>
+          </div>
+          <div style="height: 64px; padding: 0 14px; border-radius: 18px; background: #F3EEE6; border: 1px dashed #D9D1C4; display: flex; align-items: center; gap: 12px; color: #5E5868">
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #E8E1D6; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5868" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></span>
+            <span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">Chapter 7</span><span style="font-size: 13px">Reach chapter 7 to unlock</span></span>
+          </div>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Goal card · personal and language</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="padding: 16px; border-radius: 20px; background: #FBF7F0; border: 1px solid #ECE5DA">
+            <div style="display: flex; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">Read 30 min per day</span><span style="font-size: 13px; font-weight: 800; color: #5E5868">18 / 30</span></div>
+            <div style="margin-top: 12px; height: 8px; border-radius: 4px; background: #F1EADF"><div style="width: 60%; height: 8px; border-radius: 4px; background: #E8692F"></div></div>
+          </div>
+          <div style="padding: 16px; border-radius: 20px; background: #FBF7F0; border: 1px solid #ECE5DA">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#1F4BA5"></rect><rect x="10" width="10" height="20" fill="#FFFFFF"></rect><rect x="20" width="10" height="20" fill="#D7263D"></rect><rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="#E2D9CB"></rect></svg>
+              <span style="flex: 1; font-weight: 700; font-size: 15px">300 min in French this month</span><span style="font-size: 13px; font-weight: 800; color: #5E5868">210 / 300</span>
+            </div>
+            <div style="margin-top: 12px; height: 8px; border-radius: 4px; background: #F1EADF"><div style="width: 70%; height: 8px; border-radius: 4px; background: #E8692F"></div></div>
+          </div>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #FFFFFF">
+        <h2 style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5868">Badge · tiers and locked</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Medal" icon="heart" tier="bronze" tint="#FBE1E4" size="64" hint-size="64px,64px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #7A4A26">Bronze · 5</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Medal" icon="search" tier="silver" tint="#E7E0F6" size="64" hint-size="64px,64px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #4A5060">Silver · 15</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Medal" icon="book" tier="gold" tint="#F6EAD0" size="64" hint-size="64px,64px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #6B4A0A">Gold · 30</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Medal" icon="bolt" tier="none" locked="true" size="64" hint-size="64px,64px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #5E5868">3/5 thriller</span></div>
+        </div>
+      </section>
+      <section style="padding: 20px 18px; border-radius: 24px; background: #EFE8FC">
+        <h2 style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #3E2D7A">Pip · moods</h2>
+        <div style="display: flex; justify-content: space-around; text-align: center">
+          <div><dc-import name="Pet" mood="happy" size="104" hint-size="104px,104px"></dc-import><div style="font-size: 13px; font-weight: 700; color: #2E2160">Happy · goal met</div></div>
+          <div><dc-import name="Pet" mood="sleepy" size="104" hint-size="104px,104px"></dc-import><div style="font-size: 13px; font-weight: 700; color: #2E2160">Sleepy · not yet</div></div>
+          <div><dc-import name="Pet" mood="sad" size="104" hint-size="104px,104px"></dc-import><div style="font-size: 13px; font-weight: 700; color: #2E2160">Sad · streak at risk</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1480,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      swatches: [
+        { n: 'Paper', c: '#FBF7F0' },
+        { n: 'Ink', c: '#1F1B2D' },
+        { n: 'Ember (action)', c: '#C24A1A' },
+        { n: 'Ember (progress)', c: '#E8692F' },
+        { n: 'Pip ginger', c: '#F4A259' },
+        { n: 'Celebration lilac', c: '#EFE8FC' }
+      ],
+      rings: [
+        { label: '9 / 30 min', dash: 68, fill: '#FFFFFF' },
+        { label: '18 / 30 min', dash: 136, fill: '#FFFFFF' },
+        { label: 'Goal met', dash: 226, fill: '#F6EFFE' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

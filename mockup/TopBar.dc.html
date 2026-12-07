@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="width: 390px; height: 56px; box-sizing: border-box; padding: 0 16px 0 20px; display: flex; align-items: center; gap: 12px; font-family: Figtree, system-ui, sans-serif; color: {{ink}}">
+  <a href="Profile.dc.html" aria-label="Your profile" style="width: 40px; height: 40px; border-radius: 50%; background: {{avBg}}; color: {{avFg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; text-decoration: none; flex: none">IN</a>
+  <h1 style="flex: 1; margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">{{heading}}</h1>
+  <a href="Search.dc.html" aria-label="Search books and readers" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: {{ink}}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+  </a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"heading":{"editor":"text","default":"Today"},"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark === true || this.props.dark === 'true';
+    return {
+      heading: this.props.heading ?? 'Today',
+      ink: dark ? '#F5F0E8' : '#1F1B2D',
+      avBg: dark ? '#3A3156' : '#EFE8FC',
+      avFg: dark ? '#E4DAFB' : '#4B3790'
+    };
+  }
+}
+</script>
+</body>
+</html>

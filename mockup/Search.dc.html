@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C24A1A}a:hover{color:#9A3A14}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F0; color: #1F1B2D; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; padding-top: 62px">
+  <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Search</h1>
+  <div style="padding: 0 20px; display: flex; align-items: center; gap: 12px">
+    <label style="flex: 1; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; background: #FFFFFF; border: 2px solid #E8692F; display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E5868" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search books and readers</span>
+      <input type="search" value="{{query}}" onChange="{{setQuery}}" placeholder="Books, authors, readers" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1F1B2D">
+    </label>
+    <a href="Main.dc.html" style="font-size: 16px; font-weight: 700; text-decoration: none">Cancel</a>
+  </div>
+  <div role="tablist" aria-label="Search in" style="margin: 14px 20px 0; padding: 4px; border-radius: 14px; background: #F1EADF; display: flex">
+    <sc-for list="{{segs}}" as="s" hint-placeholder-count="2">
+      <button type="button" role="tab" aria-selected="{{s.sel}}" onClick="{{s.pick}}" style="flex: 1; height: 40px; border: 0; border-radius: 11px; background: {{s.bg}}; box-shadow: {{s.shadow}}; color: {{s.color}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{s.label}}</button>
+    </sc-for>
+  </div>
+  <div style="flex: 1; overflow: auto; padding: 16px 20px 30px">
+    <sc-if value="{{isBooks}}" hint-placeholder-val="{{ true }}">
+      <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">3 books</div>
+      <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{books}}" as="b" hint-placeholder-count="3">
+          <a href="BookDetail.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE5DA; color: #1F1B2D; text-decoration: none">
+            <dc-import name="Cover" t="{{b.t}}" a="{{b.a}}" bg="{{b.bg}}" fg="{{b.fg}}" ac="{{b.ac}}" m="{{b.m}}" w="60" hint-size="60px,90px"></dc-import>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+              <span style="font-family: Fraunces, Georgia, serif; font-size: 18px; font-weight: 600">{{b.t}}</span>
+              <span style="font-size: 14px; color: #5E5868">{{b.a}}</span>
+              <span style="font-size: 13px; color: #5E5868">{{b.meta}}</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{isReaders}}" hint-placeholder-val="{{ false }}">
+      <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5868">4 readers</div>
+      <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{readers}}" as="r" hint-placeholder-count="4">
+          <div style="height: 68px; box-sizing: border-box; padding: 0 12px 0 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE5DA; display: flex; align-items: center; gap: 12px">
+            <span style="width: 44px; height: 44px; border-radius: 50%; background: {{r.bg}}; color: {{r.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none">{{r.ini}}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">{{r.n}}</span><span style="font-size: 13px; color: #5E5868">{{r.meta}}</span></span>
+            <button type="button" onClick="{{r.toggle}}" disabled="{{r.isFriend}}" style="height: 38px; padding: 0 14px; border-radius: 19px; border: 1.5px solid {{r.line}}; background: {{r.bg2}}; color: {{r.ink}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap">{{r.label}}</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { seg: 'books', qBooks: 'harbour', qReaders: 'ana', requested: {} };
+  }
+  renderVals() {
+    const st = this.state;
+    const isBooks = st.seg === 'books';
+    const segs = [
+      { id: 'books', label: 'Books' },
+      { id: 'readers', label: 'Readers' }
+    ].map((s) => {
+      const on = s.id === st.seg;
+      return { ...s, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(31,27,45,0.1)' : 'none', color: on ? '#1F1B2D' : '#5E5868', pick: () => this.setState({ seg: s.id }) };
+    });
+    const readersRaw = [
+      { id: 'ana', n: 'Ana Ribeiro', ini: 'AR', bg: '#DCEBDF', fg: '#24563A', meta: 'Friend · 21-day streak', friend: true },
+      { id: 'anas', n: 'Ana Sousa', ini: 'AS', bg: '#FBEBC7', fg: '#6B4A0A', meta: '3 mutual friends · Porto' },
+      { id: 'anab', n: 'Anabela Costa', ini: 'AC', bg: '#E3F1F1', fg: '#1F5656', meta: "In Marta's Book Club" },
+      { id: 'mariana', n: 'Mariana Lopes', ini: 'ML', bg: '#F6DCE4', fg: '#7A2442', meta: 'Reads sci-fi · 52 books in 2026' }
+    ];
+    const readers = readersRaw.map((r) => {
+      const req = !!st.requested[r.id];
+      let label = 'Add friend', line = '#C24A1A', bg2 = '#C24A1A', ink = '#FFFFFF';
+      if (r.friend) { label = 'Friends'; line = '#ECE5DA'; bg2 = '#F1EADF'; ink = '#5E5868'; }
+      else if (req) { label = 'Requested'; line = '#1F1B2D'; bg2 = '#FFFFFF'; ink = '#1F1B2D'; }
+      return {
+        ...r, label, line, bg2, ink,
+        isFriend: !!r.friend,
+        toggle: () => this.setState({ requested: { ...this.state.requested, [r.id]: !this.state.requested[r.id] } })
+      };
+    });
+    return {
+      segs,
+      isBooks,
+      isReaders: !isBooks,
+      query: isBooks ? st.qBooks : st.qReaders,
+      setQuery: (e) => this.setState(isBooks ? { qBooks: e.target.value } : { qReaders: e.target.value }),
+      books: [
+        { t: 'Letters to a Quiet Harbour', a: 'Maya Ellison', bg: '#EBC1B0', fg: '#4A1E22', ac: '#C24A1A', m: 'wave', meta: 'In your library · 3 friends read it' },
+        { t: 'Harbour Lights', a: 'E. Moreno', bg: '#F6CFC4', fg: '#5A1E2A', ac: '#C24A1A', m: 'sun', meta: 'Romance · 288 pages' },
+        { t: "The Harbourmaster's Wife", a: 'Ruth Adeyemi', bg: '#D5E3E0', fg: '#1F3D3A', ac: '#3F7F76', m: 'arch', meta: 'Historical · 412 pages' }
+      ],
+      readers
+    };
+  }
+}
+</script>
+</body>
+</html>

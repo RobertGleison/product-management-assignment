@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book cover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Figtree:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{alt}}" style="width: {{w}}px; height: {{h}}px; border-radius: {{r}}px; background: {{bg}}; color: {{fg}}; position: relative; overflow: hidden; box-sizing: border-box; padding: {{pad}}px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: {{shadow}}; font-family: Fraunces, Georgia, serif">
+  <svg width="100%" height="100%" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <sc-if value="{{sun}}" hint-placeholder-val="{{ true }}">
+      <circle cx="68" cy="104" r="24" fill="{{ac}}" opacity="0.85"></circle>
+      <path d="M0 128 H100 M0 136 H100 M0 144 H100" stroke="{{fg}}" stroke-width="1.6" opacity="0.35"></path>
+    </sc-if>
+    <sc-if value="{{wave}}" hint-placeholder-val="{{ false }}">
+      <path d="M0 112 C16 104 30 104 50 112 S84 120 100 112 V150 H0 Z" fill="{{ac}}" opacity="0.55"></path>
+      <path d="M0 124 C16 116 30 116 50 124 S84 132 100 124 V150 H0 Z" fill="{{fg}}" opacity="0.25"></path>
+    </sc-if>
+    <sc-if value="{{arch}}" hint-placeholder-val="{{ false }}">
+      <path d="M26 150 V108 A24 24 0 0 1 74 108 V150 Z" fill="{{ac}}" opacity="0.8"></path>
+      <circle cx="80" cy="66" r="3" fill="{{ac}}"></circle>
+      <circle cx="18" cy="84" r="2" fill="{{ac}}"></circle>
+    </sc-if>
+    <sc-if value="{{lines}}" hint-placeholder-val="{{ false }}">
+      <path d="M12 96 H88 M12 102 H88 M50 110 V146" stroke="{{ac}}" stroke-width="2" opacity="0.9"></path>
+      <rect x="38" y="116" width="24" height="24" fill="none" stroke="{{ac}}" stroke-width="2" transform="rotate(45 50 128)"></rect>
+    </sc-if>
+  </svg>
+  <sc-if value="{{showText}}" hint-placeholder-val="{{ true }}">
+    <div style="position: relative; font-size: {{ts}}px; line-height: 1.05; font-weight: 600; letter-spacing: -0.01em">{{t}}</div>
+    <div style="position: relative; font-family: Figtree, system-ui, sans-serif; font-size: {{as}}px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">{{a}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"t":{"editor":"text","default":"A Map of Small Hours"},"a":{"editor":"text","default":"Tomás Reis"},"bg":{"editor":"color","default":"#1F2A44"},"fg":{"editor":"color","default":"#F2C46D"},"ac":{"editor":"color","default":"#F2C46D"},"m":{"editor":"enum","options":["sun","wave","arch","lines"],"default":"arch"},"w":{"editor":"int","min":24,"max":400,"default":120},"$preview":{"width":120,"height":180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = Number(this.props.w ?? 120);
+    const m = this.props.m ?? 'arch';
+    const t = this.props.t ?? 'A Map of Small Hours';
+    const a = this.props.a ?? 'Tomás Reis';
+    return {
+      w,
+      h: Math.round(w * 1.5),
+      r: Math.max(3, Math.round(w * 0.05)),
+      pad: Math.round(w * 0.1),
+      ts: Math.round(w * 0.135 * 10) / 10,
+      as: Math.max(5, Math.round(w * 0.06 * 10) / 10),
+      shadow: w > 50 ? '0 6px 16px rgba(31,27,45,0.18)' : '0 2px 6px rgba(31,27,45,0.18)',
+      bg: this.props.bg ?? '#1F2A44',
+      fg: this.props.fg ?? '#F2C46D',
+      ac: this.props.ac ?? '#F2C46D',
+      t,
+      a,
+      alt: 'Cover of ' + t + ' by ' + a,
+      showText: w >= 56,
+      sun: m === 'sun',
+      wave: m === 'wave',
+      arch: m === 'arch',
+      lines: m === 'lines'
+    };
+  }
+}
+</script>
+</body>
+</html>
