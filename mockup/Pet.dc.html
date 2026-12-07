@@ -13,53 +13,19 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: {{size}}px; height: {{size}}px; font-family: Fraunces, Georgia, serif; color: #1F1B2D">
-  <svg width="100%" height="100%" viewBox="0 0 200 200" role="img" aria-label="{{label}}">
-    <path d="{{tail}}" stroke="{{fur}}" stroke-width="15" fill="none" stroke-linecap="round"></path>
-    <ellipse cx="100" cy="160" rx="52" ry="34" fill="{{fur}}"></ellipse>
-    <ellipse cx="100" cy="166" rx="28" ry="22" fill="#FFF1DE"></ellipse>
-    <ellipse cx="80" cy="190" rx="15" ry="8" fill="#FFF1DE"></ellipse>
-    <ellipse cx="120" cy="190" rx="15" ry="8" fill="#FFF1DE"></ellipse>
-    <path d="M44 74 L50 20 L90 52 Z" fill="{{fur}}" stroke="{{fur}}" stroke-width="6" stroke-linejoin="round"></path>
-    <path d="M156 74 L150 20 L110 52 Z" fill="{{fur}}" stroke="{{fur}}" stroke-width="6" stroke-linejoin="round"></path>
-    <path d="M55 62 L57 34 L78 52 Z" fill="#F7B9A8"></path>
-    <path d="M145 62 L143 34 L122 52 Z" fill="#F7B9A8"></path>
-    <ellipse cx="100" cy="94" rx="64" ry="54" fill="{{fur}}"></ellipse>
-    <path d="M90 44 L92 58 M100 42 V58 M110 44 L108 58" stroke="{{stripe}}" stroke-width="4" stroke-linecap="round"></path>
-    <path d="M38 102 H52 M40 112 H53 M162 102 H148 M160 112 H147" stroke="{{stripe}}" stroke-width="4" stroke-linecap="round"></path>
-    <ellipse cx="100" cy="120" rx="23" ry="15" fill="#FFF1DE"></ellipse>
-    <path d="M36 84 C60 74 140 74 164 84" stroke="#6B4A2E" stroke-width="8" fill="none" stroke-linecap="round"></path>
-    <circle cx="75" cy="86" r="21" fill="#DDF0F6" stroke="#3B3550" stroke-width="6"></circle>
-    <circle cx="125" cy="86" r="21" fill="#DDF0F6" stroke="#3B3550" stroke-width="6"></circle>
-    <path d="M96 86 H104" stroke="#3B3550" stroke-width="5" stroke-linecap="round"></path>
-    <path d="M95 111 H105 L100 117 Z" fill="#E86F6F" stroke="#E86F6F" stroke-width="2" stroke-linejoin="round"></path>
-    <sc-if value="{{happy}}" hint-placeholder-val="{{ true }}">
-      <path d="M66 90 Q75 79 84 90" stroke="#1F1B2D" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
-      <path d="M116 90 Q125 79 134 90" stroke="#1F1B2D" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
-      <path d="M90 119 Q100 131 110 119" stroke="#1F1B2D" stroke-width="3" stroke-linecap="round" fill="#F08A8A"></path>
-      <circle cx="50" cy="122" r="8" fill="#F7A3A0" opacity="0.8"></circle>
-      <circle cx="150" cy="122" r="8" fill="#F7A3A0" opacity="0.8"></circle>
-      <path d="M176 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#E2B33C"></path>
-      <path d="M22 28 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#E2B33C"></path>
-    </sc-if>
-    <sc-if value="{{sleepy}}" hint-placeholder-val="{{ false }}">
-      <path d="M65 86 Q75 94 85 86" stroke="#1F1B2D" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
-      <path d="M115 86 Q125 94 135 86" stroke="#1F1B2D" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
-      <path d="M100 117 Q95 123 90 120 M100 117 Q105 123 110 120" stroke="#1F1B2D" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
-      <text x="154" y="40" font-size="26" font-weight="600" fill="#5B45A0">z</text>
-      <text x="174" y="20" font-size="18" font-weight="600" fill="#5B45A0">z</text>
-    </sc-if>
-    <sc-if value="{{sad}}" hint-placeholder-val="{{ false }}">
-      <circle cx="74" cy="92" r="6.5" fill="#1F1B2D"></circle>
-      <circle cx="124" cy="92" r="6.5" fill="#1F1B2D"></circle>
-      <circle cx="76" cy="90" r="2" fill="#FFFFFF"></circle>
-      <circle cx="126" cy="90" r="2" fill="#FFFFFF"></circle>
-      <path d="M92 125 Q100 118 108 125" stroke="#1F1B2D" stroke-width="3" stroke-linecap="round" fill="none"></path>
-      <path d="M56 112 C50 121 52 127 57 127 C62 127 63 121 56 112 Z" fill="#7FB3E8"></path>
-    </sc-if>
-    <path d="M63 78 Q66 72 72 71" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"></path>
-    <path d="M113 78 Q116 72 122 71" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"></path>
-  </svg>
+<div style="position: relative; width: {{size}}px; height: {{size}}px; font-family: Fraunces, Georgia, serif">
+  <img src="./assets/pip-cat.png" alt="{{label}}" style="width: 100%; height: 100%; object-fit: contain; display: block; filter: {{filter}}">
+  <sc-if value="{{sleepy}}" hint-placeholder-val="{{ false }}">
+    <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+      <text x="150" y="44" font-size="26" font-weight="600" fill="#5B45A0">z</text>
+      <text x="170" y="24" font-size="18" font-weight="600" fill="#5B45A0">z</text>
+    </svg>
+  </sc-if>
+  <sc-if value="{{sad}}" hint-placeholder-val="{{ false }}">
+    <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+      <path d="M58 78 C53 87 55 92 59 92 C63 92 64 87 58 78 Z" fill="#7FB3E8"></path>
+    </svg>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["happy","sleepy","sad"],"default":"happy"},"size":{"editor":"int","min":40,"max":400,"default":180},"$preview":{"width":180,"height":180}}'>
@@ -68,16 +34,12 @@ class Component extends DCLogic {
     const mood = this.props.mood ?? 'happy';
     const size = Number(this.props.size ?? 180);
     const sad = mood === 'sad';
-    const happy = mood === 'happy';
     return {
       size,
-      happy,
       sleepy: mood === 'sleepy',
       sad,
       label: 'Pip the reading cat, ' + mood,
-      fur: sad ? '#E3A672' : '#F4A259',
-      stripe: sad ? '#C98A55' : '#D9782E',
-      tail: happy ? 'M146 160 C178 150 184 118 170 96' : sad ? 'M148 176 C176 186 186 182 190 172' : 'M148 170 C182 168 186 140 172 128'
+      filter: sad ? 'grayscale(0.6) brightness(0.95)' : 'none'
     };
   }
 }
