@@ -1,0 +1,1347 @@
+% BookChamp -- Product Management Practical Project (final delivery)
+% LaTeX version of final_delivery.md. Compile with pdflatex (run twice for the
+% table of contents and cross-references), e.g.:  latexmk -pdf final_delivery.tex
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfgantt}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------------------------------------------------------------- settings
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+\captionsetup{font=small, labelfont=bf}
+
+\definecolor{engage}{HTML}{4C78A8}
+\definecolor{reach}{HTML}{F58518}
+\definecolor{monetise}{HTML}{54A24B}
+\definecolor{headgray}{gray}{0.92}
+
+% column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% symbols
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\gte}{$\geq$}
+\newcommand{\lte}{$\leq$}
+\newcommand{\apx}{$\approx$}
+\newcommand{\tms}{$\times$}
+\newcommand{\tld}{\textasciitilde}
+\newcommand{\BC}{BookChamp}
+
+\hypersetup{
+  pdftitle={Product Management -- Practical Project: BookChamp},
+  pdfsubject={Product Management},
+}
+
+\title{\textbf{Product Management -- Practical Project}\\[0.4em]
+       \Large BookChamp}
+\author{Master in Software Engineering\\Product Management, 2026/27}
+\date{}
+
+% =================================================================
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =================================================================
+\section{Problem / Opportunity}\label{sec:problem}
+
+\subsection*{Problem statement}
+
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}Y@{}}
+\toprule
+\textbf{The problem of} & reading being a solitary activity, with no one to share progress with, discuss books with, or be held accountable by \\
+\midrule
+\textbf{affects} & casual, avid and social readers \\
+\midrule
+\textbf{the impact of which is} & readers struggle to find people reading the same book, book clubs fall apart across scattered chat apps, and with no motivation or accountability reading habits fade, so people read less \\
+\midrule
+\textbf{a successful solution would} & give readers one place to track what they read, discuss books without spoilers, read together in clubs with shared progress, and compete with friends in challenges, turning reading into a social habit they keep coming back to \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Short version:} Reading is lonely. Readers can't easily find others reading the same book, clubs scatter across chat apps, and with no one to share progress with, the habit fades. \BC{} makes reading social so people keep reading.
+
+\subsection*{Focus}
+
+Our core problem is \textbf{isolation}. Reading less is its \textbf{consequence}, and it is what we measure (engagement and retention). Being more social is the means and reading more is the outcome, so the two objectives are one causal chain and not two competing goals.
+
+\subsection*{Opportunity}
+
+\begin{itemize}
+  \item Social reading communities are growing fast (BookTok, Bookstagram), but they live on general-purpose platforms that don't track reading or connect people by the book they are reading right now.
+  \item Existing book apps (Goodreads, StoryGraph) focus on cataloguing. Their social features are an add-on, not the core of the product.
+  \item Gamification (streaks, leaderboards) has kept people coming back in other domains (Duolingo, Strava), and no reading app offers it as group competition.
+\end{itemize}
+
+% =================================================================
+\section{Product Vision}\label{sec:vision}
+
+\begin{center}
+\begin{minipage}{0.85\linewidth}
+\centering\large\itshape
+``Turn reading into a shared adventure people play together, so no reader reads alone and no reading habit fades.''
+\end{minipage}
+\end{center}
+
+\textbf{Extended version:} For people who live reading as a lifestyle, BookChamp! is where reading stays exciting book after book. Every book becomes a challenge to take on with others, every club becomes a team moving forward page by page, and every day of reading counts as visible progress worth celebrating. We see a future where dedicated readers grow their habit inside a community that keeps them motivated, accountable and coming back.
+
+% =================================================================
+\section{Product Positioning}\label{sec:positioning}
+
+\subsection{Positioning statement}
+
+For avid readers who treat reading as a lifestyle, BookChamp! is the social reading game that turns books into challenges played with friends and book clubs. Unlike Goodreads, StoryGraph and Fable, which focus on tracking reading and hosting discussion, \BC{} makes reading competitive, collective and rewarding on a daily basis.
+
+\subsection{Target audience and segmentation}
+
+\BC{} is a B2C product in which the user and the buyer are the same person. It follows a freemium model: the core experience is free, and revenue comes from optional paid boosts and a premium subscription.
+
+The product deliberately targets \textbf{avid readers}, meaning people who read regularly and see reading as part of their identity and routine. Sporadic readers are excluded from the initial segment. Their low reading frequency does not sustain the daily engagement that the gamification model relies on, and serving them would dilute the product's focus [1].
+
+Within the product, two roles are distinguished:
+
+\begin{itemize}
+  \item \textbf{Reader (player):} the core user, who tracks their reading, joins challenges and takes part in clubs.
+  \item \textbf{Club or challenge host:} a power user who creates clubs and challenges and invites other readers. This role is critical to the product's growth, because each host brings a group of readers into the platform. This reduces the cold-start problem that community-based products face.
+\end{itemize}
+
+\subsection{Personas}
+
+\paragraph{Primary persona: In\^es, 27, the avid reader}
+
+In\^es reads more than 40 books a year, follows book content creators on TikTok and Instagram, and logs her books on Goodreads out of habit.
+
+\begin{itemize}
+  \item \textbf{Goals:} to read more and more widely, and to feel that her reading progress is recognised.
+  \item \textbf{Needs:} people who are reading the same book at the same time, and a reason to keep reading on days when motivation is low.
+  \item \textbf{Behaviours:} uses gamified apps such as Duolingo and Strava daily, and belongs to a book club organised through a chat app.
+  \item \textbf{Frustrations:} existing tracking apps feel like spreadsheets, and her book club loses momentum after a few books.
+\end{itemize}
+
+\paragraph{Secondary persona: Marta, 34, the club host}
+
+Marta organises a book club of about ten members.
+
+\begin{itemize}
+  \item \textbf{Goals:} to keep members engaged and reading at a similar pace.
+  \item \textbf{Frustrations:} coordinating across several chat apps, spoilers in group discussion, and members dropping out over time.
+\end{itemize}
+
+\subsection{Competitive benchmark}
+
+The benchmark compares \BC{} with direct competitors (reading tracking and social reading apps) and indirect competitors (general-purpose channels readers currently use to read socially), using the same criteria for all [1].
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Competitive benchmark.}
+\label{tab:benchmark}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Criteria} & \textbf{Goodreads} & \textbf{StoryGraph} & \textbf{Fable} & \textbf{Bookly} & \textbf{Chat groups / BookTok (indirect)} & \textbf{\BC} \\
+\midrule
+Reading tracking and catalogue & \cmark & \cmark{} (strong) & \cmark & \cmark & \xmark & \cmark \\
+Book clubs and spoiler-safe discussion & Forums & \cmark & \cmark & \xmark & Chat only, no spoiler control & \cmark \\
+Individual habit loop (streaks, goals, achievements) & Annual goal & Goals and challenges & \cmark{} Streaks & \cmark{} Achieve\-ments & \xmark & \cmark \\
+Competitive group play (XP, leagues, team challenges, live trivia) & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark{} (core) \\
+Monetisation & Free & Freemium & Freemium & Freemium & Free & Freemium \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The benchmark shows that challenges, streaks and spoiler-safe group reading already exist in the market. StoryGraph's reading challenges help you set up personal goals or join in with others [2], and its buddy reads let groups of up to 15 people read a book together and comment at any point in it [3]. Fable offers daily reading streaks and book clubs with spoiler-free chapter rooms [4]. Bookly uses achievements to motivate users to keep reading [5].
+
+However, the gamification in these products is individual, and their social features centre on discussion. None of them offers competition between readers, which is the gap \BC{} addresses.
+
+Moreover, where gamification does exist in these products, it is a secondary feature rather than the centre of the experience. Fable describes itself as an app designed to find, discuss, and track books and TV shows [4]. Alongside reading streaks, its product covers book and TV clubs, reviews, reading statistics and an in-app ebook store [4]. Streaks are one tool among many, and the core value proposition is built around discovery, clubs and reviewing.
+
+When a product combines this many core capabilities, secondary features tend to compete for the user's attention, which adds complexity and reduces their visibility and adoption. StoryGraph illustrates this: its founder acknowledged publicly that a lot of people don't know that there's a dedicated Buddy Reads section [7], and users have formally requested that the buddy read and readalong links be moved to a more prominent place [8]. Even a social feature the product actively invests in can go unused when it is not at the centre of the experience.
+
+\BC{} takes a deliberately different approach. Rather than adding gamification to a broad book-tracking platform, it makes competitive social reading the core of the product and keeps everything else to a minimum. Tracking, catalogue and discussion exist only to support the game loop. The result is a simple, direct experience: the user opens the app, logs their reading, and immediately sees their progress against friends and clubs. This focus is itself part of the differentiation. It lowers the learning curve, makes the main value obvious from the first session, and ensures that the features driving engagement are also the most visible ones.
+
+The benchmark leads to two product decisions:
+
+\begin{enumerate}
+  \item \textbf{Reach parity, without differentiating, on tracking and catalogue,} at minimal cost through Goodreads import and AI-assisted book registration (cover and ISBN scanning).
+  \item \textbf{Concentrate investment on the competitive group experience.}
+\end{enumerate}
+
+The benchmark also confirms that readers already pay for products in this category. Fable Plus costs \$5.99 per month [4], and Bookly Pro \$4.99 per month [6].
+
+\subsection{Key strengths}
+
+\begin{itemize}
+  \item \textbf{Gamification-first design.} The product is designed around a game loop from the start, not as a catalogue with gamified features added later. Every feature is evaluated by whether it makes reading more social or more rewarding.
+  \item \textbf{Proven engagement mechanics from adjacent markets.} Mechanics validated by Duolingo (companion pet, XP multipliers, streak protection, leagues) map directly onto reading habits and are already familiar to the target persona.
+  \item \textbf{Low switching cost.} AI-assisted book registration and Goodreads import reduce the effort of moving from an existing app.
+  \item \textbf{Seeded communities at launch.} Starting with existing book clubs and a waitlist gives the product an initial user base and evidence of demand.
+\end{itemize}
+
+\subsection{Key differentiators}
+
+The main differentiator of \BC{} is \textbf{competitive social reading}: group challenges with shared stakes, weekly leagues, live book trivia, and reading goals in other languages. Their value comes from playing with and against other readers. Because this experience is the core of the product rather than one feature among many, it is also simpler to adopt than broader alternatives.
+
+This differentiator is hard for competitors to copy for two reasons:
+
+\begin{itemize}
+  \item \textbf{Network effects.} A league or group challenge is only valuable when a reader's friends and club take part. Once a club is active on the platform, switching requires the whole group to move, which increases retention.
+  \item \textbf{Positioning conflict for incumbents.} Current competitors position themselves as calm, low-pressure spaces for tracking and discussion. Adding rankings and competition would conflict with that positioning and risk alienating their existing users, which makes a fast imitation unlikely.
+\end{itemize}
+
+Price is deliberately not a differentiator. \BC{} follows the market's existing freemium price range, because competing on price is not a sustainable advantage in the long term [1].
+
+% =================================================================
+\section{Market Opportunity (Investment Case)}\label{sec:market}
+
+\subsection{Market Overview}
+
+\BC{} is a gamification-first social reading application targeting \textbf{avid readers who treat reading as part of their lifestyle}.
+
+Its core value proposition is competitive social reading: readers participate in group challenges, weekly leagues, live book trivia and shared reading activities.
+
+The product aims to address the isolation associated with reading by turning individual reading habits into shared, rewarding experiences.
+
+\BC{} plans to launch in \textbf{Portugal in 2027}, reaching readers through established reading clubs, libraries, community hosts and digital marketing.
+
+The European Union represents a potential expansion market. For market-sizing purposes, European data provides a comparable statistical basis, although the exact expansion countries and supported languages have not yet been established.
+
+Existing social reading platforms demonstrate the potential scale of the category. For example, Fable surpassed \textbf{5 million registered users in August 2026}, increasing from approximately 3 million at the time of its acquisition in June 2025 [4].
+
+This provides evidence that social reading applications can attract substantial audiences, although \BC{}'s competitive positioning and growth must be validated independently.
+
+\subsection{Target Audience}
+
+\BC{} primarily targets \textbf{avid readers} who read regularly and value reading as part of their identity and routine.
+
+Two user roles are particularly relevant:
+
+\begin{itemize}
+  \item \textbf{Reader (player):} Participates in reading challenges, tracks reading activity, earns rewards and competes or collaborates with other readers.
+  \item \textbf{Club or challenge host:} Organizes reading clubs, creates challenges and invites existing reading communities to the platform.
+\end{itemize}
+
+Hosts are important to customer acquisition because they can introduce several readers through a single club or challenge.
+
+Sporadic readers are not prioritized during the initial stage because the main product experience depends on recurring participation.
+
+\BC{} combines \textbf{B2C monetization} through subscriptions and optional purchases with \textbf{B2B and B2B2C opportunities} involving libraries, publishers, retailers and companies.
+
+\subsection{Market Size --- TAM, SAM and SOM}
+
+TAM, SAM and SOM estimate \BC{}'s market opportunity at three levels: total potential demand, the relevant serviceable audience, and the share the product aims to capture.
+
+The analysis distinguishes between published market data and internal business assumptions.
+
+\subsubsection*{TAM --- Total Addressable Market}
+
+TAM represents the broad potential demand for \BC{}.
+
+For an initial geographically bounded market-sizing scenario, we use the European Union (EU-27), since Eurostat provides comparable population and reading statistics.
+
+According to Eurostat:
+
+\begin{itemize}
+  \item The EU population was approximately \textbf{452 million in January 2026} [1].
+  \item \textbf{52.8\% of residents aged 16 or older} reported reading at least one book during the previous 12 months, based on 2022 survey data [2].
+\end{itemize}
+
+Using an indicative assumption that 84\% of EU residents are aged 16 or older:
+\[
+  \textbf{TAM} = 452{,}000{,}000 \times 84\% \times 52.8\% \approx \textbf{200.5 million potential readers}
+\]
+
+This estimate represents the broad European reading population, not exclusively readers interested in competitive social reading.
+
+The 84\% demographic proportion is a modelling assumption, and the calculation combines observations from different years. The resulting figure should therefore be interpreted as indicative.
+
+\subsubsection*{SAM --- Serviceable Available Market}
+
+SAM represents the relevant segment that \BC{} could realistically address within its chosen geographical and product scope.
+
+Because \BC{} targets frequent readers, reading frequency provides a more appropriate segmentation criterion than simply counting everyone who reads books.
+
+Eurostat's 2022 data indicates that approximately \textbf{13.8\% of EU residents aged 16 or older read at least 10 books during the previous 12 months}, using an approximate aggregate derived from the published reading-frequency breakdown [2][3].
+
+We use this threshold as an observable proxy for frequent readers.
+\[
+  \text{Potential frequent-reader segment} = 452{,}000{,}000 \times 84\% \times 13.8\% \approx \textbf{52.4 million people}
+\]
+
+This represents the potential European frequent-reader segment.
+
+For \BC{}, it is used as a \textbf{provisional SAM scenario}, conditional on expansion into relevant European markets.
+
+The realistically serviceable audience may be smaller depending on language availability, digital accessibility, distribution coverage and interest in competitive reading.
+
+The 10-book threshold is a broad indicator of reading frequency rather than a precise definition of every \BC{} customer.
+
+\subsubsection*{SOM --- Serviceable Obtainable Market}
+
+SOM represents the share of the relevant market \BC{} aims to acquire within a specific period.
+
+Based on the estimated European frequent-reader segment, \BC{} proposes an ambitious \textbf{three-year market penetration target of approximately 1\%}.
+
+This corresponds to approximately \textbf{517,500 registered users by the end of Year 3}.
+\[
+  \text{SOM market share} = \frac{517{,}500}{52{,}400{,}000} \times 100 \approx \textbf{0.99\%}
+\]
+
+The target is consistent with the company's proposed multi-year growth strategy.
+
+Existing platforms demonstrate that significantly larger user bases are possible within social reading. Fable reported over 5 million registered users in 2026 [4].
+
+However, \BC{}'s 1\% penetration rate is an internal business objective, not an externally observed adoption rate.
+
+Achieving this target requires successful expansion beyond Portugal and effective customer acquisition through:
+
+\begin{itemize}
+  \item Library partnerships and existing reading clubs.
+  \item Community and challenge hosts.
+  \item Organic referrals between readers.
+  \item Social media and BookTok/\allowbreak{}Bookstagram marketing.
+  \item Retail and distribution partnerships.
+\end{itemize}
+
+The main validation indicators will be partner acquisition, registrations per partner, referral conversion, user retention and acquisition cost.
+
+\subsubsection*{Market Size in Monetary Terms}
+
+To estimate the potential monetary value of the market, we apply the following mature-stage assumptions:
+
+\begin{itemize}
+  \item \textbf{30\%} of registered users become monthly active users.
+  \item \textbf{8\%} of monthly active users become paying subscribers.
+  \item Average annual subscription spending per paying user is approximately \textbf{\$40}, based on the proposed annual plan.
+\end{itemize}
+
+The estimated annualized subscription potential per registered user is:
+\[
+  30\% \times 8\% \times \$40 = \textbf{\$0.96}
+\]
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Illustrative annual subscription potential by market level.}
+\label{tab:market-money}
+\begin{tabular}{@{}lr>{\raggedleft\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{Market} & \textbf{Potential users} & \textbf{Illustrative annual subscription potential} \\
+\midrule
+TAM --- European readers & 200.5 million & \tld\$192.5 million \\
+Provisional SAM --- Frequent readers & 52.4 million & \tld\$50.3 million \\
+SOM --- Year 3 target & 517,500 & \tld\$496,800 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These figures represent \textbf{annualized subscription market potential}, not actual revenue earned.
+
+They apply consistent engagement and monetization assumptions across the market segments.
+
+The SOM subscription opportunity of approximately \$496,800 assumes the full Year 3 target audience is available for monetization over a complete year.
+
+It differs from the financial forecast, which models subscription collections during the year and includes additional revenue sources.
+
+The monetary estimates exclude B2B licences, sponsorships, in-app purchases and affiliate commissions.
+
+\subsection{Business Model and Monetization}
+
+\BC{} follows a \textbf{freemium model with diversified revenue sources}.
+
+The basic social reading and competitive group experience remains accessible to free users, supporting community participation and network effects.
+
+\subsubsection*{Pro Subscription}
+
+The proposed subscription prices are:
+
+\begin{itemize}
+  \item \textbf{\$4.99 per month}
+  \item \textbf{\$39.99 per year}
+\end{itemize}
+
+Potential Pro benefits include advanced statistics, personalization and premium individual features.
+
+These prices are broadly comparable to existing paid reading applications such as Fable and Bookly, as identified in the Product Positioning benchmark [5].
+
+\subsubsection*{In-App Purchases}
+
+Optional purchases include cosmetic pets, avatar accessories, club themes, seasonal badges and personal boosts.
+
+Purchases must not create unfair advantages in competitive leaderboards or group challenges.
+
+\subsubsection*{Commercial Partnerships}
+
+The financial model also considers:
+
+\begin{itemize}
+  \item Library and corporate licences.
+  \item Sponsored publisher challenges.
+  \item Retailer sponsorships, including potential Fnac campaigns.
+  \item Affiliate commissions from book purchases.
+  \item Ebook-related purchasing and gifting opportunities.
+\end{itemize}
+
+These additional revenue streams reduce dependence on subscriptions alone.
+
+\subsubsection*{Revenue Estimation Methodology}
+
+The commercial potential of each revenue stream can be estimated through measurable business drivers.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Revenue estimation method by stream.}
+\label{tab:revenue-method}
+\begin{tabularx}{\linewidth}{@{}L{5.2cm}Y@{}}
+\toprule
+\textbf{Revenue stream} & \textbf{Estimation method} \\
+\midrule
+Pro subscription & Paying subscriptions by billing period \tms{} applicable plan price \\
+Library and corporate licences & Number of paying institutions \tms{} licence price \\
+Publisher and retailer sponsorships & Number of sponsored campaigns \tms{} sponsorship fee \\
+In-app purchases & Purchasing users \tms{} purchase frequency \tms{} average transaction value \\
+Affiliate commissions & Referred purchases \tms{} average order value \tms{} commission rate \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The values used in the financial forecast represent business-planning assumptions.
+
+No revenue from a potential partner is treated as contractually secured. The projected outcomes depend on successful commercial discussions, acquisition and monetization experiments.
+
+\subsection{Market Share and Revenue Opportunity}
+
+\subsubsection*{User Metrics and Conversion}
+
+The model distinguishes between:
+
+\begin{description}[leftmargin=0pt, labelindent=0pt]
+  \item[Registered users:] Unique accounts created on the application.
+  \item[Monthly Active Users (MAU):] Unique registered users performing a qualifying action during a 30-day period.
+  \item[Paying subscribers:] Users with an active paid subscription at the end of a reporting period.
+  \item[Average paying subscribers:] The average number of active paying subscribers across the periods relevant to the revenue calculation.
+\end{description}
+
+The three-year market-capture objective is \textbf{517,500 registered users}.
+
+For the mature-stage Year 3 scenario, the financial plan assumes:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Year 3 user metrics.}
+\label{tab:y3-metrics}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Year 3 metric} & \textbf{Target} \\
+\midrule
+Registered users & 517,500 \\
+Monthly active users & 155,000 \\
+Paying subscribers & 12,400 \\
+Paying conversion from MAU & 8\% \\
+Weekly active group participants & At least 20\% of registered accounts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Year 3 estimates are consistent with the proposed growth and monetization objectives.
+
+For Year 1, the financial scenario uses \textbf{800 paying subscribers at a 4\% conversion rate}, corresponding to an acquisition scenario of 20,000 MAU. At the 30\% active rate, this requires approximately \textbf{67,000 registered users} by the end of Year 1 (20,000 / 30\%).
+
+\subsubsection*{Evidence for Subscription Conversion}
+
+The financial model assumes a 4\% paying conversion rate from monthly active users in Year 1, increasing to 8\% in Years 2 and 3.
+
+For comparison, Duolingo reported approximately \textbf{133.1 million MAU and 12.2 million paying subscribers at the end of 2025} [6].
+
+This corresponds to:
+\[
+  \frac{12.2\text{M}}{133.1\text{M}} \times 100 \approx \textbf{9.2\%}
+\]
+
+\BC{}'s proposed mature-stage conversion rate of 8\% is below this benchmark.
+
+However, Duolingo operates at a significantly larger scale in an adjacent gamified consumer market. The comparison supports the plausibility of the assumption but does not guarantee equivalent performance for \BC{}.
+
+\subsubsection*{Subscription Revenue Calculation}
+
+Subscription collections are estimated using the expected number of subscribers in each billing period, rather than assuming that every year-end subscriber paid for a full year.
+
+The Year 1 roadmap assumes:
+
+\begin{itemize}
+  \item 800 paying subscribers by year-end.
+  \item Approximately 70\% of these subscribers purchase the annual plan.
+  \item Approximately 30\% use monthly plans.
+  \item Quarterly subscriber estimates of 40, 100, 400 and 800.
+\end{itemize}
+
+For the annual plan, the calculation assumes 560 distinct annual subscription purchases during Year 1:
+\[
+  800 \times 70\% \times \$39.99 \approx \textbf{\$22{,}394}
+\]
+
+For monthly subscriptions, the quarterly subscriber counts are used as representative billing-period estimates:
+\[
+  (40 + 100 + 400 + 800) \times 30\% \times \$4.99 \times 3 \approx \textbf{\$6{,}018}
+\]
+
+Therefore:
+\[
+  \text{Estimated Year 1 gross subscription cash collections} \approx \textbf{\$28{,}412} \approx \textbf{\$28.4k}
+\]
+
+This is a simplified cash-collection model, not an accounting revenue-recognition calculation.
+
+It assumes the stated annual purchases and quarterly monthly subscriber counts, without separately modelling churn, refunds, app-store fees or taxes.
+
+The 70\% annual-plan mix and quarterly subscriber progression are planning assumptions to be tested through actual user behavior.
+
+\subsubsection*{Revenue Sources}
+
+The proposed three-year financial scenario includes:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three-year revenue scenario by stream.}
+\label{tab:revenue-3y}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Revenue stream} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3} \\
+\midrule
+Pro subscriptions & \$28,400 & \$83,000 & \$323,000 \\
+Library and company licences & \$13,000 & \$60,000 & \$180,000 \\
+Publisher challenges and retailer sponsorships & \$19,500 & \$51,000 & \$120,000 \\
+In-app purchases & \$2,500 & \$10,000 & \$40,000 \\
+Affiliate commissions & \$900 & \$10,000 & \$40,000 \\
+\midrule
+\textbf{Total} & \textbf{\$64,300} & \textbf{\$214,000} & \textbf{\$703,000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Year 1 amounts sum to \textbf{\$64,300}, in line with the approximately \$64k Year 1 financial scenario.
+
+The Year 2 and Year 3 estimates represent growth scenarios supported by an expanding user base and increased commercialization.
+
+Subscription estimates depend on paid-user acquisition, retention and billing patterns.
+
+Commercial revenue estimates depend on the number of partners, licence prices, sponsorship agreements, purchase conversion and affiliate transaction volumes.
+
+These are projections rather than confirmed revenues.
+
+\subsubsection*{Investment and Financial Opportunity}
+
+The proposed Year 1 investment totals \textbf{\$394,000} (Section~\ref{sec:budget}), including the fixed technical team required by the assignment.
+
+The financial scenario is:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three-year financial scenario.}
+\label{tab:financial-3y}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3} \\
+\midrule
+Revenue (rounded) & \$64k & \$214k & \$703k \\
+Costs & \$394k & \$460k & \$540k \\
+Annual result & $-$\$330k & $-$\$246k & $+$\$163k \\
+Cumulative result & $-$\$330k & $-$\$576k & $-$\$413k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under these assumptions, \BC{} is projected to achieve a \textbf{positive annual result in Year 3}.
+
+However, its cumulative result remains negative at approximately \textbf{\$413,000}, meaning that the investment has not yet been recovered.
+
+The projections demonstrate a possible path toward annual operating profitability, subject to successful customer acquisition and monetization.
+
+\subsection{Market Opportunity and Competitive Position}
+
+\BC{} competes with reading platforms such as Goodreads, StoryGraph, Fable and Bookly.
+
+Its main differentiation is making \textbf{competitive social reading the central product experience} rather than a secondary feature of a book-tracking application.
+
+The product's potential advantages include:
+
+\begin{enumerate}
+  \item A clear focus on avid readers.
+  \item Competitive group challenges, leagues, live trivia and game progression.
+  \item Group-based acquisition through clubs and hosts.
+  \item Recurring engagement mechanisms that encourage reading habits.
+  \item Multiple potential monetization channels.
+\end{enumerate}
+
+Fable's reported user base demonstrates demand for social reading products, while Duolingo's public financial disclosures provide a benchmark for gamified consumer engagement and paid subscription conversion.
+
+These benchmarks support the market opportunity but do not independently establish \BC{}'s future growth.
+
+The key business assumption is that competitive reading creates enough additional value for readers to adopt the product, remain active and eventually pay for premium features.
+
+\subsection{Conclusion}
+
+\BC{} addresses a measurable opportunity within the social reading market, focusing on avid readers who want more motivating and community-driven reading experiences.
+
+The indicative European market-sizing scenario identifies:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Market-sizing summary.}
+\label{tab:market-summary}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Estimate} \\
+\midrule
+TAM --- European reading audience & \tld200.5 million \\
+Provisional SAM --- Frequent readers & \tld52.4 million \\
+SOM --- Year 3 acquisition target & 517,500 registered users \\
+SOM as share of provisional SAM & \tld0.99\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These figures combine published reading statistics with explicit demographic and commercial assumptions.
+
+The financial model projects approximately \textbf{\$703,000 in Year 3 revenue} from subscriptions, B2B licences, sponsorships, in-app purchases and affiliate commissions.
+
+A positive annual financial result is projected for Year 3, although cumulative investment recovery would occur later.
+
+The opportunity supports a \textbf{GO decision with phased funding}, subject to validation of customer acquisition, retention, subscription conversion and commercial partnerships.
+
+% =================================================================
+\section{Product Strategy (3 years)}\label{sec:strategy}
+
+\subsection{General Information}
+
+\begin{description}[leftmargin=0pt, labelindent=0pt, style=nextline]
+  \item[Strategy goal (the vision made concrete)]
+    By the end of year 3:
+    \begin{itemize}
+      \item 517,500 registered accounts on the app.
+      \item At least 20\% of registered accounts are weekly active and play in groups.
+      \item Weekly active players complete at least 1 book per month, measured through quiz-verified self-reports.
+    \end{itemize}
+  \item[Customer focus]
+    People who are already registered at libraries.
+  \item[Problem focus]
+    People want to read, but they lose motivation because reading is a lonely activity.
+  \item[Planned value]
+    A fun reason to keep reading, which helps build reading habits across communities.
+  \item[Practical differentiator]
+    An app that makes creative gamification its central feature instead of treating it as a ``bonus''.
+  \item[Ways of measuring]
+    \begin{itemize}
+      \item Number of registered accounts
+      \item Share of registered accounts that are weekly active
+      \item Average number of books read per account per month
+      \item Average number of games created per month
+      \item Average number of participants per game
+      \item Average number of games played per account per month
+    \end{itemize}
+  \item[What not to pursue]
+    \begin{itemize}
+      \item Short-form videos (\`a la BookTok)
+      \item Any form of video conferencing
+    \end{itemize}
+\end{description}
+
+\subsection{Strategic pillars}
+
+\begin{enumerate}
+  \item \textbf{Easy to start and understand:} If the menus and games aren't simple, nobody will go through the chore of learning them.\\
+    \textit{Measure: share of new users who join or create a game in their first week.}
+  \item \textbf{Fresh and creative games:} People stick to games that feel new. Duolingo became famous partly because of its creative use of a ``sadistic green bird''.\\
+    \textit{Measure: new game formats per quarter, and how often players return to a game.}
+  \item \textbf{A safe community:} It is, after all, a social app, so moderation must be strict.\\
+    \textit{Measure: report response time, and share of groups with no incidents.}
+  \item \textbf{Rich book catalogue:} If someone wants to build a group with quizzes and games around a niche book published in the Cold War-era Soviet Union, the app's database must have information about that book.\\
+    \textit{Measure: share of searched books found in the database.}
+\end{enumerate}
+
+\subsection{Three-Year Plan}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three-year plan by strategic pillar.}
+\label{tab:three-year-plan}
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYY@{}}
+\toprule
+\textbf{Pillar} & \textbf{Year 1: Prove it} & \textbf{Year 2: Improve it} & \textbf{Year 3: Scale it} \\
+\midrule
+\textbf{Easy to start and understand} & Pilot with 1--2 libraries. Build a simple onboarding flow. Test with real users. & Roll out to more libraries. Use the library staff as a channel for sign-ups. Improve onboarding using first-week data. & Make onboarding nearly self-service. Let groups invite other groups. \\
+\midrule
+\textbf{Fresh and creative games} & Launch 2--3 game formats. Learn which ones bring players back. & Add new formats every quarter. Let players create or customize their own games. & Run seasonal events and community-made games. \\
+\midrule
+\textbf{A safe community} & Set up the basic rules, reporting tools, and a small moderation team. & Add moderation tools and clear response times. & Scale moderation with trusted community moderators, and keep response times stable. \\
+\midrule
+\textbf{Rich book catalogue} & Cover the books most borrowed in the pilot libraries. & Connect to wider catalogue sources. Add a way to request missing books. & Cover niche books through requests and community contributions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =================================================================
+\section{Annual Budget / Capacity Plan (Year 1)}\label{sec:budget}
+
+\subsection{Core team (costs given in the assignment)}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Core team cost, Year 1.}
+\label{tab:team}
+\begin{tabular}{@{}lccr@{}}
+\toprule
+\textbf{Role} & \textbf{Headcount} & \textbf{Annual unit cost} & \textbf{Total} \\
+\midrule
+Product Manager & 1 & \$45k & \$45k \\
+Software Architect & 1 & \$60k & \$60k \\
+Software Engineers & 4 & \$40k & \$160k \\
+QA & 1 & \$35k & \$35k \\
+\midrule
+\textbf{Team subtotal} & \textbf{7} & & \textbf{\$300k} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Costs outside the team (assumptions)}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Costs outside the team and total Year 1 budget.}
+\label{tab:non-team}
+\begin{tabularx}{\linewidth}{@{}L{4.8cm}R{2.2cm}Y@{}}
+\toprule
+\textbf{Item} & \textbf{Year 1 cost} & \textbf{What it covers} \\
+\midrule
+Cloud hosting \& real-time chat & \$12k & WebSockets, database, image/video storage \\
+Third-party APIs \& dev tools & \$6k & Book metadata API, analytics, CI/CD, design tools \\
+Go-to-market & \$32k & Community partnerships, BookTok/\allowbreak{}Bookstagram micro-influencers, launch \\
+Legal \& compliance & \$8k & GDPR, terms of use, moderation policy, cover/media rights \\
+Contingency (\tld10\%) & \$36k & Buffer on team + operating costs \\
+\midrule
+\textbf{Total outside the team} & \textbf{\$94k} & \\
+\textbf{Total Year 1 budget} & \textbf{\$394k} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Capacity of the 4 engineers}
+
+The 4 engineers give \textbf{132 engineer-weeks in Year 1 (33 per quarter)}. 52\% go to the competitive game loop (competitive play, book clubs and gamification), 16\% to monetisation, 13\% to activation and growth, and 19\% to foundations, launch hardening and buffer. Section~\ref{sec:rm-capacity} breaks this down by quarter.
+
+\subsection{Internal Stakeholders Needed}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.2cm}YL{4.2cm}@{}}
+\caption{Internal stakeholders needed.}\label{tab:stakeholders}\\
+\toprule
+\textbf{Stakeholder} & \textbf{Why they are key to \BC} & \textbf{Risk if missing} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stakeholder} & \textbf{Why they are key to \BC} & \textbf{Risk if missing} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Senior Leadership / Executive} & Approves the go/no-go and releases each funding step. Sponsors the product and decides on a pivot if the metrics fail. & No funding decision, no clear owner, slow pivots. \\
+\midrule
+\textbf{Finance} & Owns the budget, tracks burn rate and validates the subscription model (pricing, app-store fees, revenue forecast). & Budget overruns and an unreliable business case. \\
+\midrule
+\textbf{DevOps / Cloud Infrastructure} & Runs real-time chat, active reading timers and image/video storage. Guarantees low latency and uptime at evening peaks, when most people read. & Chat lag or timer downtime breaks the core experience and the streaks users care about. \\
+\midrule
+\textbf{Product Analytics} & Instruments retention, streaks, group participation and club round completion. Measures the success criteria and runs A/B tests on gamification. & We cannot prove the success criteria, so the go/no-go becomes opinion instead of data. \\
+\midrule
+\textbf{Marketing / Go-to-Market} & Drives early adoption through university reading clubs, BookTok/\allowbreak{}Bookstagram creators and launch campaigns. Our product needs groups of friends, so acquisition must target communities, not individuals. & Empty clubs and challenges, so no network effect and no viral loop. \\
+\midrule
+\textbf{Sales / Partnerships} & Opens B2B channels: schools, universities, libraries, publishers and bookstores (affiliate links, book metadata, author events). & We miss low-cost distribution and an extra revenue stream. \\
+\midrule
+\textbf{Product Operations} & Standardizes the release process, feedback loops and cross-team rituals. Helps coordinate launches across marketing, support and legal. & Launches become uncoordinated, and user feedback does not reach the roadmap. \\
+\midrule
+\textbf{Legal \& Compliance} & Covers data-privacy law (GDPR) for reading history and private chats, terms of use, rights for book covers and user-uploaded images/video, and rules for minors. & Fines, takedowns or app-store rejection, and we cannot offer public reviews safely. \\
+\midrule
+\textbf{Operations / Community Support} & Moderates public clubs and uploaded media, handles reports, and collects early-adopter feedback. & Toxic or illegal content damages the brand, and churn rises as communities lose trust. \\
+\end{xltabular}
+}
+
+% =================================================================
+\section{Recommendation: Go / No-Go \& Global Business Case}\label{sec:gonogo}
+
+\begin{center}
+\fcolorbox{monetise}{monetise!10}{\parbox{0.6\linewidth}{\centering\Large\textbf{Recommendation: CONDITIONAL GO}}}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Investment vs.\ Costs:} Year 1 costs \$394k (\$300k team + \$58k operations and marketing + \$36k contingency). Social features (Challenge Groups and Book Clubs) make users invite their own friends, which keeps acquisition cost low.
+  \item \textbf{Return \& Break-Even:} Freemium model. Free: catalog, reading timer, and joining and creating challenge clubs and book clubs (groups always stay free). Pro (\$4.99/month or \$39.99/year): advanced stats, personalisation and custom badges. At about \$40 per paying user, subscriptions alone would need \tld9,850 paying subscribers to cover Year 1 costs (about 246k MAU at the Year 1 4\% conversion, or 123k MAU at the mature 8\%). The product reaches annual profitability in Year 3 (\$703k revenue vs.\ \$540k cost), but the cumulative 3-year deficit (\tld\$413k) is only recovered after Year 3.
+  \item \textbf{Risk control:} Funding is released in two steps. The second half of the budget is released only if users stay and join groups (for example, Day-30 retention \gte{} 20\% and \gte{} 30\% of users in a group). If not, we pivot or stop after spending about half of the budget.
+  \item \textbf{Conclusion:} A clear differentiator (competitive group reading: challenge clubs, weekly leagues and club-vs-club seasons), a low starting cost and limited risk make moving forward with the investment recommended.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Global business case, Years 1--3.}
+\label{tab:business-case}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \textbf{Cost} & \textbf{Revenue} & \textbf{Registered users} & \textbf{MAU (30\%)} & \textbf{Paying subscribers} \\
+\midrule
+Year 1 & \$394k & \$64k & 67,000 & 20,000 & 800 (4\% of MAU) \\
+Year 2 & \$460k & \$214k & 135,000 & 40,500 & 3,240 (8\% of MAU) \\
+Year 3 & \$540k & \$703k & 517,500 & 155,000 & 12,400 (8\% of MAU) \\
+\midrule
+\textbf{3-year total} & \textbf{\$1.39M} & \textbf{\$0.98M} & \multicolumn{3}{l}{517,500 by end of Year 3} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\begin{minipage}{0.95\linewidth}
+\footnotesize\textit{Assumptions (as in Section~\ref{sec:market}): 30\% of registered users are monthly active; 4\% of MAU pay in Year 1 and 8\% from Year 2; about \$40 per paying user per year. Revenue includes subscriptions, licences, sponsorships, in-app purchases and affiliate commissions.}
+\end{minipage}
+\end{table}
+
+% =================================================================
+\section{Continuous Roadmap \& Measuring Success}\label{sec:roadmap}
+
+\subsection*{Summary}
+
+\BC{} launches in Portugal in 2027 with no brand, no users and no revenue. This roadmap sets out what we build in Year 1, in which order, and how we know it worked.
+
+\begin{itemize}
+  \item \textbf{Problem (Section~\ref{sec:rm-problem}):} people don't know \BC{} yet, readers who join must stay, and engaged readers must become revenue.
+  \item \textbf{North Star:} \textbf{Weekly Active Readers (WAR)}, the users who start at least one reading session a week.
+  \item \textbf{How we prioritise (Section~\ref{sec:rm-prio}):} Now--Next--Later for the quarters and RICE inside each quarter. The riskiest assumption goes first: readers come back when they read together competitively.
+  \item \textbf{What we build (Section~\ref{sec:rm-roadmap}):} one table with 16 initiatives across the four quarters. Q1 proves the loop in a closed pilot (challenge clubs, book clubs, streaks). Q2 launches publicly and tests whether readers will pay. Q3 launches Pro and grows through Fnac, libraries and ads. Q4 adds partner revenue, host-made challenges and the Christmas campaign.
+  \item \textbf{How we grow and make money (Section~\ref{sec:rm-grow}):} four levers (partnerships, organic growth, paid ads and events). The Pro subscription costs \$4.99/month or \$39.99/year, plus a cosmetic shop, affiliate links, sponsored publisher challenges, a Fnac sponsorship, and library and company licences.
+  \item \textbf{Year 1 targets (Section~\ref{sec:rm-kpis}):} 67,000 registered users, 20,000 monthly active users, 8,000 WAR, D30 retention \gte22\%, 800 paying subscribers, \textbf{\apx{} \$64k collected} and \textbf{\apx{} \$45k of recurring revenue a year} by December.
+  \item \textbf{Does it fit (Section~\ref{sec:rm-capacity}):} 4 engineers give 132 engineer-weeks a year (33 per quarter), and 52\% of them go to the game loop that sets us apart.
+\end{itemize}
+
+% -----------------------------------------------------------------
+\subsection{The problem and the target metric}\label{sec:rm-problem}
+
+\textbf{Problem we must have solved by December 2027:} We are starting from zero. No brand, no users and no revenue. Our users are also our first source of revenue, so the app depends on getting readers in and keeping them. By the end of Year 1 we must have solved three things:
+
+\begin{enumerate}
+  \item \textbf{Nobody knows \BC{} yet.} Build the brand in Portugal and grow to \textbf{67,000 registered users (20,000 monthly active)} through three channels working together:
+  \begin{itemize}
+    \item \textbf{Partnerships:} Fnac, libraries and club hosts. This is the cheapest channel, and each host brings a whole club. However, this is only possible when we have a user base.
+    \item \textbf{Organic growth:} invites, word of mouth, app store search, and BookTok/\allowbreak{}Bookstagram content.
+    \item \textbf{Paid ads:} Instagram/\allowbreak{}TikTok, BookTok creators and app store ads. They give us reach and speed, and they spread the brand faster than the other two channels can.
+
+    Ads stay small until the Q2 launch shows that users stay. After that we scale them, as long as the readers they bring stay and join clubs. Paying to fill a leaky bucket wastes money.
+  \end{itemize}
+  \item \textbf{Readers who join must stay.} Keep churn low and engagement high with competitive group play, gamification (challenges, leagues, streaks, badges) and \textbf{new features shipped at a steady pace}, so the app always has something new to come back for.
+  \item \textbf{Engaged readers must become revenue.} Reach \textbf{800 paying subscribers (\apx{} \$32k ARR in December)}, which stay the base of our revenue, and add revenue that isn't a subscription. Together they bring \textbf{\apx{} \$64k into the business in Year 1} (Section~\ref{sec:rm-revenue}):
+  \begin{itemize}
+    \item \textbf{Affiliate ``buy this book'' links (Q4, B2C commission):} every book links to Fnac, Bertrand, Wook or Kobo, and we earn \tld5--8\% of each sale.
+    \item \textbf{Sponsored publisher challenges (Q3--Q4, B2B advertising):} publishers such as Porto Editora, LeYa or Penguin pay to run a challenge in the app, for example ``read it before the film'' or a launch-week challenge. This is native advertising instead of banner ads. Fnac also sponsors our Christmas challenge.
+    \item \textbf{One-off in-app purchases (from Q2, B2C):} cosmetic packs such as seasonal badges, club themes and avatar/pet items. They are never pay-to-win.
+    \item \textbf{Library licence (B2B2C):} a library pays a yearly fee and its members get Pro. In Year 1, two libraries pay a first-year pilot in Q4, and the licence grows from Year 2.
+    \item \textbf{Corporate reading clubs (Q4 pilot, B2B):} a company pays a yearly fee for reading clubs as an employee wellbeing perk. Two companies run a paid pilot in Q4.
+    \item \textbf{Year 2+ option:} e-reader partnerships (Kobo, Kindle: reading-progress sync plus co-marketing).
+  \end{itemize}
+\end{enumerate}
+
+The reader problem behind all three stays the same. Readers who want reading to be social have nowhere built for it: clubs lose momentum, friends can't see each other's progress, and the social side is spread across 3--4 apps. High engagement and low churn are how we prove we solved it. Each part has a target in the end-of-year scorecard.
+
+\textbf{North Star Metric: Weekly Active Readers (WAR).} These are users who started at least one \textbf{reading session} (the in-app reading timer) in the last 7 days. The reading session is the core action of the app. It is the reading itself, and it counts automatically as group activity: every minute read adds to the reader's challenge progress, league points and club goals. So the metric covers the outcome (people reading) and the differentiator (playing together) in one action, without leaving out readers who are reading solo that week.
+
+% -----------------------------------------------------------------
+\subsection{Prioritisation framework}\label{sec:rm-prio}
+
+We use \textbf{Now--Next--Later} as the roadmap framework, and \textbf{RICE} to rank initiatives inside each horizon.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Roadmap horizons.}
+\label{tab:horizons}
+\begin{tabularx}{\linewidth}{@{}llYl@{}}
+\toprule
+\textbf{Horizon} & \textbf{Quarters} & \textbf{Meaning} & \textbf{Confidence} \\
+\midrule
+\textbf{NOW} & Q1 & Committed. Scoped, staffed and in delivery. & High (\tld80\%) \\
+\textbf{NEXT} & Q2--Q3 & Planned. Q2 is the public launch, and Q3 builds on what Q2 shows. & Medium (\tld50\%) \\
+\textbf{LATER} & Q4+ & Direction, not commitment. Re-scored with real data before it moves to Next. & Low (\tld30\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Three placement rules, applied in this order:}
+
+\begin{enumerate}
+  \item \textbf{Riskiest assumption first.} The bet that matters most is ``readers come back when they read together competitively''. It goes first, at minimum scope, even though it is the largest piece of work.
+  \item \textbf{Dependencies.} An initiative can't start before what it depends on (e.g., no leagues without fair play, no Pro launch before the willingness-to-pay test). Spending that only pays off with loyal users, such as scaling paid ads, waits until the Q2 launch shows that users stay.
+  \item \textbf{RICE inside a horizon.} It orders work within a horizon and decides what gets cut first if capacity runs short:
+  \[
+    \text{RICE} = \frac{\text{Reach} \times \text{Impact} \times \text{Confidence}}{\text{Effort}}
+  \]
+\end{enumerate}
+
+\textbf{How we score RICE}
+
+\begin{itemize}
+  \item \textbf{Reach:} how many of our active users the initiative touches, on a 1--5 scale: 5 = all users, 4 = most users (more than half), 3 = a large group (about a quarter to a half), 2 = a small group (10--25\%), 1 = very few (under 10\%, such as a pilot with a few partners or a test cohort).
+  \item \textbf{Impact:} how much it moves the North Star (WAR), or revenue for the monetisation initiatives: 3 = massive, 2 = high, 1 = medium, 0.5 = low.
+  \item \textbf{Confidence:} how sure we are about the reach and impact estimates. 80\% = backed by data or a proven pattern, 50\% = a reasonable hypothesis not yet tested, 30\% = mostly a guess. The roadmap table in Section~\ref{sec:rm-roadmap} gives the evidence behind each value.
+  \item \textbf{Effort:} engineer-weeks, from the capacity plan (Section~\ref{sec:rm-capacity}).
+\end{itemize}
+
+Must-haves (legal, safety, measurement) are not scored. They are done regardless of their score.
+
+% -----------------------------------------------------------------
+\subsection{Year 1 roadmap}\label{sec:rm-roadmap}
+
+Year 1 has three goals, one for each part of the problem in Section~\ref{sec:rm-problem}: \textbf{Engage} (readers who join must stay), \textbf{Reach} (people must get to know \BC) and \textbf{Monetise} (engagement must become revenue). \textbf{Foundations} (safety, fair play, measurement) make the three possible and are not scored.
+
+Table~\ref{tab:roadmap} is the whole roadmap: every initiative, the quarter it ships, the goal it serves with its target, its RICE score and the evidence behind the score. Rows are grouped by quarter and ordered by RICE inside each quarter. Challenge clubs is the exception: it is the top priority of Q1 despite its lower score, because it tests the riskiest assumption (rule~1 in Section~\ref{sec:rm-prio}).
+
+\begin{landscape}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\linewidth}{@{}L{1.65cm}L{4.4cm}L{3.9cm}C{0.85cm}C{0.95cm}C{0.8cm}C{1.0cm}C{0.8cm}Y@{}}
+\caption{Year 1 roadmap: initiatives, targets, RICE scores and evidence.}\label{tab:roadmap}\\
+\toprule
+\textbf{Quarter} & \textbf{Initiative and features} & \textbf{Goal and target} & \textbf{Reach (1--5)} & \textbf{Impact (0.5--3)} & \textbf{Conf.} & \textbf{Effort (eng-wks)} & \textbf{RICE} & \textbf{Evidence behind the scores} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Quarter} & \textbf{Initiative and features} & \textbf{Goal and target} & \textbf{Reach (1--5)} & \textbf{Impact (0.5--3)} & \textbf{Conf.} & \textbf{Effort (eng-wks)} & \textbf{RICE} & \textbf{Evidence behind the scores} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{9}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Q1 $\cdot$ Now & \textbf{Challenge clubs}\newline Friends read different books and compete on reading time: shared challenge, reading timer, in-club ranking, group goals, club chat & \textbf{Engage:} \gte50\% of pilot challenge clubs finish their first 4-week challenge; members log reading \gte3 days a week & 5 & 3 & 50\% & 10 & \textbf{0.75} & Competing in groups works in nearby areas: half of Strava group-challenge participants were more active in the 30 days after joining [9], and Duolingo has run weekly leagues since 2018 [7]. No reading app has tested it, so confidence is 50\%. Works from day one with 3--5 friends, so it does not need an existing community. \textbf{Placed first by rule 1} despite its lower score. \\
+\midrule
+Q1 $\cdot$ Now & \textbf{Library search and catalog}\newline Search for books, save them to a catalog, label and organize them, start reading them, and browse other users' catalogs & \textbf{Engage:} \gte70\% of new users add \gte3 books to their catalog in week 1 & 5 & 2 & 80\% & 4 & \textbf{2.00} & Every competitor has shelves (Goodreads, StoryGraph) [2]. The challenge timer needs a book to time, so Challenge clubs depends on it (rule 2). The Open Library or Google Books API gives us book data for free. \\
+\midrule
+Q1 $\cdot$ Now & \textbf{Streaks, badges and goals}\newline Daily reading streak, badges, personal reading goals. This will help the user to stay engaged & \textbf{Engage:} \gte40\% of WAU keep a streak & 5 & 2 & 80\% & 4 & \textbf{2.00} & Duolingo's streak redesign raised day-14 retention by 3.3\% [6]. Busuu saw 15\% more sessions after adding a streak [8]. Fable and Bookly use streaks and achievements in our own category [3][4]. \\
+\midrule
+Q1 $\cdot$ Now & \textbf{Book/journey activation}\newline QR code to enter in groups, onboarding in the app, ISBN Scan to add book & \textbf{Reach:} \gte50\% join a club and read within 7 days & 5 & 2 & 80\% & 6 & \textbf{1.33} & The course guidance uses first-week activation as the model initiative for a new product [1]. Import and scanning remove the cost of switching from Goodreads, where our persona already logs her books. \\
+\midrule
+Q1 $\cdot$ Now & \textbf{Book clubs and friends}\newline Cooperative book clubs, real-time chat that is spoiler-safe by chapter, friends, read-together requests & \textbf{Engage:} \gte60\% of pilot book clubs active every week & 4 & 2 & 80\% & 7 & \textbf{0.91} & Readers already use spoiler-free chapter rooms (Fable [3]) and buddy reads (StoryGraph [2]). Spoilers and coordinating across chat apps are the main frustrations of our host persona. \\
+\midrule
+Q2 $\cdot$ Next & \textbf{Levels, XP and power-ups}\newline Every reading minute earns XP; readers level up and unlock titles. Paid power-ups (double XP for a day, extra trivia hints) boost personal level only, never club rankings or league points & \textbf{Engage + Monetise:} \gte60\% of WAU reach level 3 in their first month; \gte3\% of WAU buy a power-up & 5 & 2 & 50\% & 6 & \textbf{0.83} & Duolingo uses XP, levels and paid boosts bought with gems in the same way. Keeping power-ups out of rankings protects fair competition. 50\% because we have not tested paid boosts with readers. \\
+\midrule
+Q2--Q3 $\cdot$ Next & \textbf{Hosts, partners and paid ads}\newline Host programme (badges, host dashboard, early access), referral, Fnac partnership, 10 libraries, paid social ads and BookTok creators (small in Q2, scaled from Q3, Christmas campaign in Q4) & \textbf{Reach:} host activation \gte40\% (Q2), \gte1,500 partner sign-ups (Q3), 67,000 registered users by December & 4 & 2 & 50\% & 7 & \textbf{0.57} & Teacher feedback: big partners such as Fnac can spread the app widely without much spending. But Fnac only says yes once we have a community to show, so we approach it in Q3. 50\% until the pilot shows real host activation. \\
+\midrule
+Q2 $\cdot$ Next & \textbf{Leagues and live trivia}\newline Opt-in weekly leagues, live book trivia against friends & \textbf{Engage:} \gte40\% of WAU play a league; D30 \gte20\% & 3 & 3 & 50\% & 12 & \textbf{0.38} & Duolingo grew its weekly leagues from 5 to 10 tiers after testing them [7]. Confidence depends on the Q1 pilot result. Trivia questions also check that people really read (fair play). \\
+\midrule
+Q3 $\cdot$ Next & \textbf{Foreign-language reading challenges}\newline Challenges to read a book in another language, language badges, a language filter in the catalog & \textbf{Engage:} \gte15\% of WAU join a language challenge & 2 & 2 & 50\% & 3 & \textbf{0.67} & Reading books in the language you are learning is a common way to practise it, and many Portuguese readers already read in English. Cheap because it reuses the challenge engine. 50\% because it is an assumption we have not tested. \\
+\midrule
+Q3 $\cdot$ Next & \textbf{Avatars, reading pet and streak repair}\newline Profile avatar, a pet that grows when you read, streak repair earned by reading & \textbf{Engage:} \gte50\% of WAU keep a streak or earn a badge & 4 & 1 & 80\% & 6 & \textbf{0.53} & Duolingo's companion mechanics are already familiar to our persona (Section~\ref{sec:positioning}). Earned repair keeps the streak benefit [6] without paid protection. The pet and avatar items are also the products of the cosmetic shop. \\
+\midrule
+Q3 $\cdot$ Next & \textbf{Book reviews}\newline Ratings and reviews on every book page. Other users' reviews help readers decide whether a book is worth starting & \textbf{Engage:} \gte25\% of finished books get a review & 4 & 1 & 50\% & 5 & \textbf{0.40} & Parity feature that every competitor has. Moved from Q1 to Q3 to keep Q1 within its 33 engineer-weeks; it ships with the affiliate ``buy this book'' links, which sit on every review page. \\
+\midrule
+Q3 $\cdot$ Next & \textbf{Club-vs-club seasons}\newline Team goals between clubs over a season, with a season ranking & \textbf{Engage:} \gte60\% of clubs still active at week 8 & 3 & 2 & 50\% & 8 & \textbf{0.38} & On Strava, club membership and group-challenge participation grew 37\% in a year [9], so people like competing as a team. Team goals also reduce the risk that competition crowds out the joy of reading. Confidence is updated with the Q2 league data. \\
+\midrule
+Q3--Q4 $\cdot$ Later & \textbf{Partner and event revenue + cosmetic shop}\newline Sponsored publisher challenges (1 in Q3 on the existing challenge engine, 3 at Christmas), Fnac-sponsored Christmas challenge, affiliate ``buy this book'' links, Christmas cosmetic pack & \textbf{Monetise:} 4 paid publisher challenges + Fnac Christmas sponsorship; \apx{} \$64k collected in Year 1 (all streams) & 4 & 1 & 30\% & 6 & \textbf{0.20} & Teacher feedback on revenue diversification. Q4 is the main book-buying season, when publishers and retailers spend on marketing. 30\% because no retailer or publisher has agreed yet. \\
+\midrule
+Q4 $\cdot$ Later & \textbf{Host-made challenges and seasonal events}\newline Hosts create their own challenge formats; seasonal events (summer reading, Christmas) & \textbf{Engage:} \gte20\% of WAR play a host-made challenge & 4 & 2 & 50\% & 8 & \textbf{0.50} & The Year 1--3 strategy plan already calls for seasonal events and community-made games. Hosts create new content at no cost to us. \\
+\midrule
+Q4 $\cdot$ Later & \textbf{Ebook gifts}\newline Buy an ebook and send it to a friend or a club member as a gift & \textbf{Monetise:} \gte100 ebooks gifted in the Christmas season & 2 & 2 & 30\% & 3 & \textbf{0.40} & Amazon lets Kindle users gift ebooks. Christmas is the main book-buying season. Depends on In-app ebooks (rule 2). \\
+\midrule
+Q4 $\cdot$ Later & \textbf{In-app ebooks (partners or licensed)}\newline Buy and read ebooks inside \BC{} from publisher or retailer partners (e.g.\ Fnac); the reading timer runs automatically while you read & \textbf{Monetise:} \gte300 ebooks sold in Q4 (commission per sale) & 3 & 3 & 30\% & 12 & \textbf{0.23} & Removes the need to self-report reading time, so progress is verified automatically. Readium LCP is an open DRM standard for licensed ebooks. 30\% because publisher licensing deals are slow and no partner has agreed yet. \\
+\end{xltabular}
+}
+\end{landscape}
+
+\textbf{Timeline (2027).} Figure~\ref{fig:gantt} shows the same features in the order they ship, coloured by goal. Ebook gifts ship in December, after in-app ebooks, in time for Christmas.
+
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+    x unit=0.72cm,
+    y unit title=0.5cm,
+    y unit chart=0.5cm,
+    vgrid={*2{draw=none},{dashed, gray!60}},
+    hgrid={draw=gray!15},
+    title/.style={draw=gray!50, fill=headgray},
+    title label font=\scriptsize\bfseries,
+    bar height=0.6,
+    bar top shift=0.2,
+    bar label font=\scriptsize,
+    group label font=\scriptsize\bfseries,
+    group height=0.25,
+    group top shift=0.35,
+    group right shift=0,
+    group left shift=0,
+    group peaks height=0.1,
+  ]{1}{12}
+  \gantttitle{2027}{12} \\
+  \gantttitle{Q1}{3} \gantttitle{Q2}{3} \gantttitle{Q3}{3} \gantttitle{Q4}{3} \\
+  \gantttitle{Jan}{1} \gantttitle{Feb}{1} \gantttitle{Mar}{1} \gantttitle{Apr}{1} \gantttitle{May}{1} \gantttitle{Jun}{1} \gantttitle{Jul}{1} \gantttitle{Aug}{1} \gantttitle{Sep}{1} \gantttitle{Oct}{1} \gantttitle{Nov}{1} \gantttitle{Dec}{1} \\
+  % Engage
+  \ganttgroup[group/.append style={fill=engage}]{Engage}{1}{12} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Challenge clubs}{1}{3} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Library search and catalog}{1}{3} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Streaks, badges and goals}{1}{3} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Book clubs and friends}{1}{3} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Levels, XP and power-ups}{4}{6} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Leagues and live trivia}{4}{6} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Foreign-language reading challenges}{7}{9} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Avatars, reading pet and streak repair}{7}{9} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Book reviews}{7}{9} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Club-vs-club seasons}{7}{9} \\
+  \ganttbar[bar/.append style={fill=engage!70}]{Host-made challenges and seasonal events}{10}{12} \\
+  % Reach
+  \ganttgroup[group/.append style={fill=reach}]{Reach}{1}{9} \\
+  \ganttbar[bar/.append style={fill=reach!70}]{Book/journey activation}{1}{3} \\
+  \ganttbar[bar/.append style={fill=reach!70}]{Hosts, partners and paid ads}{4}{9} \\
+  % Monetise
+  \ganttgroup[group/.append style={fill=monetise}]{Monetise}{7}{12} \\
+  \ganttbar[bar/.append style={fill=monetise!70}]{Partner and event revenue + cosmetic shop}{7}{12} \\
+  \ganttbar[bar/.append style={fill=monetise!70}]{In-app ebooks (partners or licensed)}{10}{11} \\
+  \ganttbar[bar/.append style={fill=monetise!70}]{Ebook gifts}{12}{12}
+\end{ganttchart}
+\caption{\BC{} Year 1 roadmap timeline (2027), coloured by goal.}
+\label{fig:gantt}
+\end{figure}
+
+% -----------------------------------------------------------------
+\subsection{How we grow and make money}\label{sec:rm-grow}
+
+The plan rests on four levers: \textbf{partnerships, organic growth, paid ads and events}. Partnerships and events bring readers in and also earn money. Organic growth costs almost nothing. Paid ads are a cost that buys reach and speed. The \textbf{Pro subscription} stays the base of revenue.
+
+\subsubsection{The four levers}\label{sec:rm-levers}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{2.9cm}YYL{3.2cm}@{}}
+\caption{The four growth and revenue levers.}\label{tab:levers}\\
+\toprule
+\textbf{Lever} & \textbf{How it brings readers} & \textbf{How it brings money} & \textbf{Year 1 cost and timing} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lever} & \textbf{How it brings readers} & \textbf{How it brings money} & \textbf{Year 1 cost and timing} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Partnerships}\newline Fnac and other bookstores, libraries, publishers, club hosts & Hosts and libraries bring whole clubs, not single users, from Q1. Once we have a community to show, Fnac promotes the app in store and in its newsletter (from Q3). This is the cheapest channel. & Affiliate commission (\tld5--8\%) on books bought through our links. Publishers pay for sponsored challenges (from Q3), and Fnac sponsors the Christmas challenge. Libraries and companies pay a licence (paid pilots in Q4). & \tld\$10k, spent mainly on host rewards and on materials for stores and libraries. Partners are not paid a fee. Quarter-by-quarter plan below the table. \\
+\midrule
+\textbf{Organic growth}\newline Friend invites and referral, word of mouth, app store search, our own BookTok/\allowbreak{}Bookstagram content & The app spreads itself: a challenge or a book club is only fun with friends, so every reader has a reason to invite others. App store search and our own (unpaid) social content bring readers who look for a reading app. & None directly, but organic users cost almost nothing to acquire, so the ones who pay are close to pure margin. & No extra budget \\
+\midrule
+\textbf{Paid ads}\newline Instagram/\allowbreak{}TikTok ads, paid BookTok/\allowbreak{}Bookstagram creators, app store ads & Reach and speed: they spread the brand faster than partners alone. Ads point to a challenge (``join the 30-day reading challenge''), not to the app in general. & None directly. It is a cost, and it must pay back through the users it brings. & At first we pay for ads before there is any revenue; after that, we reinvest 30\% of Year 1 revenue in ads \\
+\midrule
+\textbf{Events}\newline Live trivia nights, seasonal reading events, launch-week and ``read it before the film'' challenges, in-store events with Fnac & A reason to come back and to invite friends, and content for social media. & Publishers sponsor challenges and events. Seasonal cosmetic packs are sold during events. & In-app trivia nights and seasonal reading challenges with prizes from partners. No extra budget until partners come in. \\
+\end{xltabular}
+}
+
+\textbf{Partnerships: community first, partners second.} A partner only works with us once we have a community. Without readers we bring them nothing: Fnac wants buyers, publishers want an audience for their new releases, and libraries want proof that members use the app. So partnerships grow in steps, and each step uses the community and data from the step before. Only hosts and pilot libraries join before we have users, because what they get is a free tool for clubs they already run. Partners are not paid a fee: our costs are materials, rewards and prizes. The amounts are assumptions to confirm with Finance.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{0.9cm}L{3.3cm}YL{4.6cm}@{}}
+\caption{Partnership plan by quarter.}\label{tab:partnerships}\\
+\toprule
+\textbf{Quarter} & \textbf{Community we can show} & \textbf{Partners who join, and why they say yes} & \textbf{What we do} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Quarter} & \textbf{Community we can show} & \textbf{Partners who join, and why they say yes} & \textbf{What we do} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Q1 & No mature community yet: \apx1,000 monthly active users in the closed pilot (\apx3,300 registered) & \textbf{Real-life book clubs and book retailers.} We can't bring them customers yet, but clubs that join bring their own members and get a free tool that keeps them active and engaged online. & Pilot: printed materials and flyers, and direct contact with retailers, book clubs, libraries and student groups. \\
+\midrule
+Q2 & \apx2,500 monthly active users (\apx8,300 registered) & \textbf{More hosts and libraries}, convinced by the pilot clubs and libraries. We now have an audience of avid readers in book clubs, which makes it easier to convince retailers to work with us, and their marketing helps us grow the user base. & Monthly book vouchers for the most active hosts. Start talks with publishers about sponsored challenges (from Q3) and with retailers about selling ebooks in the app (from Q4). \\
+\midrule
+Q3 & \apx10,000 monthly active users (\apx33,300 registered) & \textbf{Fnac + 10 libraries + the first publisher.} We can now show Fnac an engaged reading audience that buys books. & In-store displays and a co-branded challenge with prizes at Fnac. An onboarding kit for each new library. First sponsored publisher challenge (the publisher pays \tld\$2.5k). \\
+\midrule
+Q4 & \apx20,000 monthly active users (\apx67,000 registered) & \textbf{Publishers} (sponsored challenges need an audience), \textbf{Fnac} for Christmas, and \textbf{libraries} and \textbf{companies} that pay a first-year pilot based on their members' usage. & Christmas co-branded challenge \textbf{sponsored by Fnac} (Fnac pays \tld\$5k). 3 sponsored publisher challenges (\tld\$4k each). Paid licence pilots with 2 libraries and 2 companies. \\
+\end{xltabular}
+}
+
+The go-to-market budget is \textbf{\$32k}. Partnerships and organic growth bring most readers at little cost, and paid ads add reach and speed. Target channel mix of sign-ups by Q4: \textbf{\gte45\% partners and hosts, \gte25\% organic, \lte30\% paid ads}. \textbf{Ads stay small until Q2 shows that users stay}, because paying to fill a leaky bucket wastes money.
+
+\subsubsection{Revenue streams}\label{sec:rm-revenue}
+
+Table~\ref{tab:revenue-streams} lists every Year 1 revenue stream.
+
+\begin{landscape}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\linewidth}{@{}L{3.3cm}L{2.1cm}L{3.6cm}L{1.6cm}L{3.5cm}L{3.5cm}Y@{}}
+\caption{Year 1 revenue streams.}\label{tab:revenue-streams}\\
+\toprule
+\textbf{Stream} & \textbf{Who pays} & \textbf{Price} & \textbf{Starts} & \textbf{Year 1 target} & \textbf{Estimated Year 1 revenue (gross, average user base)} & \textbf{Cumulative Year 1 revenue (gross, sum of quarters on the end-of-quarter user base from Section~\ref{sec:rm-levers})} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stream} & \textbf{Who pays} & \textbf{Price} & \textbf{Starts} & \textbf{Year 1 target} & \textbf{Estimated (average user base)} & \textbf{Cumulative (end-of-quarter user base)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Pro subscription} (base) & Avid readers & \$4.99/month or \textbf{\$39.99/year}. We push the founders' annual plan, so \tld70\% of payers pay the year upfront & Q1 & \textbf{800 paying (4\% of 20k active) \apx{} \$32k ARR in December} & \textbf{\apx{} \$26.6k}: 70\% of 800 payers \tms{} \$40 upfront + monthly payers on the average base & \textbf{\apx{} \$28.4k}: 70\% of 800 payers \tms{} \$40 upfront + 30\% of (40 + 100 + 400 + 800) payers \tms{} \$15 per quarter \\
+\midrule
+\textbf{Cosmetic shop:} pet items, avatar items, club themes, seasonal badges & Engaged readers & \$1--3 per pack (assumption) & Q2, Christmas pack in Q4 & \gte3\% of active users buy a pack each quarter & \textbf{\apx{} \$1.9k} & \textbf{\apx{} \$2.5k}: (2,500 + 10,000 + 20,000) users \tms{} 3\% \tms{} \$2 + \tld\$0.5k Christmas pack \\
+\midrule
+\textbf{Affiliate ``buy this book'' links:} Fnac, Bertrand, Wook, Kobo & Retailers & \tld5--8\% commission per sale (assumption) & Q4 & Click-through on \gte5\% of book pages viewed & \textbf{\apx{} \$0.7k} & \textbf{\apx{} \$0.9k}: 20,000 Q4 users \tms{} 5\% buy one \$15 book \tms{} 6\% \\
+\midrule
+\textbf{Sponsored publisher challenges:} Porto Editora, LeYa, Penguin & Publishers & \tld\$2.5k--4k per challenge (assumption) & Q3 & 4 paid challenges: 1 in Q3, 3 at Christmas & \textbf{\apx{} \$14.5k} & \textbf{\apx{} \$14.5k}: 1 \tms{} \$2.5k (Q3) + 3 \tms{} \$4k (Christmas) \\
+\midrule
+\textbf{Fnac Christmas sponsorship} & Fnac & \tld\$5k (assumption) & Q4 & Fnac pays for the co-branded Christmas challenge & \textbf{\apx{} \$5k} & \textbf{\apx{} \$5k} \\
+\midrule
+\textbf{Library licence} & Public libraries & \tld\$4k per library per year (assumption) & Paid pilot Q4 & 2 libraries pay their first year upfront. Year 2: 5 libraries \apx{} \$20k ARR & \textbf{\apx{} \$8k} & \textbf{\apx{} \$8k}: 2 \tms{} \$4k \\
+\midrule
+\textbf{Corporate reading clubs} & Companies (employee wellbeing perk) & \tld\$2.5k per company per year (assumption) & Paid pilot Q4 & 2 companies pay a first-year pilot & \textbf{\apx{} \$5k} & \textbf{\apx{} \$5k}: 2 \tms{} \$2.5k \\
+\midrule
+\textbf{Total Year 1} & & & & & \textbf{\apx{} \$62k} & \textbf{\apx{} \$64k} \\
+\end{xltabular}
+}
+\end{landscape}
+
+\textbf{How we estimate revenue.} We aim for \textbf{20,000 active users by December}, growing in the same steps as the partnership plan in Section~\ref{sec:rm-levers}: about 1,000 active users at the end of Q1, 2,500 at the end of Q2, 10,000 at the end of Q3 and 20,000 at the end of Q4. The \textbf{average} column uses the average number of active users in each period (5,875 over the year, \tld15,000 in Q4). The \textbf{cumulative} column applies each quarter's end-of-quarter user base from Section~\ref{sec:rm-levers} to the whole quarter and adds the four quarters (\$15 per monthly payer per quarter). Annual plans are counted when they are paid, because the money comes in upfront. Partner deals (publishers, Fnac, libraries, companies) are fixed amounts, so they are the same in both columns. All amounts are gross, before VAT and store fees, and the partner prices are assumptions to confirm with Finance and Partnerships.
+
+Every stream keeps two rules: \textbf{clubs stay free} (joining and creating challenge clubs and book clubs) and \textbf{nothing is pay-to-win} (paid power-ups only boost your personal level, never club rankings or league points; no paid streak protection; no banner ads). Pro charges for personal value only.
+
+\subsubsection{How we measure monetisation}\label{sec:rm-monmeasure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Monetisation metrics by quarter.}
+\label{tab:monetisation}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}YC{1.8cm}C{1.2cm}C{1.2cm}@{}}
+\toprule
+\textbf{Metric} & \textbf{What it tells us} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
+\midrule
+Founders' pre-sales & Readers pay before we build billing & \textbf{\gte100} & n/a & n/a \\
+Paying subscribers (conversion = 4\% of active users) & Customer base & 100 pre-sales & 400 & \textbf{800} \\
+ARR, gross (Pro + library and company licences) & Size of recurring revenue & \tld\$3k & \tld\$16k & \textbf{\tld\$45k} \\
+Pro monthly churn & Payers that are continuously paying & n/a & \lte6\% & \lte6\% \\
+ARPU (money collected $\div$ active users in December) & Revenue per user, including non-subscription lines & n/a & n/a & \gte{} \$3.20 \\
+Non-subscription revenue lines live & Revenue depends less on the 4\% conversion assumption & 1 (shop) & 2 & \textbf{6} \\
+\textbf{Money collected, cumulative} (all streams) & Progress towards the Year 1 target & \tld\$4k & \tld\$17k & \textbf{\tld\$64k} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------
+\subsection{KPIs we track}\label{sec:rm-kpis}
+
+\textbf{North Star: Weekly Active Readers (WAR)}, as defined in Section~\ref{sec:rm-problem}. The customer journey in Figure~\ref{fig:journey} shows the one metric that matters at each stage.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    stage/.style={draw, rounded corners=3pt, fill=engage!8, draw=engage!70,
+                  text width=3.6cm, align=center, font=\small, minimum height=1.6cm,
+                  inner sep=4pt},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, gray!70!black},
+    node distance=1.0cm and 1.1cm,
+  ]
+  \node[stage] (A) {\textbf{Discover}\\partners, organic, paid ads, events\\\gte45\% of sign-ups from partners and hosts};
+  \node[stage, right=of A] (B) {\textbf{Activate}\\joins a club + reads in 7 days\\\gte60\%};
+  \node[stage, right=of B] (C) {\textbf{Engage}\\WAR (North Star)\\DAU/MAU \gte20\%};
+  \node[stage, below=of C] (D) {\textbf{Retain}\\D30 \gte22\%\\club alive at week 8 \gte60\%};
+  \node[stage, below=of B] (E) {\textbf{Convert}\\4\% of MAU pay\\Pro churn \lte6\%/month};
+  \node[stage, below=of A] (F) {\textbf{Refer}\\host activation \gte45\%};
+
+  \draw[arr] (A) -- (B);
+  \draw[arr] (B) -- (C);
+  \draw[arr] (C) -- (D);
+  \draw[arr] (D) -- (E);
+  \draw[arr] (D.south) -- ++(0,-0.45) -| (F.south);
+  \draw[arr] (F) -- (A);
+\end{tikzpicture}
+\caption{Customer journey and the metric that matters at each stage.}
+\label{fig:journey}
+\end{figure}
+
+Table~\ref{tab:kpis} holds the KPIs we review every week. The \textbf{Problem} column shows which part of the problem in Section~\ref{sec:rm-problem} each one proves solved by December. \textbf{Leading} metrics move first and warn us early, and \textbf{lagging} metrics confirm the result.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{xltabular}{\linewidth}{@{}L{1.6cm}YL{1.1cm}L{1.6cm}L{1.6cm}L{1.5cm}L{1.0cm}L{1.1cm}@{}}
+\caption{KPIs reviewed every week, with quarterly targets.}\label{tab:kpis}\\
+\toprule
+\textbf{Stage} & \textbf{KPI} & \textbf{Type} & \textbf{Problem} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stage} & \textbf{KPI} & \textbf{Type} & \textbf{Problem} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Acquisition & Registered users (cumulative) & Lagging & 1. Brand & 3,300 & 8,300 & 33,300 & \textbf{67,000} \\
+Engagement & Monthly active users (30\% of registered) & Lagging & 2. Stay & 1,000 & 2,500 & 10,000 & \textbf{20,000} \\
+Brand & Aided brand awareness among target readers in Portugal & Lagging & 1. Brand & n/a & baseline & \gte5\% & \textbf{\gte10\%} \\
+Acquisition & Organic share of sign-ups (invites, word of mouth, app store, own content) & Leading & 1. Brand & n/a (pilot) & \gte15\% & \gte20\% & \textbf{\gte25\%} \\
+Referral & Host activation (host creates a club, \gte5 join in 7 days) & Leading & 1. Brand & \gte40\% & \gte40\% & \gte45\% & \gte45\% \\
+Activation & First-week activation (joins a club and reads in 7 days) & Leading & 2. Stay & 50\% & 55\% & 60\% & 60\% \\
+Engagement & \textbf{WAR (North Star)} & Lagging & 2. Stay & 500 & 1,000 & 4,000 & \textbf{8,000} \\
+Engagement & DAU/MAU & Leading & 2. Stay & \gte20\% & \gte20\% & \gte20\% & \gte20\% \\
+Retention & D30 retention & Lagging & 2. Stay & \gte25\% (pilot) & \textbf{\gte20\%} & \gte22\% & \gte22\% \\
+Retention & \% of registered users in an active club & Leading & 2. Stay & \gte60\% & \textbf{\gte30\%} & \gte45\% & \gte45\% \\
+Retention & Clubs still active 8 weeks after creation & Lagging & Reader problem & baseline (Q1 survey) & \gte60\% & \gte60\% & \gte60\% \\
+Conversion & Paying subscribers (detail in Section~\ref{sec:rm-monmeasure}) & Lagging & 3. Revenue & n/a & 100 pre-sales & 400 & \textbf{800} \\
+\end{xltabular}
+}
+
+\textbf{Guardrails} (must not get worse while we grow):
+
+\begin{itemize}
+  \item \textbf{Safety:} \lte1 report per 1,000 chat messages, median report response \lte24h.
+  \item \textbf{Fair play:} \lte2\% of league results flagged as suspicious.
+  \item \textbf{Healthy streaks:} churn in the 7 days after a broken streak \lte{} overall weekly churn, so streak anxiety doesn't push readers out.
+\end{itemize}
+
+% -----------------------------------------------------------------
+\subsection{Does the plan fit? Capacity}\label{sec:rm-capacity}
+
+4 engineers \tms{} \tld44 productive weeks \tms{} \tld75\% focus \apx{} \textbf{132 engineer-weeks a year, 33 per quarter}. The architect and QA support every initiative and are not counted here. The PM owns every initiative.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Engineering capacity by workstream and quarter (engineer-weeks).}
+\label{tab:capacity}
+\begin{tabularx}{\linewidth}{@{}YL{1.6cm}*{4}{C{0.75cm}}C{0.9cm}C{0.9cm}@{}}
+\toprule
+\textbf{Workstream (roadmap initiatives)} & \textbf{Goal} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} & \textbf{Total} & \textbf{Share} \\
+\midrule
+A. Competitive play (challenge clubs, leagues and live trivia, foreign-language challenges, club-vs-club seasons, host-made challenges) & Engage & 10 & 12 & 11 & 8 & \textbf{41} & 31\% \\
+B. Book clubs and social (book clubs and friends, book reviews) & Engage & 7 & 0 & 5 & 0 & \textbf{12} & 9\% \\
+C. Gamification (streaks and badges; levels, XP and power-ups; avatars, reading pet and streak repair) & Engage & 4 & 6 & 6 & 0 & \textbf{16} & 12\% \\
+D. Activation (library search and catalog, book/journey activation) & Reach & 10 & 0 & 0 & 0 & \textbf{10} & 8\% \\
+E. Growth (hosts, partners and paid ads) & Reach & 0 & 4 & 3 & 0 & \textbf{7} & 5\% \\
+F. Monetisation (partner and event revenue + cosmetic shop, in-app ebooks, ebook gifts) & Monetise & 0 & 0 & 3 & 18 & \textbf{21} & 16\% \\
+Foundations (safety and reporting, analytics, fair play, billing, ebook licensing compliance) & Foundation & 2 & 6 & 0 & 3 & \textbf{11} & 8\% \\
+Launch hardening, buffer and tech debt & n/a & 0 & 5 & 5 & 4 & \textbf{14} & 11\% \\
+\midrule
+\textbf{Total (capacity 33 per quarter)} & & \textbf{33} & \textbf{33} & \textbf{33} & \textbf{33} & \textbf{132} & 100\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each workstream row adds up the effort of its initiatives in the roadmap table (Section~\ref{sec:rm-roadmap}). Initiatives that span two quarters are split: hosts, partners and paid ads 4 + 3, and partner and event revenue 3 + 3.
+
+The three Engage workstreams get \textbf{52\%} of engineering, because the game loop is the differentiator. Growth and the willingness-to-pay test cost little engineering time because Marketing, Partnerships and Product Analytics do most of that work. This follows the brief's advice for a new product: \textbf{the minimum build that produces the maximum information}.
+
+Q1 is fully booked: the five Q1 initiatives take 31 engineer-weeks, which leaves 2 for the safety and analytics basics the closed pilot needs. To make this fit, book reviews (the lowest-scoring Q1 initiative, and a parity feature) moved to Q3. If Q1 slips, book clubs and friends is the next candidate to move, because challenge clubs alone can test the riskiest assumption.
+
+% -----------------------------------------------------------------
+\subsection{How the roadmap stays continuous}\label{sec:rm-continuous}
+
+\begin{itemize}
+  \item \textbf{Every 2 weeks:} a release. At least one new engagement feature or experiment ships each month, so returning readers always find something new.
+  \item \textbf{Weekly:} KPI review against the table in Section~\ref{sec:rm-kpis} (PM + Product Analytics).
+  \item \textbf{Monthly:} roadmap review with stakeholders. Initiatives can be re-scoped, but their target outcomes stay.
+  \item \textbf{Quarterly:} re-planning. Next moves into Now, Later is re-scored with RICE on real data, and a new quarter is added at the end, so the roadmap always looks about 12 months ahead.
+\end{itemize}
+
+% =================================================================
+\section{MVP}\label{sec:mvp}
+
+The clickable MVP prototype lives in the \texttt{mockup/} folder of the project repository. Run it with:
+
+\begin{center}
+\texttt{cd mockup \&\& python3 -m http.server 8080}
+\end{center}
+
+and open \url{http://localhost:8080/#Main.dc.html} (present mode) or \url{http://localhost:8080} (all screens).
+
+The AI prompt that generated it is in \texttt{claude\_design\_prompt.md}.
+
+% =================================================================
+\section*{References}\label{sec:references}
+\addcontentsline{toc}{section}{References}
+
+References are grouped by section. The numbers match the in-text citations of each section.
+
+\newcommand{\refsection}[1]{\subsection*{#1}}
+\newenvironment{reflist}
+  {\begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em, itemsep=0.35em]\small\raggedright}
+  {\end{enumerate}}
+
+\refsection{Section~\ref{sec:positioning}. Product Positioning}
+\begin{reflist}
+  \item J. Melegati and R. Neves, ``Product Positioning,'' Product Management course slides, Master in Software Engineering, 2026/27.
+  \item The StoryGraph, ``StoryGraph: Reading Tracker,'' Apple App Store. \url{https://apps.apple.com/app/1570489264}
+  \item The StoryGraph, ``Buddy reads and readalongs on The StoryGraph,'' Help Center. \url{https://thestorygraph.freshdesk.com/support/solutions/articles/79000141943-buddy-reads-and-readalongs-on-the-storygraph}
+  \item Fable Group Inc., ``Fable: Track \& Discuss Books,'' Apple App Store. \url{https://apps.apple.com/app/1488170618}
+  \item Bookly, ``Bookly: Book Tracker,'' Apple App Store. \url{https://apps.apple.com/gb/app/id1085047737}
+  \item Bookly, ``Bookly: Book tracker manager,'' Apple App Store (US pricing). \url{https://apps.apple.com/us/app/id1085047737}
+  \item N. Odunayo, ``The H2 2023 Community Roadmap,'' \textit{The One-Woman Dev Team Diaries}, Buttondown. \url{https://buttondown.com/nodunayo/archive/151-the-h2-2023-community-roadmap}
+  \item The StoryGraph, ``Public Roadmap,'' StoryGraph Roadmap. \url{https://roadmap.thestorygraph.com/}
+\end{reflist}
+
+\refsection{Section~\ref{sec:market}. Market Opportunity (Investment Case)}
+\begin{reflist}
+  \item Eurostat, ``EU population continued to grow in 2025,'' 10 July 2026. \url{https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260710-3}
+  \item Eurostat, ``Younger people and women in the EU read more books,'' 9 August 2024; 2022 survey data. \url{https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240809-2}
+  \item Eurostat, ``Persons reading books in the last 12 months by sex, age, educational attainment and number of books,'' dataset ilc\_scp27. \url{https://ec.europa.eu/eurostat/databrowser/view/ilc_scp27/default/table?lang=en}
+  \item Publishers Weekly, ``Fable Surpasses 5 Million Users,'' 6 August 2026. \url{https://www2.publishersweekly.com/pw/by-topic/digital/content-and-e-books/article/100996-fable-passes-5-million-users.html}
+  \item Internal \BC{} documentation, Product Positioning and Competitive Benchmark, 2026.
+  \item Duolingo, Q4 and Full-Year 2025 Shareholder Letter, 2026. \url{https://www.sec.gov/Archives/edgar/data/1562088/000162828026012246/q4fy25duolingo12-31x25shar.htm}
+\end{reflist}
+
+\refsection{Section~\ref{sec:roadmap}. Continuous Roadmap \& Measuring Success}
+\begin{reflist}
+  \item J. Melegati and R. Neves, ``Continuous Roadmap'' and ``Prioritisation,'' Product Management course slides, Master in Software Engineering, 2026/27.
+  \item The StoryGraph, ``Buddy reads and readalongs on The StoryGraph,'' Help Center. \url{https://thestorygraph.freshdesk.com/support/solutions/articles/79000141943-buddy-reads-and-readalongs-on-the-storygraph}
+  \item Fable Group Inc., ``Fable: Track \& Discuss Books,'' Apple App Store. \url{https://apps.apple.com/app/1488170618}
+  \item Bookly, ``Bookly: Book tracker manager,'' Apple App Store (US pricing). \url{https://apps.apple.com/us/app/id1085047737}
+  \item Beanstack, ``Reading motivation and gamification.'' \url{https://beanstack.com/features/reading-motivation-gamification}
+  \item Duolingo, ``Improving the streak,'' Duolingo Blog. \url{https://blog.duolingo.com/improving-the-streak}
+  \item Duolingo, ``Duolingo leagues and leaderboards,'' Duolingo Blog. \url{https://blog.duolingo.com/duolingo-leagues-leaderboards/}
+  \item Sensor Tower, ``Duolingo's streak feature and app engagement growth.'' \url{https://sensortower.com/blog/duolingo-streak-feature-app-engagement-growth}
+  \item BikeRadar, ``Strava Year in Sport 2021 report.'' \url{https://www.bikeradar.com/news/strava-year-in-sport-2021/}
+\end{reflist}
+
+\end{document}
