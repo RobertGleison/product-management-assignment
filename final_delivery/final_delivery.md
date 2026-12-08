@@ -1,4 +1,4 @@
-# Product Management – Practical Project: ReadChamp
+# Product Management – Practical Project: BookChamp
 
 ## Contents
 
@@ -24,7 +24,7 @@
 | **the impact of which is** | readers struggle to find people reading the same book, book clubs fall apart across scattered chat apps, and with no motivation or accountability reading habits fade, so people read less |
 | **a successful solution would** | give readers one place to track what they read, discuss books without spoilers, read together in clubs with shared progress, and compete with friends in challenges, turning reading into a social habit they keep coming back to |
 
-**Short version:** Reading is lonely. Readers can't easily find others reading the same book, clubs scatter across chat apps, and with no one to share progress with, the habit fades. Bookmarked makes reading social so people keep reading.
+**Short version:** Reading is lonely. Readers can't easily find others reading the same book, clubs scatter across chat apps, and with no one to share progress with, the habit fades. BookChamp makes reading social so people keep reading.
 
 ### Focus
 
@@ -42,7 +42,7 @@ Our core problem is **isolation**. Reading less is its **consequence**, and it i
 
 **"Turn reading into a shared adventure people play together, so no reader reads alone and no reading habit fades."**
 
-**Extended version:** For people who live reading as a lifestyle, ReadChamp! is where reading stays exciting book after book. Every book becomes a challenge to take on with others, every club becomes a team moving forward page by page, and every day of reading counts as visible progress worth celebrating. We see a future where dedicated readers grow their habit inside a community that keeps them motivated, accountable and coming back.
+**Extended version:** For people who live reading as a lifestyle, BookChamp! is where reading stays exciting book after book. Every book becomes a challenge to take on with others, every club becomes a team moving forward page by page, and every day of reading counts as visible progress worth celebrating. We see a future where dedicated readers grow their habit inside a community that keeps them motivated, accountable and coming back.
 
 ---
 
@@ -97,9 +97,9 @@ The benchmark shows that challenges, streaks and spoiler-safe group reading alre
 
 However, the gamification in these products is individual, and their social features centre on discussion. None of them offers competition between readers, which is the gap BookChamp addresses.
 
-Moreover, where gamification does exist in these products, it is a secondary feature rather than the centre of the experience. Fable describes itself as an app designed to find, discuss, and track books and TV shows [4]. Alongside reading streaks, its product covers book and TV clubs, reviews, reading statistics and an in-app ebook store [4]. Streaks are one tool among many, and the core value proposition is built around discovery, clubs and reviewing. apple
+Moreover, where gamification does exist in these products, it is a secondary feature rather than the centre of the experience. Fable describes itself as an app designed to find, discuss, and track books and TV shows [4]. Alongside reading streaks, its product covers book and TV clubs, reviews, reading statistics and an in-app ebook store [4]. Streaks are one tool among many, and the core value proposition is built around discovery, clubs and reviewing.
 
-When a product combines this many core capabilities, secondary features tend to compete for the user's attention, which adds complexity and reduces their visibility and adoption. StoryGraph illustrates this: its founder acknowledged publicly that a lot of people don't know that there's a dedicated Buddy Reads section [7], and users have formally requested that the buddy read and readalong links be moved to a more prominent place [8]. Even a social feature the product actively invests in can go unused when it is not at the centre of the experience. buttondown
+When a product combines this many core capabilities, secondary features tend to compete for the user's attention, which adds complexity and reduces their visibility and adoption. StoryGraph illustrates this: its founder acknowledged publicly that a lot of people don't know that there's a dedicated Buddy Reads section [7], and users have formally requested that the buddy read and readalong links be moved to a more prominent place [8]. Even a social feature the product actively invests in can go unused when it is not at the centre of the experience.
 
 BookChamp takes a deliberately different approach. Rather than adding gamification to a broad book-tracking platform, it makes competitive social reading the core of the product and keeps everything else to a minimum. Tracking, catalogue and discussion exist only to support the game loop. The result is a simple, direct experience: the user opens the app, logs their reading, and immediately sees their progress against friends and clubs. This focus is itself part of the differentiation. It lowers the learning curve, makes the main value obvious from the first session, and ensures that the features driving engagement are also the most visible ones.
 
@@ -351,7 +351,7 @@ For the mature-stage Year 3 scenario, the financial plan assumes:
 
 The Year 3 estimates are consistent with the proposed growth and monetization objectives.
 
-For Year 1, the financial scenario uses **800 paying subscribers at a 4% conversion rate**, corresponding to an acquisition scenario of 20,000 MAU. The initial customer acquisition model must establish a registered-user base large enough to support that active audience.
+For Year 1, the financial scenario uses **800 paying subscribers at a 4% conversion rate**, corresponding to an acquisition scenario of 20,000 MAU. At the 30% active rate, this requires approximately **67,000 registered users** by the end of Year 1 (20,000 / 30%).
 
 #### Evidence for Subscription Conversion
 
@@ -423,7 +423,7 @@ These are projections rather than confirmed revenues.
 
 #### Investment and Financial Opportunity
 
-The proposed Year 1 investment totals **$439,000**, including the fixed technical team required by the assignment.
+The proposed Year 1 investment totals **$394,000** (section 6), including the fixed technical team required by the assignment.
 
 The financial scenario is:
 
@@ -431,14 +431,14 @@ The financial scenario is:
 | Metric            | Year 1 | Year 2 | Year 3 |
 | ----------------- | ------ | ------ | ------ |
 | Revenue (rounded) | $64k   | $214k  | $703k  |
-| Costs             | $439k  | $460k  | $540k  |
-| Annual result     | -$375k | -$246k | +$163k |
-| Cumulative result | -$375k | -$621k | -$458k |
+| Costs             | $394k  | $460k  | $540k  |
+| Annual result     | -$330k | -$246k | +$163k |
+| Cumulative result | -$330k | -$576k | -$413k |
 
 
 Under these assumptions, BookChamp is projected to achieve a **positive annual result in Year 3**.
 
-However, its cumulative result remains negative at approximately **$458,000**, meaning that the investment has not yet been recovered.
+However, its cumulative result remains negative at approximately **$413,000**, meaning that the investment has not yet been recovered.
 
 The projections demonstrate a possible path toward annual operating profitability, subject to successful customer acquisition and monetization.
 
@@ -497,7 +497,7 @@ The opportunity supports a **GO decision with phased funding**, subject to vali
 
     - 517,500 registered accounts on the app.
     - At least 20% of registered accounts are weekly active and play in groups.
-    - Weekly active players complete, at least, 1  book per month. (We could measure this using a system of quizz-verified self reports…)
+    - Weekly active players complete at least 1 book per month, measured through quiz-verified self-reports.
 
 - **Customer focus**
 
@@ -577,11 +577,13 @@ The opportunity supports a **GO decision with phased funding**, subject to vali
 | **Total outside the team** | **$94k** |  |
 | **Total Year 1 budget** | **$394k** |  |
 
-### **Capacity of the 4 engineers:** 50% book clubs and chat, 30% reading timer and gamification, 20% catalog.
+### Capacity of the 4 engineers
+
+The 4 engineers give **132 engineer-weeks in Year 1 (33 per quarter)**. 52% go to the competitive game loop (competitive play, book clubs and gamification), 16% to monetisation, 13% to activation and growth, and 19% to foundations, launch hardening and buffer. Section 8.6 breaks this down by quarter.
 
 ### Internal Stakeholders Needed
 
-| **Stakeholder** | **Why they are key to ReadChamp** | **Risk if missing** |
+| **Stakeholder** | **Why they are key to BookChamp** | **Risk if missing** |
 | --- | --- | --- |
 | **Senior Leadership / Executive** | Approves the go/no-go and releases each funding step. Sponsors the product and decides on a pivot if the metrics fail. | No funding decision, no clear owner, slow pivots. |
 | **Finance** | Owns the budget, tracks burn rate and validates the subscription model (pricing, app-store fees, revenue forecast). | Budget overruns and an unreliable business case. |
@@ -600,18 +602,18 @@ The opportunity supports a **GO decision with phased funding**, subject to vali
 **Recommendation: CONDITIONAL GO**
 
 - **Investment vs. Costs:** Year 1 costs $394k ($300k team + $58k operations and marketing + $36k contingency). Social features (Challenge Groups and Book Clubs) make users invite their own friends, which keeps acquisition cost low.
-- **Return & Break-Even:** Freemium model. Free: basic catalog and 1 group. Pro ($4.99/month or $39.99/year): unlimited clubs, advanced stats, custom badges. At about $40 per paying user, we need ~9,850 paying subscribers to cover one year of costs (about 246k registered users at 4% conversion). The product reaches annual profitability in Year 3 ($828k revenue vs. $520k cost) and recovers the cumulative 3-year deficit (~$302k) in Year 4.
+- **Return & Break-Even:** Freemium model. Free: catalog, reading timer, and joining and creating challenge clubs and book clubs (groups always stay free). Pro ($4.99/month or $39.99/year): advanced stats, personalisation and custom badges. At about $40 per paying user, subscriptions alone would need ~9,850 paying subscribers to cover Year 1 costs (about 246k MAU at the Year 1 4% conversion, or 123k MAU at the mature 8%). The product reaches annual profitability in Year 3 ($703k revenue vs. $540k cost), but the cumulative 3-year deficit (~$413k) is only recovered after Year 3.
 - **Risk control:** Funding is released in two steps. The second half of the budget is released only if users stay and join groups (for example, Day-30 retention ≥ 20% and ≥ 30% of users in a group). If not, we pivot or stop after spending about half of the budget.
-- **Conclusion:** A clear differentiator (spoiler-free group chats + reading timer), a low starting cost and limited risk make moving forward with the investment recommended.
+- **Conclusion:** A clear differentiator (competitive group reading: challenge clubs, weekly leagues and club-vs-club seasons), a low starting cost and limited risk make moving forward with the investment recommended.
 
-|  | **Cost** | **Revenue** | Registered users (4% paying) |
-| --- | --- | --- | --- |
-| Year 1 | $394k | $18k | 11,250 (450 paying) |
-| Year 2 | $450k | $216k | 135,000 (5,400 paying) |
-| Year 3 | $520k | $828k | 517,500 (20,700 paying) |
-| **3-year total** | **$1.36M** | **$1.06M** | 517,500 total base (26,550 cumulative paid users) |
+|  | **Cost** | **Revenue** | **Registered users** | **MAU (30%)** | **Paying subscribers** |
+| --- | --- | --- | --- | --- | --- |
+| Year 1 | $394k | $64k | 67,000 | 20,000 | 800 (4% of MAU) |
+| Year 2 | $460k | $214k | 135,000 | 40,500 | 3,240 (8% of MAU) |
+| Year 3 | $540k | $703k | 517,500 | 155,000 | 12,400 (8% of MAU) |
+| **3-year total** | **$1.39M** | **$0.98M** | 517,500 by end of Year 3 | | |
 
-*Assumptions: 4% of registered users pay, about $40 per paying user per year.*
+*Assumptions (as in section 4): 30% of registered users are monthly active; 4% of MAU pay in Year 1 and 8% from Year 2; about $40 per paying user per year. Revenue includes subscriptions, licences, sponsorships, in-app purchases and affiliate commissions.*
 
 ---
 
@@ -624,16 +626,16 @@ BookChamp launches in Portugal in 2027 with no brand, no users and no revenue. T
 - **Problem (section 1):** people don't know BookChamp yet, readers who join must stay, and engaged readers must become revenue.
 - **North Star:** **Weekly Active Readers (WAR)**, the users who start at least one reading session a week.
 - **How we prioritise (section 2):** Now–Next–Later for the quarters and RICE inside each quarter. The riskiest assumption goes first: readers come back when they read together competitively.
-- **What we build (section 3):** one table with 20 initiatives across the four quarters. Q1 proves the loop in a closed pilot (challenge clubs, book clubs, streaks). Q2 launches publicly and tests whether readers will pay. Q3 launches Pro and grows through Fnac, libraries and ads. Q4 adds partner revenue, host-made challenges and the Christmas campaign.
-- **How we grow and make money (section 4):** four levers (partnerships, organic growth, paid ads and events). The Pro subscription costs $4.99/month or$39.99/year, plus a cosmetic shop, affiliate links, sponsored publisher challenges, a Fnac sponsorship, and library and company licences.
-- **Year 1 targets (section 5):** 11,250 registered users, 3,400 WAR, D30 retention ≥22%, 800 paying subscribers, **≈ $64k collected** and **≈ $45k of recurring revenue a year** by December.
-- **Does it fit (section 6):** 4 engineers give 132 engineer-weeks a year, and 45% of them go to the game loop that sets us apart.
+- **What we build (section 3):** one table with 16 initiatives across the four quarters. Q1 proves the loop in a closed pilot (challenge clubs, book clubs, streaks). Q2 launches publicly and tests whether readers will pay. Q3 launches Pro and grows through Fnac, libraries and ads. Q4 adds partner revenue, host-made challenges and the Christmas campaign.
+- **How we grow and make money (section 4):** four levers (partnerships, organic growth, paid ads and events). The Pro subscription costs $4.99/month or $39.99/year, plus a cosmetic shop, affiliate links, sponsored publisher challenges, a Fnac sponsorship, and library and company licences.
+- **Year 1 targets (section 5):** 67,000 registered users, 20,000 monthly active users, 8,000 WAR, D30 retention ≥22%, 800 paying subscribers, **≈ $64k collected** and **≈ $45k of recurring revenue a year** by December.
+- **Does it fit (section 6):** 4 engineers give 132 engineer-weeks a year (33 per quarter), and 52% of them go to the game loop that sets us apart.
 
 ### 1. The problem and the target metric
 
 **Problem we must have solved by December 2027:** We are starting from zero. No brand, no users and no revenue. Our users are also our first source of revenue, so the app depends on getting readers in and keeping them. By the end of Year 1 we must have solved three things:
 
-1. **Nobody knows BookChamp yet.** Build the brand in Portugal and grow to **11,250 registered users** through three channels working together:
+1. **Nobody knows BookChamp yet.** Build the brand in Portugal and grow to **67,000 registered users (20,000 monthly active)** through three channels working together:
    - **Partnerships:** Fnac, libraries and club hosts. This is the cheapest channel, and each host brings a whole club. However, this is only possible when we have a user base.
    - **Organic growth:** invites, word of mouth, app store search, and BookTok/Bookstagram content.
    - **Paid ads:** Instagram/TikTok, BookTok creators and app store ads. They give us reach and speed, and they spread the brand faster than the other two channels can.
@@ -690,19 +692,19 @@ Year 1 has three goals, one for each part of the problem in section 1: **Engage*
 The table is the whole roadmap: every initiative, the quarter it ships, the goal it serves with its 🎯 target, its RICE score and the evidence behind the score. Rows are grouped by quarter and ordered by RICE inside each quarter. Challenge clubs is the exception: it is the top priority of Q1 despite its lower score, because it tests the riskiest assumption (rule 1 in section 2).
 
 
-| Quarter       | Initiative and features                                                                                                                                                                                                                  | Goal and target                                                                                                   | Reach (1–5) | Impact (1-5) | Conf. | Effort (eng-weeks) | RICE     | Evidence behind the scores                                                                                                                                                                                                                                                                                                                                                                |
+| Quarter       | Initiative and features                                                                                                                                                                                                                  | Goal and target                                                                                                   | Reach (1–5) | Impact (0.5–3) | Conf. | Effort (eng-weeks) | RICE     | Evidence behind the scores                                                                                                                                                                                                                                                                                                                                                                |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------- | ------------ | ----- | ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Q1 · Now | **Challenge clubs** <br>Friends read different books and compete on reading time: shared challenge, reading timer, in-club ranking, group goals, club chat | **Engage:** ≥50% of pilot challenge clubs finish their first 4-week challenge; members log reading ≥3 days a week | 5 | 3 | 50% | 10 | **0.75** | Competing in groups works in nearby areas: half of Strava group-challenge participants were more active in the 30 days after joining \[9\], and Duolingo has run weekly leagues since 2018 \[7\]. No reading app has tested it, so confidence is 50%. Works from day one with 3–5 friends, so it does not need an existing community. **Placed first by rule 1** despite its lower score. |
-| Q1 · Now | **Library search and catalog**<br>The user can search new books, save to their catalog, label, them, start reading them, organize them and look at other users catalogue | **Engage:** ≥70% of new users add ≥3 books to their catalog in week 1 | 5 | 2 | 80% | 4 | **2.00** | Every competitor has shelves (Goodreads, StoryGraph) \[2\]. The challenge timer needs a book to time, so Challenge clubs depends on it (rule 2). The Open Library or Google Books API gives us book data for free. |
+| Q1 · Now | **Library search and catalog**<br>Search for books, save them to a catalog, label and organize them, start reading them, and browse other users' catalogs | **Engage:** ≥70% of new users add ≥3 books to their catalog in week 1 | 5 | 2 | 80% | 4 | **2.00** | Every competitor has shelves (Goodreads, StoryGraph) \[2\]. The challenge timer needs a book to time, so Challenge clubs depends on it (rule 2). The Open Library or Google Books API gives us book data for free. |
 | Q1 · Now | **Streaks, badges and goals**<br>Daily reading streak, badges, personal reading goals. This will help the user to stay engaged | **Engage:** ≥40% of WAU keep a streak | 5 | 2 | 80% | 4 | **2.00** | Duolingo's streak redesign raised day-14 retention by 3.3% \[6\]. Busuu saw 15% more sessions after adding a streak \[8\]. Fable and Bookly use streaks and achievements in our own category \[3\]\[4\]. |
 | Q1 · Now | **Book/journey activation**<br>QR code to enter in groups, onboarding in the app, ISBN Scan to add book | **Reach:** ≥50% join a club and read within 7 days | 5 | 2 | 80% | 6 | **1.33** | The course guidance uses first-week activation as the model initiative for a new product \[1\]. Import and scanning remove the cost of switching from Goodreads, where our persona already logs her books. |
 | Q1 · Now | **Book clubs and friends**<br>Cooperative book clubs, real-time chat that is spoiler-safe by chapter, friends, read-together requests | **Engage:** ≥60% of pilot book clubs active every week | 4 | 2 | 80% | 7 | **0.91** | Readers already use spoiler-free chapter rooms (Fable \[3\]) and buddy reads (StoryGraph \[2\]). Spoilers and coordinating across chat apps are the main frustrations of our host persona. |
-| Q1 · Now | **Book reviews**<br>Ratings and reviews on every book page. See other users reviews to see if the book is worth it to start reading | **Engage:** ≥25% of finished books get a review | 4 | 1 | 50% | 5 | **0.40** | Parity feature that every competitor has. Each review page carries a "buy this book" link (F3). |
 | Q2 · Next | **Levels, XP and power-ups**<br>Every reading minute earns XP; readers level up and unlock titles. Paid power-ups (double XP for a day, extra trivia hints) boost personal level only, never club rankings or league points | **Engage + Monetise:** ≥60% of WAU reach level 3 in their first month; ≥3% of WAU buy a power-up | 5 | 2 | 50% | 6 | **0.83** | Duolingo uses XP, levels and paid boosts bought with gems in the same way. Keeping power-ups out of rankings protects fair competition. 50% because we have not tested paid boosts with readers. |
-| Q2–Q3 · Next | **Hosts, partners and paid ads**<br>Host programme (badges, host dashboard, early access), referral, Fnac partnership, 10 libraries, paid social ads and BookTok creators (small in Q2, scaled from Q3, Christmas campaign in Q4) | **Reach:** host activation ≥40% (Q2), ≥1,500 partner sign-ups (Q3), 11,250 registered users by December | 4 | 2 | 50% | 7 | **0.57** | Teacher feedback: big partners such as Fnac can spread the app widely without much spending. But Fnac only says yes once we have a community to show, so we approach it in Q3. 50% until the pilot shows real host activation. |
+| Q2–Q3 · Next | **Hosts, partners and paid ads**<br>Host programme (badges, host dashboard, early access), referral, Fnac partnership, 10 libraries, paid social ads and BookTok creators (small in Q2, scaled from Q3, Christmas campaign in Q4) | **Reach:** host activation ≥40% (Q2), ≥1,500 partner sign-ups (Q3), 67,000 registered users by December | 4 | 2 | 50% | 7 | **0.57** | Teacher feedback: big partners such as Fnac can spread the app widely without much spending. But Fnac only says yes once we have a community to show, so we approach it in Q3. 50% until the pilot shows real host activation. |
 | Q2 · Next | **Leagues and live trivia**<br>Opt-in weekly leagues, live book trivia against friends | **Engage:** ≥40% of WAU play a league; D30 ≥20% | 3 | 3 | 50% | 12 | **0.38** | Duolingo grew its weekly leagues from 5 to 10 tiers after testing them \[7\]. Confidence depends on the Q1 pilot result. Trivia questions also check that people really read (fair play). |
 | Q3 · Next | **Foreign-language reading challenges**<br>Challenges to read a book in another language, language badges, a language filter in the catalog | **Engage:** ≥15% of WAU join a language challenge | 2 | 2 | 50% | 3 | **0.67** | Reading books in the language you are learning is a common way to practise it, and many Portuguese readers already read in English. Cheap because it reuses the challenge engine. 50% because it is an assumption we have not tested. |
-| Q3 · Next | **Avatars, reading pet and streak repair**<br>Profile avatar, a pet that grows when you read, streak repair earned by reading | **Engage:** ≥50% of WAU keep a streak or earn a badge | 4 | 1 | 80% | 6 | **0.53** | Duolingo's companion mechanics are already familiar to our persona (positioning section). Earned repair keeps the streak benefit \[6\] without paid protection. The pet and avatar items are also the products of the cosmetic shop (F3). |
+| Q3 · Next | **Avatars, reading pet and streak repair**<br>Profile avatar, a pet that grows when you read, streak repair earned by reading | **Engage:** ≥50% of WAU keep a streak or earn a badge | 4 | 1 | 80% | 6 | **0.53** | Duolingo's companion mechanics are already familiar to our persona (positioning section). Earned repair keeps the streak benefit \[6\] without paid protection. The pet and avatar items are also the products of the cosmetic shop. |
+| Q3 · Next | **Book reviews**<br>Ratings and reviews on every book page. Other users' reviews help readers decide whether a book is worth starting | **Engage:** ≥25% of finished books get a review | 4 | 1 | 50% | 5 | **0.40** | Parity feature that every competitor has. Moved from Q1 to Q3 to keep Q1 within its 33 engineer-weeks; it ships with the affiliate "buy this book" links, which sit on every review page. |
 | Q3 · Next | **Club-vs-club seasons**<br>Team goals between clubs over a season, with a season ranking | **Engage:** ≥60% of clubs still active at week 8 | 3 | 2 | 50% | 8 | **0.38** | On Strava, club membership and group-challenge participation grew 37% in a year \[9\], so people like competing as a team. Team goals also reduce the risk that competition crowds out the joy of reading. Confidence is updated with the Q2 league data. |
 | Q3–Q4 · Later | **Partner and event revenue + cosmetic shop**<br>Sponsored publisher challenges (1 in Q3 on the existing challenge engine, 3 at Christmas), Fnac-sponsored Christmas challenge, affiliate "buy this book" links, Christmas cosmetic pack | **Monetise:** 4 paid publisher challenges + Fnac Christmas sponsorship; ≈ $64k collected in Year 1 (all streams) | 4 | 1 | 30% | 6 | **0.20** | Teacher feedback on revenue diversification. Q4 is the main book-buying season, when publishers and retailers spend on marketing. 30% because no retailer or publisher has agreed yet. |
 | Q4 · Later | **Host-made challenges and seasonal events**<br>Hosts create their own challenge formats; seasonal events (summer reading, Christmas) | **Engage:** ≥20% of WAR play a host-made challenge | 4 | 2 | 50% | 8 | **0.50** | The Year 1–3 strategy plan already calls for seasonal events and community-made games. Hosts create new content at no cost to us. |
@@ -725,11 +727,11 @@ gantt
     Library search and catalog            :2027-01-01, 2027-03-31
     Streaks, badges and goals             :2027-01-01, 2027-03-31
     Book clubs and friends                :2027-01-01, 2027-03-31
-    Book reviews                          :2027-01-01, 2027-03-31
     Levels, XP and power-ups              :2027-04-01, 2027-06-30
     Leagues and live trivia               :2027-04-01, 2027-06-30
     Foreign-language reading challenges   :2027-07-01, 2027-09-30
     Avatars, reading pet and streak repair:2027-07-01, 2027-09-30
+    Book reviews                          :2027-07-01, 2027-09-30
     Club-vs-club seasons                  :2027-07-01, 2027-09-30
     Host-made challenges and seasonal events :2027-10-01, 2027-12-31
 
@@ -756,8 +758,8 @@ The plan rests on four levers: **partnerships, organic growth, paid ads and even
 | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Partnerships**<br>Fnac and other bookstores, libraries, publishers, club hosts                                                           | Hosts and libraries bring whole clubs, not single users, from Q1. Once we have a community to show, Fnac promotes the app in store and in its newsletter (from Q3). This is the cheapest channel.                          | Affiliate commission (\~5–8%) on books bought through our links. Publishers pay for sponsored challenges (from Q3), and Fnac sponsors the Christmas challenge. Libraries and companies pay a licence (paid pilots in Q4). | \~$10k, spent mainly on host rewards and on materials for stores and libraries. Partners are not paid a fee. Quarter-by-quarter plan below the table. |
 | **Organic growth**<br>Friend invites and referral, word of mouth, app store search, our own BookTok/Bookstagram content                    | The app spreads itself: a challenge or a book club is only fun with friends, so every reader has a reason to invite others. App store search and our own (unpaid) social content bring readers who look for a reading app. | None directly, but organic users cost almost nothing to acquire, so the ones who pay are close to pure margin.                                                                                                            | No extra budget                                                                                                                                       |
-| **Paid ads**<br>Instagram/TikTok ads, paid BookTok/Bookstagram creators, app store ads                                                     | Reach and speed: they spread the brand faster than partners alone. Ads point to a challenge ("join the 30-day reading challenge"), not to the app in general.                                                              | None directly. It is a cost, and it must pay back through the users it brings.                                                                                                                                            | At the beginning, we will need to pay for adds without revenue, then, we will reinvest 30% of the revenue in add on the first year                    |
-| **Events**<br>Live trivia nights, seasonal reading events, launch-week and "read it before the film" challenges, in-store events with Fnac | A reason to come back and to invite friends, and content for social media.                                                                                                                                                 | Publishers sponsor challenges and events. Seasonal cosmetic packs are sold during events.                                                                                                                                 | In-app trivia nights and seasonal reading challenges with prizes from partners. No extra budget until the partners came in.                           |
+| **Paid ads**<br>Instagram/TikTok ads, paid BookTok/Bookstagram creators, app store ads                                                     | Reach and speed: they spread the brand faster than partners alone. Ads point to a challenge ("join the 30-day reading challenge"), not to the app in general.                                                              | None directly. It is a cost, and it must pay back through the users it brings.                                                                                                                                            | At first we pay for ads before there is any revenue; after that, we reinvest 30% of Year 1 revenue in ads                                              |
+| **Events**<br>Live trivia nights, seasonal reading events, launch-week and "read it before the film" challenges, in-store events with Fnac | A reason to come back and to invite friends, and content for social media.                                                                                                                                                 | Publishers sponsor challenges and events. Seasonal cosmetic packs are sold during events.                                                                                                                                 | In-app trivia nights and seasonal reading challenges with prizes from partners. No extra budget until partners come in.                               |
 
 
 **Partnerships: community first, partners second.** A partner only works with us once we have a community. Without readers we bring them nothing: Fnac wants buyers, publishers want an audience for their new releases, and libraries want proof that members use the app. So partnerships grow in steps, and each step uses the community and data from the step before. Only hosts and pilot libraries join before we have users, because what they get is a free tool for clubs they already run. Partners are not paid a fee: our costs are materials, rewards and prizes. The amounts are assumptions to confirm with Finance.
@@ -765,10 +767,10 @@ The plan rests on four levers: **partnerships, organic growth, paid ads and even
 
 | Quarter | Community we can show                                         | Partners who join, and why they say yes                                                                                                                                                                                                                                                                                                                | What we do                                                                                                                                                                        |
 | ------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1      | On Q1 we don't expect to have a mature community              | **We will get in contact with book clubs from real live + book retails.** At this point we can't provide customers to them but if they want a partnership, they bring their own clubs and get a free tool to keep them active online with high engagement                                                                                              | Pilot: printed materials, flyers, contact with retails and book clubs, libraries and student groups.                                                                              |
-| Q2      | We expect to have a user base of something between 500 - 2500 | **More hosts and libraries**, convinced by the pilot clubs and libraries. At this point, we already have a a list of avid readers that could be customers to partners of participants on book clubs. In this points, we can convince better the retails to work with us and sell their product. With the retail marketing, we can scale the user base. | We have monthly book voucher for the most active hosts, Paid challenges and contract with retailers to sell ebooks in the ap                                                      |
-| Q3      | 5000 - 10000                                                  | **Fnac + 10 libraries + the first publisher.** We can now show Fnac an engaged reading audience that buys books.                                                                                                                                                                                                                                       | In-store displays and a co-branded challenge with prizes at Fnac. An onboarding kit for each new library. First sponsored publisher challenge (the publisher pays \~$2.5k).       |
-| Q4      | 20000+                                                        | **Publishers** (sponsored challenges need an audience), **Fnac** for Christmas, and **libraries** and **companies** that pay a first-year pilot based on their members' usage.                                                                                                                                                                         | Christmas co-branded challenge **sponsored by Fnac** (Fnac pays \~$5k). 3 sponsored publisher challenges (\~$4k each). Paid licence pilots with 2 libraries and 2 companies (E3). |
+| Q1      | No mature community yet: ≈1,000 monthly active users in the closed pilot (≈3,300 registered) | **Real-life book clubs and book retailers.** We can't bring them customers yet, but clubs that join bring their own members and get a free tool that keeps them active and engaged online. | Pilot: printed materials and flyers, and direct contact with retailers, book clubs, libraries and student groups. |
+| Q2      | ≈2,500 monthly active users (≈8,300 registered)               | **More hosts and libraries**, convinced by the pilot clubs and libraries. We now have an audience of avid readers in book clubs, which makes it easier to convince retailers to work with us, and their marketing helps us grow the user base. | Monthly book vouchers for the most active hosts. Start talks with publishers about sponsored challenges (from Q3) and with retailers about selling ebooks in the app (from Q4). |
+| Q3      | ≈10,000 monthly active users (≈33,300 registered)             | **Fnac + 10 libraries + the first publisher.** We can now show Fnac an engaged reading audience that buys books.                                                                                                                                                                                                                                       | In-store displays and a co-branded challenge with prizes at Fnac. An onboarding kit for each new library. First sponsored publisher challenge (the publisher pays \~$2.5k).       |
+| Q4      | ≈20,000 monthly active users (≈67,000 registered)             | **Publishers** (sponsored challenges need an audience), **Fnac** for Christmas, and **libraries** and **companies** that pay a first-year pilot based on their members' usage.                                                                                                                                                                         | Christmas co-branded challenge **sponsored by Fnac** (Fnac pays \~$5k). 3 sponsored publisher challenges (\~$4k each). Paid licence pilots with 2 libraries and 2 companies. |
 
 
 The go-to-market budget is **$32k**. Partnerships and organic growth bring most readers at little cost, and paid ads add reach and speed. Target channel mix of sign-ups by Q4: **≥45% partners and hosts, ≥25% organic, ≤30% paid ads**. **Ads stay small until Q2 shows that users stay**, because paying to fill a leaky bucket wastes money.
@@ -778,10 +780,10 @@ The go-to-market budget is **$32k**. Partnerships and organic growth bring most 
 
 | Stream                                                                   | Who pays                            | Price                                                                                                     | Starts                   | Year 1 target                                                            | Estimated Year 1 revenue (gross, average user base)                                | Cumulative Year 1 revenue (gross, sum of quarters on the end-of-quarter user base from 4.1)           |
 | ------------------------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Pro subscription** (base)                                              | Avid readers                        | $4.99/month or$**39.99/year**. We push the founders' annual plan, so \~70% of payers pay the year upfront | Q1                       | **800 paying (4% of 20k active) ≈ $32k ARR in December**                 | **≈ $26.6k**: 70% of 800 payers × $40 upfront + monthly payers on the average base | **≈ $28.4k**: 70% of 800 payers × $40 upfront + 30% of (40 + 100 + 400 + 800) payers ×$15 per quarter |
-| **Cosmetic shop:** pet items, avatar items, club themes, seasonal badges | Engaged readers                     | $1–3 per pack (assumption)                                                                                | Q2, Christmas pack in Q4 | ≥3% of WAR buy a pack                                                    | **≈ $1.9k**                                                                        | **≈ $2.5k**: (2,500 + 10,000 + 20,000) users × 3% × $2 + \~$0.5k Christmas pack                       |
+| **Pro subscription** (base)                                              | Avid readers                        | $4.99/month or **$39.99/year**. We push the founders' annual plan, so \~70% of payers pay the year upfront | Q1                       | **800 paying (4% of 20k active) ≈ $32k ARR in December**                 | **≈ $26.6k**: 70% of 800 payers × $40 upfront + monthly payers on the average base | **≈ $28.4k**: 70% of 800 payers × $40 upfront + 30% of (40 + 100 + 400 + 800) payers × $15 per quarter |
+| **Cosmetic shop:** pet items, avatar items, club themes, seasonal badges | Engaged readers                     | $1–3 per pack (assumption)                                                                                | Q2, Christmas pack in Q4 | ≥3% of active users buy a pack each quarter                                                    | **≈ $1.9k**                                                                        | **≈ $2.5k**: (2,500 + 10,000 + 20,000) users × 3% × $2 + \~$0.5k Christmas pack                       |
 | **Affiliate "buy this book" links:** Fnac, Bertrand, Wook, Kobo          | Retailers                           | \~5–8% commission per sale (assumption)                                                                   | Q4                       | Click-through on ≥5% of book pages viewed                                | **≈ $0.7k**                                                                        | **≈ $0.9k**: 20,000 Q4 users × 5% buy one $15 book × 6%                                               |
-| **Sponsored publisher challenges:** Porto Editora, LeYa, Penguin         | Publishers                          | \~$2.5k–4k per challenge (assumption)                                                                     | Q3                       | 4 paid challenges: 1 in Q3, 3 at Christmas                               | **≈ $14.5k**                                                                       | **≈ $14.5k**: 1 × $2.5k (Q3) + 3 ×$4k (Christmas)                                                     |
+| **Sponsored publisher challenges:** Porto Editora, LeYa, Penguin         | Publishers                          | \~$2.5k–4k per challenge (assumption)                                                                     | Q3                       | 4 paid challenges: 1 in Q3, 3 at Christmas                               | **≈ $14.5k**                                                                       | **≈ $14.5k**: 1 × $2.5k (Q3) + 3 × $4k (Christmas)                                                     |
 | **Fnac Christmas sponsorship**                                           | Fnac                                | \~$5k (assumption)                                                                                        | Q4                       | Fnac pays for the co-branded Christmas challenge                         | **≈ $5k**                                                                          | **≈ $5k**                                                                                             |
 | **Library licence**                                                      | Public libraries                    | \~$4k per library per year (assumption)                                                                   | Paid pilot Q4            | 2 libraries pay their first year upfront. Year 2: 5 libraries ≈ $20k ARR | **≈ $8k**                                                                          | **≈ $8k**: 2 × $4k                                                                                    |
 | **Corporate reading clubs**                                              | Companies (employee wellbeing perk) | \~$2.5k per company per year (assumption)                                                                 | Paid pilot Q4            | 2 companies pay a first-year pilot                                       | **≈ $5k**                                                                          | **≈ $5k**: 2 × $2.5k                                                                                  |
@@ -817,7 +819,7 @@ flowchart LR
     A["Discover<br/>partners, organic, paid ads, events<br/>≥45% of sign-ups from partners and hosts"] --> B["Activate<br/>joins a club + reads in 7 days<br/>≥60%"]
     B --> C["Engage<br/>WAR (North Star)<br/>DAU/MAU ≥20%"]
     C --> D["Retain<br/>D30 ≥22%<br/>club alive at week 8 ≥60%"]
-    D --> E["Convert<br/>4% of registered pay<br/>Pro churn ≤6%/month"]
+    D --> E["Convert<br/>4% of MAU pay<br/>Pro churn ≤6%/month"]
     D --> F["Refer<br/>host activation ≥45%"]
     F --> A
 ```
@@ -827,12 +829,13 @@ The table holds the KPIs we review every week. The **Problem** column shows whic
 
 | Stage       | KPI                                                                        | Type    | Problem        | Q1                   | Q2            | Q3    | Q4         |
 | ----------- | -------------------------------------------------------------------------- | ------- | -------------- | -------------------- | ------------- | ----- | ---------- |
-| Acquisition | Registered users (cumulative)                                              | Lagging | 1. Brand       | 500                  | 2,500         | 6,000 | **11,250** |
+| Acquisition | Registered users (cumulative)                                              | Lagging | 1. Brand       | 3,300                | 8,300         | 33,300 | **67,000** |
+| Engagement  | Monthly active users (30% of registered)                                   | Lagging | 2. Stay        | 1,000                | 2,500         | 10,000 | **20,000** |
 | Brand       | Aided brand awareness among target readers in Portugal                     | Lagging | 1. Brand       | n/a                  | baseline      | ≥5%   | **≥10%**   |
 | Acquisition | Organic share of sign-ups (invites, word of mouth, app store, own content) | Leading | 1. Brand       | n/a (pilot)          | ≥15%          | ≥20%  | **≥25%**   |
 | Referral    | Host activation (host creates a club, ≥5 join in 7 days)                   | Leading | 1. Brand       | ≥40%                 | ≥40%          | ≥45%  | ≥45%       |
 | Activation  | First-week activation (joins a club and reads in 7 days)                   | Leading | 2. Stay        | 50%                  | 55%           | 60%   | 60%        |
-| Engagement  | **WAR (North Star)**                                                       | Lagging | 2. Stay        | 250                  | 900           | 1,900 | **3,400**  |
+| Engagement  | **WAR (North Star)**                                                       | Lagging | 2. Stay        | 500                  | 1,000         | 4,000 | **8,000**  |
 | Engagement  | DAU/MAU                                                                    | Leading | 2. Stay        | ≥20%                 | ≥20%          | ≥20%  | ≥20%       |
 | Retention   | D30 retention                                                              | Lagging | 2. Stay        | ≥25% (pilot)         | **≥20%**      | ≥22%  | ≥22%       |
 | Retention   | % of registered users in an active club                                    | Leading | 2. Stay        | ≥60%                 | **≥30%**      | ≥45%  | ≥45%       |
@@ -853,22 +856,23 @@ The table holds the KPIs we review every week. The **Problem** column shows whic
 4 engineers × ~44 productive weeks × ~75% focus ≈ **132 engineer-weeks a year, 33 per quarter**. The architect and QA support every initiative and are not counted here. The PM owns every initiative.
 
 
-| Workstream                                 | Goal       | Q1     | Q2     | Q3     | Q4     | Total   | Share |
-| ------------------------------------------ | ---------- | ------ | ------ | ------ | ------ | ------- | ----- |
-| A. Competitive play (A1 → A4)              | Engage     | 10     | 12     | 8      | 8      | **38**  | 29%   |
-| B. Book clubs and social (B1, B2)          | Engage     | 7      | 0      | 0      | 5      | **12**  | 9%    |
-| C. Gamification (C1, C2)                   | Engage     | 4      | 0      | 6      | 0      | **10**  | 8%    |
-| D. Activation (D1, D2)                     | Reach      | 6      | 4      | 2      | 0      | **12**  | 9%    |
-| E. Growth: partners, ads, events (E1 → E3) | Reach      | 1      | 4      | 3      | 3      | **11**  | 8%    |
-| F. Monetisation (F1 → F3)                  | Monetise   | 0      | 3      | 9      | 6      | **18**  | 14%   |
-| Foundations (S1, M, S2, X)                 | Foundation | 5      | 6      | 0      | 5      | **16**  | 12%   |
-| Launch hardening, buffer and tech debt     | n/a        | 0      | 4      | 5      | 6      | **15**  | 11%   |
-| **Total (capacity 33 per quarter)**        |            | **33** | **33** | **33** | **33** | **132** | 100%  |
+| Workstream (roadmap initiatives)                                                                                   | Goal       | Q1     | Q2     | Q3     | Q4     | Total   | Share |
+| ------------------------------------------------------------------------------------------------------------------ | ---------- | ------ | ------ | ------ | ------ | ------- | ----- |
+| A. Competitive play (challenge clubs, leagues and live trivia, foreign-language challenges, club-vs-club seasons, host-made challenges) | Engage     | 10     | 12     | 11     | 8      | **41**  | 31%   |
+| B. Book clubs and social (book clubs and friends, book reviews)                                                    | Engage     | 7      | 0      | 5      | 0      | **12**  | 9%    |
+| C. Gamification (streaks and badges; levels, XP and power-ups; avatars, reading pet and streak repair)             | Engage     | 4      | 6      | 6      | 0      | **16**  | 12%   |
+| D. Activation (library search and catalog, book/journey activation)                                                | Reach      | 10     | 0      | 0      | 0      | **10**  | 8%    |
+| E. Growth (hosts, partners and paid ads)                                                                           | Reach      | 0      | 4      | 3      | 0      | **7**   | 5%    |
+| F. Monetisation (partner and event revenue + cosmetic shop, in-app ebooks, ebook gifts)                            | Monetise   | 0      | 0      | 3      | 18     | **21**  | 16%   |
+| Foundations (safety and reporting, analytics, fair play, billing, ebook licensing compliance)                     | Foundation | 2      | 6      | 0      | 3      | **11**  | 8%    |
+| Launch hardening, buffer and tech debt                                                                             | n/a        | 0      | 5      | 5      | 4      | **14**  | 11%   |
+| **Total (capacity 33 per quarter)**                                                                                |            | **33** | **33** | **33** | **33** | **132** | 100%  |
 
+Each workstream row adds up the effort of its initiatives in the roadmap table (section 3). Initiatives that span two quarters are split: hosts, partners and paid ads 4 + 3, and partner and event revenue 3 + 3.
 
-The three Engage workstreams get **45%** of engineering, because the game loop is the differentiator. Growth and the willingness-to-pay test cost little engineering time because Marketing, Partnerships and Product Analytics do most of that work. This follows the brief's advice for a new product: **the minimum build that produces the maximum information**.
+The three Engage workstreams get **52%** of engineering, because the game loop is the differentiator. Growth and the willingness-to-pay test cost little engineering time because Marketing, Partnerships and Product Analytics do most of that work. This follows the brief's advice for a new product: **the minimum build that produces the maximum information**.
 
-> ⚠️ This replaces the split in the annual budget (50% chat / 30% timer and gamification / 20% catalogue). Real-time chat is now part of the club workstreams (A1, B1), and the catalogue reaches parity through an external API (D1).
+Q1 is fully booked: the five Q1 initiatives take 31 engineer-weeks, which leaves 2 for the safety and analytics basics the closed pilot needs. To make this fit, book reviews (the lowest-scoring Q1 initiative, and a parity feature) moved to Q3. If Q1 slips, book clubs and friends is the next candidate to move, because challenge clubs alone can test the riskiest assumption.
 
 ---
 
@@ -957,4 +961,4 @@ https://roadmap.thestorygraph.com/
 
 [8] Sensor Tower, "Duolingo's streak feature and app engagement growth." [https://sensortower.com/blog/duolingo-streak-feature-app-engagement-growth](https://sensortower.com/blog/duolingo-streak-feature-app-engagement-growth)
 
-[9] BikeRadar, "Strava Year in Sport 2021 report." [https://www.bikeradar.com/news/strava-year-in-sport-2021/kee](https://www.bikeradar.com/news/strava-year-in-sport-2021/)
+[9] BikeRadar, "Strava Year in Sport 2021 report." [https://www.bikeradar.com/news/strava-year-in-sport-2021/](https://www.bikeradar.com/news/strava-year-in-sport-2021/)
