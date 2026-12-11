@@ -2,10 +2,24 @@ import { Fragment } from 'react';
 import { DCLogic, useDC, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
 import Cover from '../components/Cover';
+import QrCode from '../components/QrCode';
 
 // Converted from mockup/ClubDetail.dc.html
+const inviteCode = (name: string) => {
+  let h = 0;
+  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(36).toUpperCase().slice(0, 4).padEnd(4, 'X');
+};
+
 class Logic extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { copied: false };
+  }
   renderVals() {
+    return { ...this.vals(), copyLabel: this.state.copied ? 'Copied' : 'Copy link', copy: () => this.setState({ copied: true }) };
+  }
+  vals() {
     const list = [
       { n: 'Marta', ini: 'M', bg: '#F6DCE4', fg: '#7A2442', ch: 11 },
       { n: 'João', ini: 'J', bg: '#DCE6F5', fg: '#1F3E73', ch: 9 },
@@ -17,6 +31,8 @@ class Logic extends DCLogic {
     if (club) {
       return {
         title: club.name,
+        code: inviteCode(club.name),
+        seed: club.name.length,
         sub: `${club.members} member${club.members === 1 ? '' : 's'} · ${club.mine ? 'hosted by you' : 'public club'}`,
         book: club.book,
         round: 'Round 1 · just started',
@@ -32,6 +48,8 @@ class Logic extends DCLogic {
     }
     return {
       title: "Marta's Book Club",
+      code: 'M4RT',
+      seed: 3,
       sub: '10 members · hosted by Marta',
       book: { t: 'A Map of Small Hours', a: 'Tomás Reis', bg: '#1F2A44', fg: '#F2C46D', ac: '#F2C46D', m: 'arch' },
       round: 'Round 7 · ends 20 Dec',
@@ -160,6 +178,45 @@ export default function ClubDetailScreen() {
           </Fragment>
         ))}
         <div style={{ fontSize: '13px', color: '#5E5868', paddingLeft: '46px' }}>and 5 more</div>
+      </div>
+      <h2 style={{ margin: '24px 0 10px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
+        Invite readers
+      </h2>
+      <div
+        style={{
+          padding: '16px',
+          borderRadius: '20px',
+          background: '#FFFFFF',
+          border: '1px solid #ECE5DA',
+          display: 'flex',
+          gap: '16px',
+          alignItems: 'center',
+        }}
+      >
+        <QrCode seed={v.seed} size={96} label="QR code to join the club" />
+        <div style={{ flex: '1', minWidth: '0' }}>
+          <div style={{ fontSize: '14px', color: '#5E5868' }}>Scan the code or share the link</div>
+          <div style={{ marginTop: '4px', fontWeight: '700', fontSize: '15px' }}>readchamp.app/c/{txt(v.code)}</div>
+          <button
+            type="button"
+            onClick={v.copy}
+            style={{
+              marginTop: '10px',
+              height: '40px',
+              padding: '0 14px',
+              borderRadius: '20px',
+              border: '1px solid #E2D9CB',
+              background: '#FBF7F0',
+              color: '#1F1B2D',
+              fontFamily: 'inherit',
+              fontSize: '14px',
+              fontWeight: '700',
+              cursor: 'pointer',
+            }}
+          >
+            {txt(v.copyLabel)}
+          </button>
+        </div>
       </div>
       <A
         href="ClubVote.dc.html"

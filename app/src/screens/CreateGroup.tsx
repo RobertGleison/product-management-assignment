@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { DCLogic, useDC, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
+import QrCode from '../components/QrCode';
 
 // Converted from mockup/CreateGroup.dc.html
 class Logic extends DCLogic {
@@ -41,36 +42,11 @@ class Logic extends DCLogic {
         pick: () => this.setState({ dur: d.id }),
       };
     });
-    const qr = [];
-    const finder = (x, y) => {
-      const spots = [
-        [0, 0],
-        [14, 0],
-        [0, 14],
-      ];
-      for (const [ox, oy] of spots) {
-        const fx = x - ox;
-        const fy = y - oy;
-        if (fx >= -1 && fx <= 7 && fy >= -1 && fy <= 7) {
-          if (fx < 0 || fy < 0 || fx > 6 || fy > 6) return 0;
-          return fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4) ? 1 : 0;
-        }
-      }
-      return -1;
-    };
-    for (let y = 0; y < 21; y++) {
-      for (let x = 0; x < 21; x++) {
-        const f = finder(x, y);
-        const on = f === -1 ? (x * 7 + y * 13 + x * y * 3) % 5 < 2 : f === 1;
-        qr.push(on ? '#1F1B2D' : 'transparent');
-      }
-    }
     return {
       name: st.name,
       setName: (e) => this.setState({ name: e.target.value }),
       metrics,
       durations,
-      qr,
       copyLabel: st.copied ? 'Copied' : 'Copy link',
       copy: () => this.setState({ copied: true }),
       create: () => {
@@ -225,28 +201,7 @@ export default function CreateGroupScreen() {
           alignItems: 'center',
         }}
       >
-        <div
-          role="img"
-          aria-label="QR code to join the challenge"
-          style={{
-            width: '112px',
-            height: '112px',
-            flex: 'none',
-            padding: '6px',
-            boxSizing: 'border-box',
-            borderRadius: '12px',
-            background: '#FFFFFF',
-            border: '1px solid #ECE5DA',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(21, minmax(0, 1fr))',
-          }}
-        >
-          {(v.qr ?? []).map((c: any, c_i: number) => (
-            <Fragment key={c_i}>
-              <span style={{ background: c }} />
-            </Fragment>
-          ))}
-        </div>
+        <QrCode label="QR code to join the challenge" />
         <div style={{ flex: '1', minWidth: '0' }}>
           <div style={{ fontSize: '14px', color: '#5E5868' }}>Scan the code or share the link</div>
           <div style={{ marginTop: '4px', fontWeight: '700', fontSize: '15px' }}>readchamp.app/j/7KQ2</div>
