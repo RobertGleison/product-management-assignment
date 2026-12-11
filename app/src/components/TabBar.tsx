@@ -10,6 +10,12 @@ const TABS = [
     d: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M9.5 17h5',
   },
   {
+    id: 'events',
+    label: 'Events',
+    href: 'Events.dc.html',
+    d: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M8 2v4M16 2v4M12 13l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 19l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z',
+  },
+  {
     id: 'clubs',
     label: 'Clubs',
     href: 'Clubs.dc.html',
@@ -23,7 +29,7 @@ const TABS = [
   },
 ];
 
-/** Bottom navigation with the five main tabs. */
+/** Bottom navigation with the six main tabs. */
 export default function TabBar({ active = 'home' }: { active?: string }) {
   return (
     <nav
@@ -54,13 +60,13 @@ export default function TabBar({ active = 'home' }: { active?: string }) {
               gap: 3,
               textDecoration: 'none',
               color: on ? '#1F1B2D' : '#6B6675',
-              fontSize: 11,
+              fontSize: 10.5,
               fontWeight: on ? 700 : 500,
             }}
           >
             <span
               style={{
-                width: 54,
+                width: 48,
                 height: 30,
                 borderRadius: 15,
                 display: 'flex',

@@ -2,7 +2,7 @@ import type { AnchorHTMLAttributes, MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { routeOf } from './runtime';
 
-export const TAB_ROOTS = ['/Main', '/Library', '/Compete', '/Clubs', '/Languages'];
+export const TAB_ROOTS = ['/Main', '/Library', '/Compete', '/Events', '/Clubs', '/Languages'];
 
 /** Anchor that understands mockup hrefs ("Timer.dc.html") and routes in-app. */
 export function A({ href = '', onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
