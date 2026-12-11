@@ -45,28 +45,88 @@ class Logic extends DCLogic {
         { t: 'Second Spring in Porto', a: 'Rita Almeida', bg: '#E9D9F2', fg: '#3E2D7A', ac: '#A88FE6', m: 'arch', meta: 'Rated 3 of 5' },
       ],
     };
-    const seg = this.state.seg;
-    const segs = [
-      { id: 'reading', label: 'Reading' },
-      { id: 'want', label: 'Want to read' },
-      { id: 'read', label: 'Read' },
-    ].map((s) => {
-      const on = s.id === seg;
+    const app = this.props.app;
+    const custom = app.state.shelves;
+    const all = [...shelves.reading, ...shelves.want, ...shelves.read];
+    const st = this.state;
+    const seg = st.seg === 'reading' || st.seg === 'want' || st.seg === 'read' || custom.some((c) => c.id === st.seg) ? st.seg : 'reading';
+    const chip = (id: string, label: string) => {
+      const on = id === seg;
       return {
-        ...s,
+        id,
+        label,
         sel: on ? 'true' : 'false',
-        bg: on ? '#FFFFFF' : 'transparent',
-        shadow: on ? '0 1px 3px rgba(31,27,45,0.1)' : 'none',
-        color: on ? '#1F1B2D' : '#5E5868',
-        weight: on ? 700 : 600,
-        pick: () => this.setState({ seg: s.id }),
+        bg: on ? '#1F1B2D' : '#FFFFFF',
+        border: on ? '#1F1B2D' : '#E2D9CB',
+        color: on ? '#FFFFFF' : '#1F1B2D',
+        pick: () => this.setState({ seg: id }),
       };
-    });
-    const books = shelves[seg].map((b) => ({ ...b, bar: typeof b.pct === 'number', hasMeta: !!b.meta }));
+    };
+    const segs = [
+      chip('reading', 'Reading'),
+      chip('want', 'Want to read'),
+      chip('read', 'Read'),
+      ...custom.map((c) => ({ ...chip(c.id, c.name), custom: true })),
+    ];
+    const shelf = custom.find((c) => c.id === seg);
+    const list = shelf ? all.filter((b) => shelf.books.includes(b.t)) : shelves[seg];
+    const books = list.map((b) => ({ ...b, bar: typeof b.pct === 'number', hasMeta: !!b.meta }));
     const counts = { reading: '4 books in progress', want: '6 books saved', read: '38 books read in 2026' };
-    return { segs, books, count: counts[seg] };
+    const n = shelf?.books.length ?? 0;
+    const draftName = st.draftName ?? '';
+    const picked: string[] = st.picked ?? [];
+    return {
+      segs,
+      books,
+      count: shelf ? `${n} book${n === 1 ? '' : 's'} on this shelf` : counts[seg],
+      isCustom: !!shelf,
+      empty: !!shelf && n === 0,
+      deleteShelf: () => {
+        app.set((s) => ({ ...s, shelves: s.shelves.filter((c) => c.id !== seg) }));
+        this.setState({ seg: 'reading' });
+      },
+      editShelf: () => this.setState({ sheet: true, editing: seg, draftName: shelf?.name, picked: shelf?.books ?? [] }),
+      openSheet: () => this.setState({ sheet: true, editing: null, draftName: '', picked: [] }),
+      closeSheet: () => this.setState({ sheet: false }),
+      sheet: !!st.sheet,
+      sheetTitle: st.editing ? 'Edit shelf' : 'New shelf',
+      saveLabel: st.editing ? 'Save shelf' : 'Create shelf',
+      draftName,
+      setDraft: (e) => this.setState({ draftName: e.target.value }),
+      canSave: draftName.trim().length > 0,
+      pickCount: `${picked.length} selected`,
+      options: all.map((b) => {
+        const on = picked.includes(b.t);
+        return {
+          ...b,
+          on,
+          toggle: () => this.setState({ picked: on ? picked.filter((t) => t !== b.t) : [...picked, b.t] }),
+        };
+      }),
+      save: () => {
+        const name = draftName.trim();
+        if (!name) return;
+        const id = st.editing ?? 'shelf-' + Date.now();
+        app.set((s) => ({
+          ...s,
+          shelves: st.editing ? s.shelves.map((c) => (c.id === id ? { ...c, name, books: picked } : c)) : [...s.shelves, { id, name, books: picked }],
+        }));
+        this.setState({ sheet: false, seg: id });
+      },
+    };
   }
 }
+
+const linkBtn = {
+  border: 0,
+  background: 'transparent',
+  color: '#C24A1A',
+  fontFamily: 'inherit',
+  fontSize: '14px',
+  fontWeight: 700,
+  cursor: 'pointer',
+  padding: '6px 0',
+} as const;
 
 export default function LibraryScreen() {
   const v: any = useDC(Logic);
@@ -88,35 +148,84 @@ export default function LibraryScreen() {
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
       <div style={{ height: 'calc(var(--sat) + 4px)', flex: 'none' }} />
       <TopBar heading="Library" />
-      <div role="tablist" aria-label="Shelves" style={{ margin: '12px 20px 0', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
-        {(v.segs ?? []).map((s: any, s_i: number) => (
-          <Fragment key={s_i}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={s?.sel}
-              onClick={s?.pick}
-              style={{
-                flex: '1',
-                height: '40px',
-                border: '0',
-                borderRadius: '11px',
-                background: s?.bg,
-                boxShadow: s?.shadow,
-                color: s?.color,
-                fontFamily: 'inherit',
-                fontSize: '15px',
-                fontWeight: s?.weight,
-                cursor: 'pointer',
-              }}
-            >
-              {txt(s?.label)}
-            </button>
-          </Fragment>
+      <div
+        role="tablist"
+        aria-label="Shelves"
+        style={{ margin: '12px 0 0', padding: '0 20px', display: 'flex', gap: '8px', overflowX: 'auto', flex: 'none', scrollbarWidth: 'none' }}
+      >
+        {(v.segs ?? []).map((s: any) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={s.sel}
+            onClick={s.pick}
+            style={{
+              flex: 'none',
+              height: '38px',
+              padding: '0 16px',
+              borderRadius: '19px',
+              border: `1px solid ${s.border}`,
+              background: s.bg,
+              color: s.color,
+              fontFamily: 'inherit',
+              fontSize: '14px',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {s.custom && (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+            )}
+            {txt(s.label)}
+          </button>
         ))}
+        <button
+          type="button"
+          onClick={v.openSheet}
+          style={{
+            flex: 'none',
+            height: '38px',
+            padding: '0 14px',
+            borderRadius: '19px',
+            border: '1px dashed #C24A1A',
+            background: 'transparent',
+            color: '#C24A1A',
+            fontFamily: 'inherit',
+            fontSize: '14px',
+            fontWeight: 700,
+            whiteSpace: 'nowrap',
+            cursor: 'pointer',
+          }}
+        >
+          + New shelf
+        </button>
       </div>
       <div style={{ flex: '1', overflow: 'auto', padding: '18px 20px 16px' }}>
-        <div style={{ fontSize: '13px', fontWeight: '700', color: '#5E5868' }}>{txt(v.count)}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ flex: '1', fontSize: '13px', fontWeight: '700', color: '#5E5868' }}>{txt(v.count)}</div>
+          {v.isCustom && (
+            <>
+              <button type="button" onClick={v.editShelf} style={linkBtn}>
+                Edit
+              </button>
+              <button type="button" onClick={v.deleteShelf} style={linkBtn}>
+                Delete
+              </button>
+            </>
+          )}
+        </div>
+        {v.empty && (
+          <div style={{ padding: '32px 8px', textAlign: 'center', color: '#5E5868', fontSize: '14px' }}>
+            This shelf is empty. Tap Edit to add books.
+          </div>
+        )}
         <div style={{ marginTop: '12px', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: '14px', rowGap: '20px' }}>
           {(v.books ?? []).map((b: any, b_i: number) => (
             <Fragment key={b_i}>
@@ -160,6 +269,123 @@ export default function LibraryScreen() {
           ))}
         </div>
       </div>
+      {v.sheet && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={v.sheetTitle}
+          onClick={v.closeSheet}
+          style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(31,27,45,0.45)', display: 'flex', alignItems: 'flex-end' }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxHeight: '85%',
+              boxSizing: 'border-box',
+              padding: '20px 20px calc(var(--sab) + 20px)',
+              borderRadius: '24px 24px 0 0',
+              background: '#FBF7F0',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <h2 style={{ flex: 1, margin: 0, fontFamily: 'Fraunces, Georgia, serif', fontSize: '22px', fontWeight: 600 }}>{txt(v.sheetTitle)}</h2>
+              <button type="button" onClick={v.closeSheet} style={linkBtn}>
+                Cancel
+              </button>
+            </div>
+            <input
+              value={v.draftName}
+              onChange={v.setDraft}
+              placeholder="Shelf name, e.g. Beach reads"
+              aria-label="Shelf name"
+              autoFocus
+              style={{
+                height: '50px',
+                padding: '0 16px',
+                borderRadius: '14px',
+                border: '1px solid #E2D9CB',
+                background: '#FFFFFF',
+                fontFamily: 'inherit',
+                fontSize: '16px',
+                color: '#1F1B2D',
+              }}
+            />
+            <div style={{ display: 'flex', fontSize: '13px', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
+              <span style={{ flex: 1 }}>Add books</span>
+              <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 700 }}>{txt(v.pickCount)}</span>
+            </div>
+            <div style={{ overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px', minHeight: 0 }}>
+              {(v.options ?? []).map((b: any) => (
+                <button
+                  key={b.t}
+                  type="button"
+                  role="checkbox"
+                  aria-checked={b.on}
+                  onClick={b.toggle}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    padding: '8px 12px',
+                    borderRadius: '14px',
+                    border: `1px solid ${b.on ? '#C24A1A' : '#ECE5DA'}`,
+                    background: b.on ? '#FCE7DA' : '#FFFFFF',
+                    fontFamily: 'inherit',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Cover t={b.t} a={b.a} bg={b.bg} fg={b.fg} ac={b.ac} m={b.m} w="36" />
+                  <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                    <span style={{ fontSize: '15px', fontWeight: 700, color: '#1F1B2D' }}>{b.t}</span>
+                    <span style={{ fontSize: '13px', color: '#5E5868' }}>{b.a}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '22px',
+                      height: '22px',
+                      borderRadius: '6px',
+                      border: `2px solid ${b.on ? '#C24A1A' : '#CFC7BA'}`,
+                      background: b.on ? '#C24A1A' : 'transparent',
+                      color: '#FFFFFF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '14px',
+                      fontWeight: 800,
+                    }}
+                  >
+                    {b.on ? '✓' : ''}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={v.save}
+              disabled={!v.canSave}
+              style={{
+                height: '56px',
+                borderRadius: '28px',
+                border: 0,
+                background: v.canSave ? '#C24A1A' : '#E2D9CB',
+                color: v.canSave ? '#FFFFFF' : '#5E5868',
+                fontFamily: 'inherit',
+                fontSize: '17px',
+                fontWeight: 700,
+                cursor: v.canSave ? 'pointer' : 'default',
+              }}
+            >
+              {txt(v.saveLabel)}
+            </button>
+          </div>
+        </div>
+      )}
       <NowPill />
       <TabBar active="library" />
     </div>

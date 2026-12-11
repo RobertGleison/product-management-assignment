@@ -9,6 +9,8 @@ export type NewGroup = { name: string; metric: string; days: number; members: st
 export type BookRef = { t: string; a: string; bg: string; fg: string; ac: string; m: string };
 export type NewClub = { name: string; book: BookRef; members: number; isPublic: boolean; mine: boolean };
 export type NewGoal = { kind: string; target: number; period: string };
+/** A user-made library shelf (folder): a name and the titles in it. */
+export type Shelf = { id: string; name: string; books: string[] };
 export type NewLangGoal = { lang: string; title: string; target: number; unit: string };
 
 export type AppState = {
@@ -35,6 +37,9 @@ export type AppState = {
   openClub: NewClub | null;
   goals: NewGoal[];
   langGoals: NewLangGoal[];
+  shelves: Shelf[];
+  /** Event ids you joined in the Events tab. */
+  joinedEvents: string[];
 };
 
 export const BOOK = { t: 'Letters to a Quiet Harbour', a: 'Maya Ellison', bg: '#EBC1B0', fg: '#4A1E22', ac: '#C24A1A', m: 'wave' };
@@ -58,6 +63,8 @@ export const SEED: AppState = {
   openClub: null,
   goals: [],
   langGoals: [],
+  shelves: [{ id: 'fav', name: 'Favourites', books: ['Summer at Casa Azul', 'The Salt Orchard', 'Pride and Prejudice'] }],
+  joinedEvents: [],
 };
 
 const KEY = 'readchamp:v1';
