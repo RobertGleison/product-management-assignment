@@ -25,8 +25,8 @@ export default function NowPill() {
         }}
       >
         <A
-          href="Timer.dc.html"
-          aria-label="Open reading timer"
+          href={t.ebook ? 'EReader.dc.html' : 'Timer.dc.html'}
+          aria-label="Open reading session"
           style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 12, color: '#FBF7F0', textDecoration: 'none' }}
         >
           <Cover {...BOOK} w={28} />

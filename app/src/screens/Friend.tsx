@@ -134,7 +134,7 @@ export default function FriendScreen() {
             Challenge
           </A>
           <A
-            href="Timer.dc.html"
+            href="ReadMode.dc.html"
             style={{
               height: '52px',
               boxSizing: 'border-box',

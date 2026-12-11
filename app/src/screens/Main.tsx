@@ -178,7 +178,7 @@ export default function HomeScreen() {
           </div>
         </section>
         <A
-          href="Timer.dc.html"
+          href="ReadMode.dc.html"
           style={{
             marginTop: '12px',
             height: '56px',

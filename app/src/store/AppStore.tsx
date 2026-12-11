@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { ReadingNotification } from '../native/readingNotification';
 
 export type ChatMsg = { kind: 'mine'; text: string };
-export type Timer = { startedAt: number | null; accMs: number };
+export type Timer = { startedAt: number | null; accMs: number; /** Reading in the built-in e-reader rather than a paper book. */ ebook?: boolean };
 export type Session = { minutes: number; pages: number; fromPage: number; toPage: number; finished: boolean; goalJustMet: boolean; streakUp: boolean };
 export type NewGroup = { name: string; metric: string; days: number; members: string[] };
 export type BookRef = { t: string; a: string; bg: string; fg: string; ac: string; m: string };
@@ -90,10 +90,10 @@ function makeApi(state: AppState, set: (fn: (s: AppState) => AppState) => void) 
     get goalMet() {
       return state.minutesToday >= state.goalMinutes;
     },
-    startTimer() {
+    startTimer(ebook = false) {
       if (state.timer) return;
       const now = Date.now();
-      set((s) => ({ ...s, timer: { startedAt: now, accMs: 0 } }));
+      set((s) => ({ ...s, timer: { startedAt: now, accMs: 0, ebook } }));
       ReadingNotification.start({ title: 'Reading', text: notifyText, startedAt: now });
     },
     togglePause() {
@@ -102,10 +102,10 @@ function makeApi(state: AppState, set: (fn: (s: AppState) => AppState) => void) 
       const now = Date.now();
       if (t.startedAt) {
         const accMs = elapsedMs(t, now);
-        set((s) => ({ ...s, timer: { startedAt: null, accMs } }));
+        set((s) => ({ ...s, timer: { ...t, startedAt: null, accMs } }));
         ReadingNotification.pause({ title: 'Paused · ' + clock(accMs), text: notifyText });
       } else {
-        set((s) => ({ ...s, timer: { startedAt: now, accMs: t.accMs } }));
+        set((s) => ({ ...s, timer: { ...t, startedAt: now } }));
         ReadingNotification.start({ title: 'Reading', text: notifyText, startedAt: now - t.accMs });
       }
     },

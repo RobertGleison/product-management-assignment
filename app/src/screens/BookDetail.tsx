@@ -226,7 +226,7 @@ export default function BookDetailScreen() {
         style={{ position: 'absolute', left: '0', right: '0', bottom: '0', padding: '14px 20px 34px', background: '#FBF7F0', borderTop: '1px solid #ECE5DA' }}
       >
         <A
-          href="Timer.dc.html"
+          href="ReadMode.dc.html"
           style={{
             height: '60px',
             borderRadius: '30px',
