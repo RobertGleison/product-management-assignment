@@ -16,20 +16,3 @@ input, textarea { user-select: text; }
 .screen > * { height: 100%; }
 a { color: #C24A1A; }
 button { -webkit-tap-highlight-color: transparent; }
-
-/* Press feedback: buttons and links dip and darken while held. */
-a, button, [role='tab'], [role='radio'] { transition: transform 90ms ease-out, filter 90ms ease-out; }
-a:active, button:active:not(:disabled), [role='tab']:active, [role='radio']:active { transform: scale(0.96); filter: brightness(0.9); }
-
-/* Tap marker: a ring at the touch point, so screen recordings show where you tapped. */
-.tap-dot {
-  position: fixed; z-index: 9999; pointer-events: none;
-  width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
-  background: rgba(31, 27, 45, 0.22); box-shadow: 0 0 0 2px rgba(31, 27, 45, 0.35), 0 4px 14px rgba(31, 27, 45, 0.25);
-  animation: tap-dot 520ms ease-out forwards;
-}
-@keyframes tap-dot {
-  0% { transform: scale(0.5); opacity: 1; }
-  60% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(1.25); opacity: 0; }
-}
