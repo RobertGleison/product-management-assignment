@@ -1,7 +1,8 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { DCLogic, useDC, truthy, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
 import Cover from '../components/Cover';
+import IsbnScanner from '../components/IsbnScanner';
 
 // Converted from mockup/Search.dc.html
 class Logic extends DCLogic {
@@ -85,6 +86,7 @@ class Logic extends DCLogic {
 
 export default function SearchScreen() {
   const v: any = useDC(Logic);
+  const [scanning, setScanning] = useState(false);
   return (
     <div
       style={{
@@ -101,6 +103,7 @@ export default function SearchScreen() {
         paddingTop: '62px',
       }}
     >
+      {scanning && <IsbnScanner onClose={() => setScanning(false)} />}
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
       <h1 style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', margin: '0' }}>Search</h1>
       <div style={{ padding: '0 20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -139,6 +142,18 @@ export default function SearchScreen() {
               color: '#1F1B2D',
             }}
           />
+          {truthy(v.isBooks) && (
+            <button
+              type="button"
+              onClick={() => setScanning(true)}
+              aria-label="Scan ISBN barcode"
+              style={{ width: '36px', height: '36px', margin: '0 -6px 0 0', border: '0', borderRadius: '10px', background: '#F1EADF', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flex: 'none' }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1B2D" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M14 9v6M17 9v6" />
+              </svg>
+            </button>
+          )}
         </label>
         <A href="Main.dc.html" style={{ fontSize: '16px', fontWeight: '700', textDecoration: 'none' }}>
           Cancel
