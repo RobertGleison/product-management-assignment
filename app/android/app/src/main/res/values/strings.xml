@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BookChamp</string>
+    <string name="title_activity_main">BookChamp</string>
+    <string name="package_name">app.bookchamp.demo</string>
+    <string name="custom_url_scheme">app.bookchamp.demo</string>
+</resources>
