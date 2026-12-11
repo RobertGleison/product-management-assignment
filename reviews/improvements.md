@@ -1,4 +1,4 @@
-# BookChamp Product Strategy: Review & Improvements
+# ReadChamp Product Strategy: Review & Improvements
 
 > Review written as an investor or senior PM reading the document before the executive presentation (Dec 14).
 > Scope: every section except the Continuous Roadmap, which is still being written. Section 4 lists what the roadmap inherits from the other sections.
@@ -15,7 +15,7 @@ The individual sections are better than most student work. The positioning secti
 
 | # | Issue | Where | Why an exec will catch it |
 |---|---|---|---|
-| **1** | **Three product names:** "Bookmarked", "ReadChamp!" and "BookChamp" | `problem_statement.md:16`, `product_vision.md:3`, `annual_budget.md:1` vs positioning and market | Credibility drops on the first slide. Pick one and search-and-replace. |
+| **1** | **Three product names:** "Bookmarked", "ReadChamp!" and "ReadChamp" | `problem_statement.md:16`, `product_vision.md:3`, `annual_budget.md:1` vs positioning and market | Credibility drops on the first slide. Pick one and search-and-replace. |
 | **2** | **Year 3 target is off by 100×:** 517,500 users vs 5,000 users | `product_strategy.md:7` and `go_no_go_strategy.md:15` vs `market_opportunity.md:83, 167` | market_opportunity calls 5,000 "our updated Product Strategy", but the strategy file says 517,500. |
 | **3** | **Opposite financial conclusions:** "profitable in Y3 ($828k vs $520k)" vs "$8k revenue, won't recover investment in 3 years" | `go_no_go_strategy.md:7` vs `market_opportunity.md:175, 198` | The two business cases in the same document contradict each other. This is the biggest red flag. |
 | **4** | **The target persona doesn't have the stated problem.** The problem is "habits fade, people read less", but the persona (Inês) reads more than 40 books a year, and positioning explicitly excludes casual readers. The problem statement even lists "casual" readers as affected. | `problem_statement.md:12-13` vs `product positioning.md:11, 22` | This is the most important strategic gap. Avid readers aren't reading less. If you target them, their problem is something else, like clubs losing momentum or the social side being scattered across apps. |
@@ -67,7 +67,7 @@ The individual sections are better than most student work. The positioning secti
   - Literal.
   - Bookmory.
   - **Discord book servers:** the real substitute for club hosts like Marta.
-- **The moat argument is thin.** "Positioning conflict for incumbents" won't convince investors: Amazon could add leagues to Goodreads in one quarter. The honest moat is **club-level lock-in**: once a club's history, streaks and rivalries live on BookChamp, the whole club would have to move. Say that, and add data from your own seeded communities as the switching cost grows.
+- **The moat argument is thin.** "Positioning conflict for incumbents" won't convince investors: Amazon could add leagues to Goodreads in one quarter. The honest moat is **club-level lock-in**: once a club's history, streaks and rivalries live on ReadChamp, the whole club would have to move. Say that, and add data from your own seeded communities as the switching cost grows.
 - **Network effects are local, not global.** At 5k–500k users, the network effect works inside each club, not across the platform. Say it that way: claiming platform-wide network effects at this scale is easy to challenge.
 - **"Proven mechanics from Duolingo"** is a strength, not a moat. Anyone can copy those mechanics.
 - **"Reading goals in other languages"** (line 74) appears nowhere else. Develop it or remove it. It could actually be a good wedge for a multilingual EU market.
@@ -243,7 +243,7 @@ The roadmap inherits these decisions, so the group needs to settle them first:
 
 Moved here from the roadmap, because it is a to-do list for the group, not content for the teacher.
 
-1. **Name:** BookChamp everywhere.
+1. **Name:** ReadChamp everywhere.
 2. **Numbers:** the go/no-go figures are the plan of record (11,250 → 135,000 → 517,500 users). The 5,000-user SOM in market opportunity becomes the **bear case**, following the teacher's feedback that 5k is too low.
 3. **Differentiator:** competitive group play (challenge clubs, leagues, trivia, club seasons), not "spoiler-free chat + timer". The go/no-go conclusion should say this.
 4. **Launch market:** Portugal first (PT + EN), with EU expansion prepared in Q4 for Year 2. The market section should present EU-27 as the 3-year market and Portugal as the beachhead.

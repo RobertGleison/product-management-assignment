@@ -1,7 +1,7 @@
 {
   "v": 3,
   "createdOnFiles": {"v": 1, "at": "2026-12-06T15:56:00Z"},
-  "title": "BookChamp",
+  "title": "ReadChamp",
   "launch": {"view": "canvas", "page": "flow"},
   "pages": [
     {"id": "flow", "name": "Core flow"},

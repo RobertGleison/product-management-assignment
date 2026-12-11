@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'app.bookchamp.demo',
-  appName: 'BookChamp',
+  appId: 'app.readchamp.demo',
+  appName: 'ReadChamp',
   webDir: 'dist',
   backgroundColor: '#FBF7F0',
   plugins: {

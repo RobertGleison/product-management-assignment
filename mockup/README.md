@@ -1,4 +1,4 @@
-# BookChamp mockup
+# ReadChamp mockup
 
 Clickable mockup exported from the Claude Design canvas: 41 screens, one `.dc.html` file each.
 `support.js` is a small local runtime that renders them in a normal browser.

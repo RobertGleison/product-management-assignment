@@ -19,9 +19,9 @@ function Shell() {
     SystemBars.setStyle({ style: DARK_SCREENS.includes(pathname) ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
   }, [pathname]);
 
-  // Tapping the reading notification opens bookchamp://timer.
+  // Tapping the reading notification opens readchamp://timer.
   useEffect(() => {
-    const openUrl = (url?: string) => url?.startsWith('bookchamp://timer') && navigate('/Timer');
+    const openUrl = (url?: string) => url?.startsWith('readchamp://timer') && navigate('/Timer');
     CapApp.getLaunchUrl()
       .then((r) => openUrl(r?.url))
       .catch(() => {});

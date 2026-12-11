@@ -1,22 +1,22 @@
 ## 1. Market Overview
 
-BookChamp is a gamification-first social reading application targeting **avid readers who treat reading as part of their lifestyle**.
+ReadChamp is a gamification-first social reading application targeting **avid readers who treat reading as part of their lifestyle**.
 
 Its core value proposition is competitive social reading: readers participate in group challenges, weekly leagues, live book trivia and shared reading activities.
 
 The product aims to address the isolation associated with reading by turning individual reading habits into shared, rewarding experiences.
 
-BookChamp plans to launch in **Portugal in 2027**, reaching readers through established reading clubs, libraries, community hosts and digital marketing.
+ReadChamp plans to launch in **Portugal in 2027**, reaching readers through established reading clubs, libraries, community hosts and digital marketing.
 
 The European Union represents a potential expansion market. For market-sizing purposes, European data provides a comparable statistical basis, although the exact expansion countries and supported languages have not yet been established.
 
 Existing social reading platforms demonstrate the potential scale of the category. For example, Fable surpassed **5 million registered users in August 2026**, increasing from approximately 3 million at the time of its acquisition in June 2025 [4].
 
-This provides evidence that social reading applications can attract substantial audiences, although BookChamp's competitive positioning and growth must be validated independently.
+This provides evidence that social reading applications can attract substantial audiences, although ReadChamp's competitive positioning and growth must be validated independently.
 
 ## 2. Target Audience
 
-BookChamp primarily targets **avid readers** who read regularly and value reading as part of their identity and routine.
+ReadChamp primarily targets **avid readers** who read regularly and value reading as part of their identity and routine.
 
 Two user roles are particularly relevant:
 
@@ -27,17 +27,17 @@ Hosts are important to customer acquisition because they can introduce several r
 
 Sporadic readers are not prioritized during the initial stage because the main product experience depends on recurring participation.
 
-BookChamp combines **B2C monetization** through subscriptions and optional purchases with **B2B and B2B2C opportunities** involving libraries, publishers, retailers and companies.
+ReadChamp combines **B2C monetization** through subscriptions and optional purchases with **B2B and B2B2C opportunities** involving libraries, publishers, retailers and companies.
 
 ## 3. Market Size — TAM, SAM and SOM
 
-TAM, SAM and SOM estimate BookChamp's market opportunity at three levels: total potential demand, the relevant serviceable audience, and the share the product aims to capture.
+TAM, SAM and SOM estimate ReadChamp's market opportunity at three levels: total potential demand, the relevant serviceable audience, and the share the product aims to capture.
 
 The analysis distinguishes between published market data and internal business assumptions.
 
 ### TAM — Total Addressable Market
 
-TAM represents the broad potential demand for BookChamp.
+TAM represents the broad potential demand for ReadChamp.
 
 For an initial geographically bounded market-sizing scenario, we use the European Union (EU-27), since Eurostat provides comparable population and reading statistics.
 
@@ -58,9 +58,9 @@ The 84% demographic proportion is a modelling assumption, and the calculation co
 
 ### SAM — Serviceable Available Market
 
-SAM represents the relevant segment that BookChamp could realistically address within its chosen geographical and product scope.
+SAM represents the relevant segment that ReadChamp could realistically address within its chosen geographical and product scope.
 
-Because BookChamp targets frequent readers, reading frequency provides a more appropriate segmentation criterion than simply counting everyone who reads books.
+Because ReadChamp targets frequent readers, reading frequency provides a more appropriate segmentation criterion than simply counting everyone who reads books.
 
 Eurostat's 2022 data indicates that approximately **13.8% of EU residents aged 16 or older read at least 10 books during the previous 12 months**, using an approximate aggregate derived from the published reading-frequency breakdown [2][3].
 
@@ -72,17 +72,17 @@ We use this threshold as an observable proxy for frequent readers.
 
 This represents the potential European frequent-reader segment.
 
-For BookChamp, it is used as a **provisional SAM scenario**, conditional on expansion into relevant European markets.
+For ReadChamp, it is used as a **provisional SAM scenario**, conditional on expansion into relevant European markets.
 
 The realistically serviceable audience may be smaller depending on language availability, digital accessibility, distribution coverage and interest in competitive reading.
 
-The 10-book threshold is a broad indicator of reading frequency rather than a precise definition of every BookChamp customer.
+The 10-book threshold is a broad indicator of reading frequency rather than a precise definition of every ReadChamp customer.
 
 ### SOM — Serviceable Obtainable Market
 
-SOM represents the share of the relevant market BookChamp aims to acquire within a specific period.
+SOM represents the share of the relevant market ReadChamp aims to acquire within a specific period.
 
-Based on the estimated European frequent-reader segment, BookChamp proposes an ambitious **three-year market penetration target of approximately 1%**.
+Based on the estimated European frequent-reader segment, ReadChamp proposes an ambitious **three-year market penetration target of approximately 1%**.
 
 This corresponds to approximately **517,500 registered users by the end of Year 3**.
 
@@ -92,7 +92,7 @@ The target is consistent with the company's proposed multi-year growth strategy.
 
 Existing platforms demonstrate that significantly larger user bases are possible within social reading. Fable reported over 5 million registered users in 2026 [4].
 
-However, BookChamp's 1% penetration rate is an internal business objective, not an externally observed adoption rate.
+However, ReadChamp's 1% penetration rate is an internal business objective, not an externally observed adoption rate.
 
 Achieving this target requires successful expansion beyond Portugal and effective customer acquisition through:
 
@@ -136,7 +136,7 @@ The monetary estimates exclude B2B licences, sponsorships, in-app purchases and 
 
 ## 4. Business Model and Monetization
 
-BookChamp follows a **freemium model with diversified revenue sources**.
+ReadChamp follows a **freemium model with diversified revenue sources**.
 
 The basic social reading and competitive group experience remains accessible to free users, supporting community participation and network effects.
 
@@ -229,9 +229,9 @@ This corresponds to:
 
 **12.2M / 133.1M × 100 ≈ 9.2%**
 
-BookChamp's proposed mature-stage conversion rate of 8% is below this benchmark.
+ReadChamp's proposed mature-stage conversion rate of 8% is below this benchmark.
 
-However, Duolingo operates at a significantly larger scale in an adjacent gamified consumer market. The comparison supports the plausibility of the assumption but does not guarantee equivalent performance for BookChamp.
+However, Duolingo operates at a significantly larger scale in an adjacent gamified consumer market. The comparison supports the plausibility of the assumption but does not guarantee equivalent performance for ReadChamp.
 
 ### Subscription Revenue Calculation
 
@@ -302,7 +302,7 @@ The financial scenario is:
 | Cumulative result | -$375k | -$621k | -$458k |
 
 
-Under these assumptions, BookChamp is projected to achieve a **positive annual result in Year 3**.
+Under these assumptions, ReadChamp is projected to achieve a **positive annual result in Year 3**.
 
 However, its cumulative result remains negative at approximately **$458,000**, meaning that the investment has not yet been recovered.
 
@@ -310,7 +310,7 @@ The projections demonstrate a possible path toward annual operating profitabilit
 
 ## 6. Market Opportunity and Competitive Position
 
-BookChamp competes with reading platforms such as Goodreads, StoryGraph, Fable and Bookly.
+ReadChamp competes with reading platforms such as Goodreads, StoryGraph, Fable and Bookly.
 
 Its main differentiation is making **competitive social reading the central product experience** rather than a secondary feature of a book-tracking application.
 
@@ -324,13 +324,13 @@ The product's potential advantages include:
 
 Fable's reported user base demonstrates demand for social reading products, while Duolingo's public financial disclosures provide a benchmark for gamified consumer engagement and paid subscription conversion.
 
-These benchmarks support the market opportunity but do not independently establish BookChamp's future growth.
+These benchmarks support the market opportunity but do not independently establish ReadChamp's future growth.
 
 The key business assumption is that competitive reading creates enough additional value for readers to adopt the product, remain active and eventually pay for premium features.
 
 ## 7. Conclusion
 
-BookChamp addresses a measurable opportunity within the social reading market, focusing on avid readers who want more motivating and community-driven reading experiences.
+ReadChamp addresses a measurable opportunity within the social reading market, focusing on avid readers who want more motivating and community-driven reading experiences.
 
 The indicative European market-sizing scenario identifies:
 
@@ -369,7 +369,7 @@ The opportunity supports a **GO decision with phased funding**, subject to vali
 
 [https://www2.publishersweekly.com/pw/by-topic/digital/content-and-e-books/article/100996-fable-passes-5-million-users.html](https://www2.publishersweekly.com/pw/by-topic/digital/content-and-e-books/article/100996-fable-passes-5-million-users.html)
 
-[5] Internal BookChamp documentation, Product Positioning and Competitive Benchmark, 2026.
+[5] Internal ReadChamp documentation, Product Positioning and Competitive Benchmark, 2026.
 
 [6] Duolingo, Q4 and Full-Year 2025 Shareholder Letter, 2026.
 
