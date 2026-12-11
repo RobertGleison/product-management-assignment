@@ -50,7 +50,7 @@ export default function EReaderScreen() {
   const turn = (d: number) => setPage((p) => Math.max(1, Math.min(bookPages, p + d)));
   const close = () => {
     app.finishSession(Math.max(page, app.state.page));
-    navigate('/Celebrate', { replace: true });
+    setTimeout(() => navigate('/Celebrate', { replace: true }), 140);
   };
 
   return (

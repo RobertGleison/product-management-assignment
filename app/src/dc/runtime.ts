@@ -26,7 +26,7 @@ export class DCLogic {
 export function useDC(Klass: new (props: DCProps) => DCLogic, extra: Record<string, any> = {}) {
   const app = useApp();
   const navigate = useNavigate();
-  const props: DCProps = { ...extra, app, nav: (to: string) => navigate(routeOf(to)) };
+  const props: DCProps = { ...extra, app, nav: (to: string) => setTimeout(() => navigate(routeOf(to)), 140) };
   const [, force] = useReducer((x: number) => x + 1, 0);
   const ref = useRef<DCLogic | null>(null);
   if (!ref.current) {
