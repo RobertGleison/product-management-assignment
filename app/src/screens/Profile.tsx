@@ -10,7 +10,7 @@ class Logic extends DCLogic {
     return {
       streak: app.state.streak,
       reset: () => {
-        if (confirm('Reset the demo? Your sessions, messages, groups, votes and goals go back to the original fake data.')) {
+        if (confirm('Reset the demo? Your sessions, messages, challenges, clubs, votes and goals go back to the original fake data.')) {
           app.reset();
           this.props.nav('Main.dc.html');
         }

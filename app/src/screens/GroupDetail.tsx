@@ -3,12 +3,15 @@ import { DCLogic, useDC, truthy, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
 
 // Converted from mockup/GroupDetail.dc.html
+const BUILT_IN: Record<string, { metric: 'minutes' | 'pages' | 'books'; sub: string; ids: string[] }> = {
+  'Winter Sprint': { metric: 'minutes', sub: '7 readers · 9 days left · since 16 Nov', ids: ['ines', 'ana', 'joao', 'tiago', 'marta', 'rita', 'duarte'] },
+  'Office Book Bet': { metric: 'pages', sub: '7 readers · 3 days left · since 13 Nov', ids: ['ines', 'ana', 'joao', 'tiago', 'marta', 'rita', 'duarte'] },
+  'Family Page Race': { metric: 'books', sub: '5 readers · 21 days left · since 1 Dec', ids: ['ines', 'ana', 'joao', 'marta', 'rita'] },
+};
+
 class Logic extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { metric: 'minutes' };
-  }
   renderVals() {
+    const st = this.props.app.state;
     const people = {
       ines: { n: 'Inês', i: 'I', bg: '#EFE8FC', fg: '#4B3790', me: true },
       ana: { n: 'Ana', i: 'A', bg: '#DCEBDF', fg: '#24563A' },
@@ -19,13 +22,30 @@ class Logic extends DCLogic {
       duarte: { n: 'Duarte', i: 'D', bg: '#EDE6DC', fg: '#5A4630' },
     };
     const data = {
-      minutes: { ines: this.props.app.state.sprintMinutes, ana: 412, joao: 350, tiago: 301, marta: 280, rita: 190, duarte: 150 },
+      minutes: { ines: st.sprintMinutes, ana: 412, joao: 350, tiago: 301, marta: 280, rita: 190, duarte: 150 },
       pages: { joao: 1240, ana: 1105, marta: 980, ines: 912, tiago: 860, rita: 540, duarte: 410 },
       books: { ana: 5, ines: 4, joao: 3, marta: 3, tiago: 2, rita: 2, duarte: 1 },
     };
     const units = { minutes: 'min', pages: 'pages', books: 'books' };
-    const metric = this.state.metric;
-    const ranked = Object.entries(data[metric] as Record<string, number>)
+    const labels = { minutes: 'Minutes read', pages: 'Pages read', books: 'Books finished' };
+
+    const name = st.openChallenge ?? 'Winter Sprint';
+    const created = st.groups.find((g) => g.name === name);
+    let metric: 'minutes' | 'pages' | 'books';
+    let sub: string;
+    let ids: string[];
+    let fresh = false;
+    if (created) {
+      metric = created.metric.toLowerCase() as typeof metric;
+      sub = `1 reader · ${created.days} days left · starts today`;
+      ids = ['ines'];
+      fresh = true;
+    } else {
+      ({ metric, sub, ids } = BUILT_IN[name] ?? BUILT_IN['Winter Sprint']);
+    }
+    const scores = data[metric] as Record<string, number>;
+    const ranked = ids
+      .map((k) => [k, fresh ? 0 : scores[k]] as [string, number])
       .sort((a, b) => b[1] - a[1])
       .map(([k, v], idx) => {
         const p = people[k];
@@ -36,36 +56,28 @@ class Logic extends DCLogic {
       { h: 118, av: 70, ped: '#F6E2A8', pedInk: '#6B4A0A' },
       { h: 64, av: 56, ped: '#F1D9C6', pedInk: '#7A4A26' },
     ];
-    const podium = [ranked[1], ranked[0], ranked[2]].map((p, idx) => ({
-      ...p,
-      ...shape[idx],
-      ring: p.me ? '#C24A1A' : '#FFFFFF',
-    }));
+    const podium = [ranked[1], ranked[0], ranked[2]]
+      .map((p, idx) => (p ? { ...p, ...shape[idx], ring: p.me ? '#C24A1A' : '#FFFFFF', hidden: false } : { ...shape[idx], hidden: true }));
     const rest = ranked.slice(3).map((r) => ({
       ...r,
       rowBg: r.me ? '#FCE7DA' : '#FFFFFF',
       rowLine: r.me ? '#F1C3A6' : '#ECE5DA',
       weight: r.me ? 800 : 600,
     }));
-    const metrics = [
-      { id: 'minutes', label: 'Minutes' },
-      { id: 'pages', label: 'Pages' },
-      { id: 'books', label: 'Books' },
-    ].map((m) => {
-      const on = m.id === metric;
-      return {
-        ...m,
-        pressed: on ? 'true' : 'false',
-        bg: on ? '#1F1B2D' : '#FFFFFF',
-        color: on ? '#FFFFFF' : '#1F1B2D',
-        border: on ? '#1F1B2D' : '#E2D9CB',
-        pick: () => this.setState({ metric: m.id }),
-      };
-    });
-    const sess = this.props.app.state.lastSession;
+    const sess = st.lastSession;
     const myRank = ranked.find((r) => r.me)?.rank;
     const moveText = sess ? `+${sess.minutes} min just now. You're #${myRank}` : '';
-    return { podium, rest, metrics, unit: units[metric], showMove: metric === 'minutes' && !!sess, moveText };
+    return {
+      title: name,
+      sub,
+      metricLabel: labels[metric],
+      podium,
+      rest,
+      fresh,
+      unit: units[metric],
+      showMove: name === 'Winter Sprint' && metric === 'minutes' && !!sess,
+      moveText,
+    };
   }
 }
 
@@ -118,11 +130,11 @@ export default function GroupDetailScreen() {
           </svg>
         </A>
         <div style={{ flex: '1' }}>
-          <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>Winter Sprint</h1>
-          <div style={{ fontSize: '13px', color: '#5E5868' }}>7 readers · 9 days left · since 16 Nov</div>
+          <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>{txt(v.title)}</h1>
+          <div style={{ fontSize: '13px', color: '#5E5868' }}>{txt(v.sub)}</div>
         </div>
       </div>
-      <div role="tablist" aria-label="Group view" style={{ marginTop: '14px', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
+      <div role="tablist" aria-label="Challenge view" style={{ marginTop: '14px', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
         <span
           role="tab"
           aria-selected="true"
@@ -180,31 +192,29 @@ export default function GroupDetailScreen() {
           </span>
         </A>
       </div>
-      <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }} role="group" aria-label="Ranking metric">
-        {(v.metrics ?? []).map((m: any, m_i: number) => (
-          <Fragment key={m_i}>
-            <button
-              type="button"
-              onClick={m?.pick}
-              aria-pressed={m?.pressed}
-              style={{
-                height: '36px',
-                padding: '0 16px',
-                borderRadius: '18px',
-                border: `1px solid ${txt(m?.border)}`,
-                background: m?.bg,
-                color: m?.color,
-                fontFamily: 'inherit',
-                fontSize: '14px',
-                fontWeight: '700',
-                cursor: 'pointer',
-              }}
-            >
-              {txt(m?.label)}
-            </button>
-          </Fragment>
-        ))}
+      <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <span style={{ fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>Ranked by</span>
+        <span
+          style={{
+            height: '32px',
+            padding: '0 14px',
+            borderRadius: '16px',
+            background: '#1F1B2D',
+            color: '#FFFFFF',
+            fontSize: '14px',
+            fontWeight: '700',
+            display: 'inline-flex',
+            alignItems: 'center',
+          }}
+        >
+          {txt(v.metricLabel)}
+        </span>
       </div>
+      {truthy(v.fresh) && (
+        <div style={{ marginTop: '12px', padding: '12px 14px', borderRadius: '14px', background: '#EFE8FC', color: '#3E2D7A', fontSize: '14px', fontWeight: '600' }}>
+          Share your invite link so friends can join. Everyone starts at zero.
+        </div>
+      )}
       {truthy(v.showMove) && (
         <>
           <div
@@ -242,7 +252,7 @@ export default function GroupDetailScreen() {
       <div style={{ marginTop: '14px', display: 'flex', alignItems: 'flex-end', gap: '10px', height: '246px' }}>
         {(v.podium ?? []).map((p: any, p_i: number) => (
           <Fragment key={p_i}>
-            <div style={{ flex: '1', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div style={{ flex: '1', display: 'flex', flexDirection: 'column', alignItems: 'center', visibility: p?.hidden ? 'hidden' : 'visible' }}>
               <span
                 style={{
                   width: `${txt(p?.av)}px`,

@@ -13,7 +13,29 @@ class Logic extends DCLogic {
       { n: 'Ana', ini: 'A', bg: '#DCEBDF', fg: '#24563A', ch: 5 },
       { n: 'Tiago', ini: 'T', bg: '#FBEBC7', fg: '#6B4A0A', ch: 3 },
     ];
+    const club = this.props.app.state.openClub;
+    if (club) {
+      return {
+        title: club.name,
+        sub: `${club.members} member${club.members === 1 ? '' : 's'} · ${club.mine ? 'hosted by you' : 'public club'}`,
+        book: club.book,
+        round: 'Round 1 · just started',
+        chapters: `${club.book.a} · 12 chapters`,
+        members: [{ n: 'You', ini: 'I', bg: '#EFE8FC', fg: '#4B3790', ch: 0, me: true }].map((m) => ({
+          ...m,
+          pct: 0,
+          bar: '#E8692F',
+          ring: '#C24A1A',
+          weight: 800,
+        })),
+      };
+    }
     return {
+      title: "Marta's Book Club",
+      sub: '10 members · hosted by Marta',
+      book: { t: 'A Map of Small Hours', a: 'Tomás Reis', bg: '#1F2A44', fg: '#F2C46D', ac: '#F2C46D', m: 'arch' },
+      round: 'Round 7 · ends 20 Dec',
+      chapters: 'Tomás Reis · 12 chapters',
       members: list.map((m) => ({
         ...m,
         pct: Math.round((m.ch / 12) * 100),
@@ -75,9 +97,9 @@ export default function ClubDetailScreen() {
         </A>
         <div>
           <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>
-            Marta's Book Club
+            {txt(v.title)}
           </h1>
-          <div style={{ fontSize: '13px', color: '#5E5868' }}>10 members · hosted by Marta</div>
+          <div style={{ fontSize: '13px', color: '#5E5868' }}>{txt(v.sub)}</div>
         </div>
       </div>
       <div
@@ -92,15 +114,15 @@ export default function ClubDetailScreen() {
           alignItems: 'center',
         }}
       >
-        <Cover t="A Map of Small Hours" a="Tomás Reis" bg="#1F2A44" fg="#F2C46D" ac="#F2C46D" m="arch" w="80" />
+        <Cover {...v.book} w="80" />
         <div style={{ flex: '1' }}>
           <div style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A3412' }}>
-            Round 7 · ends 20 Dec
+            {txt(v.round)}
           </div>
           <div style={{ marginTop: '4px', fontFamily: 'Fraunces, Georgia, serif', fontSize: '21px', fontWeight: '600', lineHeight: '1.2' }}>
-            A Map of Small Hours
+            {txt(v.book?.t)}
           </div>
-          <div style={{ marginTop: '4px', fontSize: '14px', color: '#5E5868' }}>Tomás Reis · 12 chapters</div>
+          <div style={{ marginTop: '4px', fontSize: '14px', color: '#5E5868' }}>{txt(v.chapters)}</div>
         </div>
       </div>
       <h2 style={{ margin: '24px 0 10px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>

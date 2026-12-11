@@ -63,7 +63,7 @@ export default function TriviaScreen() {
             textDecoration: 'none',
           }}
         >
-          Groups
+          Challenges
         </A>
         <span
           role="tab"

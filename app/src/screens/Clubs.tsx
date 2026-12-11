@@ -8,10 +8,24 @@ import TopBar from '../components/TopBar';
 // Converted from mockup/Clubs.dc.html
 class Logic extends DCLogic {
   renderVals() {
+    const st = this.props.app.state;
+    const mine = st.clubs.map((c) => ({
+      href: 'ClubDetail.dc.html',
+      open: () => this.props.app.set((s) => ({ ...s, openClub: c })),
+      name: c.name,
+      meta: `${c.members} member${c.members === 1 ? '' : 's'} · Round 1`,
+      ...c.book,
+      tag: c.mine ? (c.isPublic ? 'You host · public' : 'You host · private') : 'Just joined · start reading',
+      tagBg: '#FCE7DA',
+      tagInk: '#8A3412',
+    }));
+    const seeded = () => this.props.app.set((s) => ({ ...s, openClub: null }));
     return {
       clubs: [
+        ...mine,
         {
           href: 'ClubDetail.dc.html',
+          open: seeded,
           name: "Marta's Book Club",
           meta: '10 members · Round 7',
           t: 'A Map of Small Hours',
@@ -40,6 +54,7 @@ class Logic extends DCLogic {
         },
         {
           href: 'ClubDetail.dc.html',
+          open: seeded,
           name: 'Lunch Break Readers',
           meta: '6 members · Round 3',
           t: 'The Salt Orchard',
@@ -82,6 +97,7 @@ export default function ClubsScreen() {
           <Fragment key={c_i}>
             <A
               href={c?.href}
+              onClick={c?.open}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -131,8 +147,8 @@ export default function ClubsScreen() {
         ))}
       </div>
       <div style={{ padding: '16px 20px 18px' }}>
-        <button
-          type="button"
+        <A
+          href="FindClub.dc.html"
           style={{
             width: '100%',
             height: '52px',
@@ -147,14 +163,14 @@ export default function ClubsScreen() {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px',
-            cursor: 'pointer',
+            textDecoration: 'none',
           }}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14" />
           </svg>
           Start or join a club
-        </button>
+        </A>
       </div>
       <TabBar active="clubs" />
     </div>
