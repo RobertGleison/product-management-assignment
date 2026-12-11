@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "app.bookchamp.demo"
+    namespace = "app.readchamp.demo"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.bookchamp.demo"
+        applicationId "app.readchamp.demo"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0"

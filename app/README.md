@@ -1,4 +1,4 @@
-# BookChamp Android app
+# ReadChamp Android app
 
 The clickable [mockup](../mockup/) as an installable Android app: React + TypeScript + Vite, wrapped by Capacitor.
 There is no backend: all data is fake. Whatever you do (reading sessions, chat messages, new groups, votes, goals) is saved on the phone. **Profile → Reset demo** puts the original data back.
@@ -15,7 +15,7 @@ npm run dev          # http://localhost:5173
 You need JDK 21 and the Android SDK (`brew install openjdk@21 && brew install --cask android-commandlinetools`, then `sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"`).
 
 ```bash
-npm run apk          # writes app/BookChamp.apk (debug-signed)
+npm run apk          # writes app/ReadChamp.apk (debug-signed)
 ```
 
 ## Install on the phone
@@ -26,7 +26,7 @@ npm run apk          # writes app/BookChamp.apk (debug-signed)
 npm run install:phone
 ```
 
-**No cable:** send `BookChamp.apk` to the phone (Quick Share, Drive, email), open it, and allow *Install unknown apps* for the app you opened it from.
+**No cable:** send `ReadChamp.apk` to the phone (Quick Share, Drive, email), open it, and allow *Install unknown apps* for the app you opened it from.
 
 ## How it's built
 

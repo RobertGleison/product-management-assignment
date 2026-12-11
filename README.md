@@ -1,5 +1,5 @@
 # product-management-assignment
-## Running the BookChamp mockup locally
+## Running the ReadChamp mockup locally
 
 The clickable prototype lives in [`mockup/`](mockup/). It needs a local web server (opening the files directly won't work):
 

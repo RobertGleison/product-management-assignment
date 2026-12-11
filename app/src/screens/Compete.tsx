@@ -19,11 +19,13 @@ class Logic extends DCLogic {
       ini: initials(g.name),
       name: g.name,
       meta: `${g.metric} · 1 reader`,
+      open: () => this.props.app.set((s) => ({ ...s, openChallenge: g.name })),
       rank: 1,
       left: `${g.days} days left`,
       bg: '#EFE8FC',
       fg: '#4B3790',
     }));
+    const open = (name: string) => () => this.props.app.set((s) => ({ ...s, openChallenge: name }));
     return {
       groups: [
         ...created,
@@ -35,9 +37,10 @@ class Logic extends DCLogic {
           left: '9 days left',
           bg: '#FCE7DA',
           fg: '#8A3412',
+          open: open('Winter Sprint'),
         },
-        { ini: 'OB', name: 'Office Book Bet', meta: 'Pages · 12 readers', rank: 4, left: '3 days left', bg: '#DCE6F5', fg: '#1F3E73' },
-        { ini: 'FP', name: 'Family Page Race', meta: 'Books · 5 readers', rank: 1, left: '21 days left', bg: '#DCEBDF', fg: '#24563A' },
+        { ini: 'OB', name: 'Office Book Bet', meta: 'Pages · 12 readers', rank: 4, left: '3 days left', bg: '#DCE6F5', fg: '#1F3E73', open: open('Office Book Bet') },
+        { ini: 'FP', name: 'Family Page Race', meta: 'Books · 5 readers', rank: 1, left: '21 days left', bg: '#DCEBDF', fg: '#24563A', open: open('Family Page Race') },
       ],
     };
   }
@@ -80,7 +83,7 @@ export default function CompeteScreen() {
             fontSize: '15px',
           }}
         >
-          Groups
+          Challenges
         </span>
         <A
           role="tab"
@@ -107,6 +110,7 @@ export default function CompeteScreen() {
           <Fragment key={g_i}>
             <A
               href="GroupDetail.dc.html"
+              onClick={g?.open}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -169,7 +173,7 @@ export default function CompeteScreen() {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14" />
           </svg>
-          New group
+          New challenge
         </A>
       </div>
       <TabBar active="compete" />

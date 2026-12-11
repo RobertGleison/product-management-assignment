@@ -1,4 +1,4 @@
-# Product Management – Practical Project: BookChamp
+# Product Management – Practical Project: ReadChamp
 
 ## Contents
 
@@ -24,7 +24,7 @@
 | **the impact of which is** | readers struggle to find people reading the same book, book clubs fall apart across scattered chat apps, and with no motivation or accountability reading habits fade, so people read less |
 | **a successful solution would** | give readers one place to track what they read, discuss books without spoilers, read together in clubs with shared progress, and compete with friends in challenges, turning reading into a social habit they keep coming back to |
 
-**Short version:** Reading is lonely. Readers can't easily find others reading the same book, clubs scatter across chat apps, and with no one to share progress with, the habit fades. BookChamp makes reading social so people keep reading.
+**Short version:** Reading is lonely. Readers can't easily find others reading the same book, clubs scatter across chat apps, and with no one to share progress with, the habit fades. ReadChamp makes reading social so people keep reading.
 
 ### Focus
 
@@ -42,7 +42,7 @@ Our core problem is **isolation**. Reading less is its **consequence**, and it i
 
 **"Turn reading into a shared adventure people play together, so no reader reads alone and no reading habit fades."**
 
-**Extended version:** For people who live reading as a lifestyle, BookChamp! is where reading stays exciting book after book. Every book becomes a challenge to take on with others, every club becomes a team moving forward page by page, and every day of reading counts as visible progress worth celebrating. We see a future where dedicated readers grow their habit inside a community that keeps them motivated, accountable and coming back.
+**Extended version:** For people who live reading as a lifestyle, ReadChamp! is where reading stays exciting book after book. Every book becomes a challenge to take on with others, every club becomes a team moving forward page by page, and every day of reading counts as visible progress worth celebrating. We see a future where dedicated readers grow their habit inside a community that keeps them motivated, accountable and coming back.
 
 ---
 
@@ -50,11 +50,11 @@ Our core problem is **isolation**. Reading less is its **consequence**, and it i
 
 ### Positioning statement
 
-For avid readers who treat reading as a lifestyle, BookChamp! is the social reading game that turns books into challenges played with friends and book clubs. Unlike Goodreads, StoryGraph and Fable, which focus on tracking reading and hosting discussion, BookChamp makes reading competitive, collective and rewarding on a daily basis.
+For avid readers who treat reading as a lifestyle, ReadChamp! is the social reading game that turns books into challenges played with friends and book clubs. Unlike Goodreads, StoryGraph and Fable, which focus on tracking reading and hosting discussion, ReadChamp makes reading competitive, collective and rewarding on a daily basis.
 
 ### Target audience and segmentation
 
-BookChamp is a B2C product in which the user and the buyer are the same person. It follows a freemium model: the core experience is free, and revenue comes from optional paid boosts and a premium subscription.
+ReadChamp is a B2C product in which the user and the buyer are the same person. It follows a freemium model: the core experience is free, and revenue comes from optional paid boosts and a premium subscription.
 
 The product deliberately targets **avid readers**, meaning people who read regularly and see reading as part of their identity and routine. Sporadic readers are excluded from the initial segment. Their low reading frequency does not sustain the daily engagement that the gamification model relies on, and serving them would dilute the product's focus [1].
 
@@ -83,9 +83,9 @@ Marta organises a book club of about ten members.
 
 ### Competitive benchmark
 
-The benchmark compares BookChamp with direct competitors (reading tracking and social reading apps) and indirect competitors (general-purpose channels readers currently use to read socially), using the same criteria for all [1].
+The benchmark compares ReadChamp with direct competitors (reading tracking and social reading apps) and indirect competitors (general-purpose channels readers currently use to read socially), using the same criteria for all [1].
 
-| Criteria | Goodreads | StoryGraph | Fable | Bookly | Chat groups / BookTok (indirect) | BookChamp |
+| Criteria | Goodreads | StoryGraph | Fable | Bookly | Chat groups / BookTok (indirect) | ReadChamp |
 | --- | --- | --- | --- | --- | --- | --- |
 | Reading tracking and catalogue | ✓ | ✓ (strong) | ✓ | ✓ | ✗ | ✓ |
 | Book clubs and spoiler-safe discussion | Forums | ✓ | ✓ | ✗ | Chat only, no spoiler control | ✓ |
@@ -95,13 +95,13 @@ The benchmark compares BookChamp with direct competitors (reading tracking and s
 
 The benchmark shows that challenges, streaks and spoiler-safe group reading already exist in the market. StoryGraph's reading challenges help you set up personal goals or join in with others [2], and its buddy reads let groups of up to 15 people read a book together and comment at any point in it [3]. Fable offers daily reading streaks and book clubs with spoiler-free chapter rooms [4]. Bookly uses achievements to motivate users to keep reading [5].
 
-However, the gamification in these products is individual, and their social features centre on discussion. None of them offers competition between readers, which is the gap BookChamp addresses.
+However, the gamification in these products is individual, and their social features centre on discussion. None of them offers competition between readers, which is the gap ReadChamp addresses.
 
 Moreover, where gamification does exist in these products, it is a secondary feature rather than the centre of the experience. Fable describes itself as an app designed to find, discuss, and track books and TV shows [4]. Alongside reading streaks, its product covers book and TV clubs, reviews, reading statistics and an in-app ebook store [4]. Streaks are one tool among many, and the core value proposition is built around discovery, clubs and reviewing.
 
 When a product combines this many core capabilities, secondary features tend to compete for the user's attention, which adds complexity and reduces their visibility and adoption. StoryGraph illustrates this: its founder acknowledged publicly that a lot of people don't know that there's a dedicated Buddy Reads section [7], and users have formally requested that the buddy read and readalong links be moved to a more prominent place [8]. Even a social feature the product actively invests in can go unused when it is not at the centre of the experience.
 
-BookChamp takes a deliberately different approach. Rather than adding gamification to a broad book-tracking platform, it makes competitive social reading the core of the product and keeps everything else to a minimum. Tracking, catalogue and discussion exist only to support the game loop. The result is a simple, direct experience: the user opens the app, logs their reading, and immediately sees their progress against friends and clubs. This focus is itself part of the differentiation. It lowers the learning curve, makes the main value obvious from the first session, and ensures that the features driving engagement are also the most visible ones.
+ReadChamp takes a deliberately different approach. Rather than adding gamification to a broad book-tracking platform, it makes competitive social reading the core of the product and keeps everything else to a minimum. Tracking, catalogue and discussion exist only to support the game loop. The result is a simple, direct experience: the user opens the app, logs their reading, and immediately sees their progress against friends and clubs. This focus is itself part of the differentiation. It lowers the learning curve, makes the main value obvious from the first session, and ensures that the features driving engagement are also the most visible ones.
 
 The benchmark leads to two product decisions:
 
@@ -119,14 +119,14 @@ The benchmark also confirms that readers already pay for products in this catego
 
 ### Key differentiators
 
-The main differentiator of BookChamp is **competitive social reading**: group challenges with shared stakes, weekly leagues, live book trivia, and reading goals in other languages. Their value comes from playing with and against other readers. Because this experience is the core of the product rather than one feature among many, it is also simpler to adopt than broader alternatives.
+The main differentiator of ReadChamp is **competitive social reading**: group challenges with shared stakes, weekly leagues, live book trivia, and reading goals in other languages. Their value comes from playing with and against other readers. Because this experience is the core of the product rather than one feature among many, it is also simpler to adopt than broader alternatives.
 
 This differentiator is hard for competitors to copy for two reasons:
 
 - **Network effects.** A league or group challenge is only valuable when a reader's friends and club take part. Once a club is active on the platform, switching requires the whole group to move, which increases retention.
 - **Positioning conflict for incumbents.** Current competitors position themselves as calm, low-pressure spaces for tracking and discussion. Adding rankings and competition would conflict with that positioning and risk alienating their existing users, which makes a fast imitation unlikely.
 
-Price is deliberately not a differentiator. BookChamp follows the market's existing freemium price range, because competing on price is not a sustainable advantage in the long term [1].
+Price is deliberately not a differentiator. ReadChamp follows the market's existing freemium price range, because competing on price is not a sustainable advantage in the long term [1].
 
 ---
 
@@ -134,23 +134,23 @@ Price is deliberately not a differentiator. BookChamp follows the market's exist
 
 ### 1. Market Overview
 
-BookChamp is a gamification-first social reading application targeting **avid readers who treat reading as part of their lifestyle**.
+ReadChamp is a gamification-first social reading application targeting **avid readers who treat reading as part of their lifestyle**.
 
 Its core value proposition is competitive social reading: readers participate in group challenges, weekly leagues, live book trivia and shared reading activities.
 
 The product aims to address the isolation associated with reading by turning individual reading habits into shared, rewarding experiences.
 
-BookChamp plans to launch in **Portugal in 2027**, reaching readers through established reading clubs, libraries, community hosts and digital marketing.
+ReadChamp plans to launch in **Portugal in 2027**, reaching readers through established reading clubs, libraries, community hosts and digital marketing.
 
 The European Union represents a potential expansion market. For market-sizing purposes, European data provides a comparable statistical basis, although the exact expansion countries and supported languages have not yet been established.
 
 Existing social reading platforms demonstrate the potential scale of the category. For example, Fable surpassed **5 million registered users in August 2026**, increasing from approximately 3 million at the time of its acquisition in June 2025 [4].
 
-This provides evidence that social reading applications can attract substantial audiences, although BookChamp's competitive positioning and growth must be validated independently.
+This provides evidence that social reading applications can attract substantial audiences, although ReadChamp's competitive positioning and growth must be validated independently.
 
 ### 2. Target Audience
 
-BookChamp primarily targets **avid readers** who read regularly and value reading as part of their identity and routine.
+ReadChamp primarily targets **avid readers** who read regularly and value reading as part of their identity and routine.
 
 Two user roles are particularly relevant:
 
@@ -161,17 +161,17 @@ Hosts are important to customer acquisition because they can introduce several r
 
 Sporadic readers are not prioritized during the initial stage because the main product experience depends on recurring participation.
 
-BookChamp combines **B2C monetization** through subscriptions and optional purchases with **B2B and B2B2C opportunities** involving libraries, publishers, retailers and companies.
+ReadChamp combines **B2C monetization** through subscriptions and optional purchases with **B2B and B2B2C opportunities** involving libraries, publishers, retailers and companies.
 
 ### 3. Market Size — TAM, SAM and SOM
 
-TAM, SAM and SOM estimate BookChamp's market opportunity at three levels: total potential demand, the relevant serviceable audience, and the share the product aims to capture.
+TAM, SAM and SOM estimate ReadChamp's market opportunity at three levels: total potential demand, the relevant serviceable audience, and the share the product aims to capture.
 
 The analysis distinguishes between published market data and internal business assumptions.
 
 #### TAM — Total Addressable Market
 
-TAM represents the broad potential demand for BookChamp.
+TAM represents the broad potential demand for ReadChamp.
 
 For an initial geographically bounded market-sizing scenario, we use the European Union (EU-27), since Eurostat provides comparable population and reading statistics.
 
@@ -192,9 +192,9 @@ The 84% demographic proportion is a modelling assumption, and the calculation co
 
 #### SAM — Serviceable Available Market
 
-SAM represents the relevant segment that BookChamp could realistically address within its chosen geographical and product scope.
+SAM represents the relevant segment that ReadChamp could realistically address within its chosen geographical and product scope.
 
-Because BookChamp targets frequent readers, reading frequency provides a more appropriate segmentation criterion than simply counting everyone who reads books.
+Because ReadChamp targets frequent readers, reading frequency provides a more appropriate segmentation criterion than simply counting everyone who reads books.
 
 Eurostat's 2022 data indicates that approximately **13.8% of EU residents aged 16 or older read at least 10 books during the previous 12 months**, using an approximate aggregate derived from the published reading-frequency breakdown [2][3].
 
@@ -206,17 +206,17 @@ We use this threshold as an observable proxy for frequent readers.
 
 This represents the potential European frequent-reader segment.
 
-For BookChamp, it is used as a **provisional SAM scenario**, conditional on expansion into relevant European markets.
+For ReadChamp, it is used as a **provisional SAM scenario**, conditional on expansion into relevant European markets.
 
 The realistically serviceable audience may be smaller depending on language availability, digital accessibility, distribution coverage and interest in competitive reading.
 
-The 10-book threshold is a broad indicator of reading frequency rather than a precise definition of every BookChamp customer.
+The 10-book threshold is a broad indicator of reading frequency rather than a precise definition of every ReadChamp customer.
 
 #### SOM — Serviceable Obtainable Market
 
-SOM represents the share of the relevant market BookChamp aims to acquire within a specific period.
+SOM represents the share of the relevant market ReadChamp aims to acquire within a specific period.
 
-Based on the estimated European frequent-reader segment, BookChamp proposes an ambitious **three-year market penetration target of approximately 1%**.
+Based on the estimated European frequent-reader segment, ReadChamp proposes an ambitious **three-year market penetration target of approximately 1%**.
 
 This corresponds to approximately **517,500 registered users by the end of Year 3**.
 
@@ -226,7 +226,7 @@ The target is consistent with the company's proposed multi-year growth strategy.
 
 Existing platforms demonstrate that significantly larger user bases are possible within social reading. Fable reported over 5 million registered users in 2026 [4].
 
-However, BookChamp's 1% penetration rate is an internal business objective, not an externally observed adoption rate.
+However, ReadChamp's 1% penetration rate is an internal business objective, not an externally observed adoption rate.
 
 Achieving this target requires successful expansion beyond Portugal and effective customer acquisition through:
 
@@ -270,7 +270,7 @@ The monetary estimates exclude B2B licences, sponsorships, in-app purchases and 
 
 ### 4. Business Model and Monetization
 
-BookChamp follows a **freemium model with diversified revenue sources**.
+ReadChamp follows a **freemium model with diversified revenue sources**.
 
 The basic social reading and competitive group experience remains accessible to free users, supporting community participation and network effects.
 
@@ -363,9 +363,9 @@ This corresponds to:
 
 **12.2M / 133.1M × 100 ≈ 9.2%**
 
-BookChamp's proposed mature-stage conversion rate of 8% is below this benchmark.
+ReadChamp's proposed mature-stage conversion rate of 8% is below this benchmark.
 
-However, Duolingo operates at a significantly larger scale in an adjacent gamified consumer market. The comparison supports the plausibility of the assumption but does not guarantee equivalent performance for BookChamp.
+However, Duolingo operates at a significantly larger scale in an adjacent gamified consumer market. The comparison supports the plausibility of the assumption but does not guarantee equivalent performance for ReadChamp.
 
 #### Subscription Revenue Calculation
 
@@ -436,7 +436,7 @@ The financial scenario is:
 | Cumulative result | -$330k | -$576k | -$413k |
 
 
-Under these assumptions, BookChamp is projected to achieve a **positive annual result in Year 3**.
+Under these assumptions, ReadChamp is projected to achieve a **positive annual result in Year 3**.
 
 However, its cumulative result remains negative at approximately **$413,000**, meaning that the investment has not yet been recovered.
 
@@ -444,7 +444,7 @@ The projections demonstrate a possible path toward annual operating profitabilit
 
 ### 6. Market Opportunity and Competitive Position
 
-BookChamp competes with reading platforms such as Goodreads, StoryGraph, Fable and Bookly.
+ReadChamp competes with reading platforms such as Goodreads, StoryGraph, Fable and Bookly.
 
 Its main differentiation is making **competitive social reading the central product experience** rather than a secondary feature of a book-tracking application.
 
@@ -458,13 +458,13 @@ The product's potential advantages include:
 
 Fable's reported user base demonstrates demand for social reading products, while Duolingo's public financial disclosures provide a benchmark for gamified consumer engagement and paid subscription conversion.
 
-These benchmarks support the market opportunity but do not independently establish BookChamp's future growth.
+These benchmarks support the market opportunity but do not independently establish ReadChamp's future growth.
 
 The key business assumption is that competitive reading creates enough additional value for readers to adopt the product, remain active and eventually pay for premium features.
 
 ### 7. Conclusion
 
-BookChamp addresses a measurable opportunity within the social reading market, focusing on avid readers who want more motivating and community-driven reading experiences.
+ReadChamp addresses a measurable opportunity within the social reading market, focusing on avid readers who want more motivating and community-driven reading experiences.
 
 The indicative European market-sizing scenario identifies:
 
@@ -583,7 +583,7 @@ The 4 engineers give **132 engineer-weeks in Year 1 (33 per quarter)**. 52% go t
 
 ### Internal Stakeholders Needed
 
-| **Stakeholder** | **Why they are key to BookChamp** | **Risk if missing** |
+| **Stakeholder** | **Why they are key to ReadChamp** | **Risk if missing** |
 | --- | --- | --- |
 | **Senior Leadership / Executive** | Approves the go/no-go and releases each funding step. Sponsors the product and decides on a pivot if the metrics fail. | No funding decision, no clear owner, slow pivots. |
 | **Finance** | Owns the budget, tracks burn rate and validates the subscription model (pricing, app-store fees, revenue forecast). | Budget overruns and an unreliable business case. |
@@ -621,9 +621,9 @@ The 4 engineers give **132 engineer-weeks in Year 1 (33 per quarter)**. 52% go t
 
 ### Summary
 
-BookChamp launches in Portugal in 2027 with no brand, no users and no revenue. This roadmap sets out what we build in Year 1, in which order, and how we know it worked.
+ReadChamp launches in Portugal in 2027 with no brand, no users and no revenue. This roadmap sets out what we build in Year 1, in which order, and how we know it worked.
 
-- **Problem (section 1):** people don't know BookChamp yet, readers who join must stay, and engaged readers must become revenue.
+- **Problem (section 1):** people don't know ReadChamp yet, readers who join must stay, and engaged readers must become revenue.
 - **North Star:** **Weekly Active Readers (WAR)**, the users who start at least one reading session a week.
 - **How we prioritise (section 2):** Now–Next–Later for the quarters and RICE inside each quarter. The riskiest assumption goes first: readers come back when they read together competitively.
 - **What we build (section 3):** one table with 16 initiatives across the four quarters. Q1 proves the loop in a closed pilot (challenge clubs, book clubs, streaks). Q2 launches publicly and tests whether readers will pay. Q3 launches Pro and grows through Fnac, libraries and ads. Q4 adds partner revenue, host-made challenges and the Christmas campaign.
@@ -635,7 +635,7 @@ BookChamp launches in Portugal in 2027 with no brand, no users and no revenue. T
 
 **Problem we must have solved by December 2027:** We are starting from zero. No brand, no users and no revenue. Our users are also our first source of revenue, so the app depends on getting readers in and keeping them. By the end of Year 1 we must have solved three things:
 
-1. **Nobody knows BookChamp yet.** Build the brand in Portugal and grow to **67,000 registered users (20,000 monthly active)** through three channels working together:
+1. **Nobody knows ReadChamp yet.** Build the brand in Portugal and grow to **67,000 registered users (20,000 monthly active)** through three channels working together:
    - **Partnerships:** Fnac, libraries and club hosts. This is the cheapest channel, and each host brings a whole club. However, this is only possible when we have a user base.
    - **Organic growth:** invites, word of mouth, app store search, and BookTok/Bookstagram content.
    - **Paid ads:** Instagram/TikTok, BookTok creators and app store ads. They give us reach and speed, and they spread the brand faster than the other two channels can.
@@ -687,7 +687,7 @@ Must-haves (legal, safety, measurement) are not scored. They are done regardless
 
 ### 3. Year 1 roadmap
 
-Year 1 has three goals, one for each part of the problem in section 1: **Engage** (readers who join must stay), **Reach** (people must get to know BookChamp) and **Monetise** (engagement must become revenue). **Foundations** (safety, fair play, measurement) make the three possible and are not scored.
+Year 1 has three goals, one for each part of the problem in section 1: **Engage** (readers who join must stay), **Reach** (people must get to know ReadChamp) and **Monetise** (engagement must become revenue). **Foundations** (safety, fair play, measurement) make the three possible and are not scored.
 
 The table is the whole roadmap: every initiative, the quarter it ships, the goal it serves with its 🎯 target, its RICE score and the evidence behind the score. Rows are grouped by quarter and ordered by RICE inside each quarter. Challenge clubs is the exception: it is the top priority of Q1 despite its lower score, because it tests the riskiest assumption (rule 1 in section 2).
 
@@ -709,7 +709,7 @@ The table is the whole roadmap: every initiative, the quarter it ships, the goal
 | Q3–Q4 · Later | **Partner and event revenue + cosmetic shop**<br>Sponsored publisher challenges (1 in Q3 on the existing challenge engine, 3 at Christmas), Fnac-sponsored Christmas challenge, affiliate "buy this book" links, Christmas cosmetic pack | **Monetise:** 4 paid publisher challenges + Fnac Christmas sponsorship; ≈ $64k collected in Year 1 (all streams) | 4 | 1 | 30% | 6 | **0.20** | Teacher feedback on revenue diversification. Q4 is the main book-buying season, when publishers and retailers spend on marketing. 30% because no retailer or publisher has agreed yet. |
 | Q4 · Later | **Host-made challenges and seasonal events**<br>Hosts create their own challenge formats; seasonal events (summer reading, Christmas) | **Engage:** ≥20% of WAR play a host-made challenge | 4 | 2 | 50% | 8 | **0.50** | The Year 1–3 strategy plan already calls for seasonal events and community-made games. Hosts create new content at no cost to us. |
 | Q4 · Later | **Ebook gifts**<br>Buy an ebook and send it to a friend or a club member as a gift | **Monetise:** ≥100 ebooks gifted in the Christmas season | 2 | 2 | 30% | 3 | **0.40** | Amazon lets Kindle users gift ebooks. Christmas is the main book-buying season. Depends on In-app ebooks (rule 2). |
-| Q4 · Later | **In-app ebooks (partners or licensed)**<br>Buy and read ebooks inside BookChamp from publisher or retailer partners (e.g. Fnac); the reading timer runs automatically while you read | **Monetise:** ≥300 ebooks sold in Q4 (commission per sale) | 3 | 3 | 30% | 12 | **0.23** | Removes the need to self-report reading time, so progress is verified automatically. Readium LCP is an open DRM standard for licensed ebooks. 30% because publisher licensing deals are slow and no partner has agreed yet. |
+| Q4 · Later | **In-app ebooks (partners or licensed)**<br>Buy and read ebooks inside ReadChamp from publisher or retailer partners (e.g. Fnac); the reading timer runs automatically while you read | **Monetise:** ≥300 ebooks sold in Q4 (commission per sale) | 3 | 3 | 30% | 12 | **0.23** | Removes the need to self-report reading time, so progress is verified automatically. Readium LCP is an open DRM standard for licensed ebooks. 30% because publisher licensing deals are slow and no partner has agreed yet. |
 
 
 
@@ -717,7 +717,7 @@ The table is the whole roadmap: every initiative, the quarter it ships, the goal
 
 ```mermaid
 gantt
-    title BookChamp Year 1 roadmap (2027)
+    title ReadChamp Year 1 roadmap (2027)
     dateFormat YYYY-MM-DD
     axisFormat %b
     tickInterval 1month
@@ -937,7 +937,7 @@ https://roadmap.thestorygraph.com/
 
 [https://www2.publishersweekly.com/pw/by-topic/digital/content-and-e-books/article/100996-fable-passes-5-million-users.html](https://www2.publishersweekly.com/pw/by-topic/digital/content-and-e-books/article/100996-fable-passes-5-million-users.html)
 
-[5] Internal BookChamp documentation, Product Positioning and Competitive Benchmark, 2026.
+[5] Internal ReadChamp documentation, Product Positioning and Competitive Benchmark, 2026.
 
 [6] Duolingo, Q4 and Full-Year 2025 Shareholder Letter, 2026.
 

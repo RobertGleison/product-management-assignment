@@ -2,9 +2,9 @@
 
 ## Summary
 
-BookChamp launches in Portugal in 2027 with no brand, no users and no revenue. This roadmap sets out what we build in Year 1, in which order, and how we know it worked.
+ReadChamp launches in Portugal in 2027 with no brand, no users and no revenue. This roadmap sets out what we build in Year 1, in which order, and how we know it worked.
 
-- **Problem (section 1):** people don't know BookChamp yet, readers who join must stay, and engaged readers must become revenue.
+- **Problem (section 1):** people don't know ReadChamp yet, readers who join must stay, and engaged readers must become revenue.
 - **North Star:** **Weekly Active Readers (WAR)**, the users who start at least one reading session a week.
 - **How we prioritise (section 2):** Now–Next–Later for the quarters and RICE inside each quarter. The riskiest assumption goes first: readers come back when they read together competitively.
 - **What we build (section 3):** one table with 20 initiatives across the four quarters. Q1 proves the loop in a closed pilot (challenge clubs, book clubs, streaks). Q2 launches publicly and tests whether readers will pay. Q3 launches Pro and grows through Fnac, libraries and ads. Q4 adds partner revenue, host-made challenges and the Christmas campaign.
@@ -16,7 +16,7 @@ BookChamp launches in Portugal in 2027 with no brand, no users and no revenue. T
 
 **Problem we must have solved by December 2027:** We are starting from zero. No brand, no users and no revenue. Our users are also our first source of revenue, so the app depends on getting readers in and keeping them. By the end of Year 1 we must have solved three things:
 
-1. **Nobody knows BookChamp yet.** Build the brand in Portugal and grow to **11,250 registered users** through three channels working together:
+1. **Nobody knows ReadChamp yet.** Build the brand in Portugal and grow to **11,250 registered users** through three channels working together:
    - **Partnerships:** Fnac, libraries and club hosts. This is the cheapest channel, and each host brings a whole club. However, this is only possible when we have a user base.
    - **Organic growth:** invites, word of mouth, app store search, and BookTok/Bookstagram content.
    - **Paid ads:** Instagram/TikTok, BookTok creators and app store ads. They give us reach and speed, and they spread the brand faster than the other two channels can.
@@ -68,7 +68,7 @@ Must-haves (legal, safety, measurement) are not scored. They are done regardless
 
 ## 3. Year 1 roadmap
 
-Year 1 has three goals, one for each part of the problem in section 1: **Engage** (readers who join must stay), **Reach** (people must get to know BookChamp) and **Monetise** (engagement must become revenue). **Foundations** (safety, fair play, measurement) make the three possible and are not scored.
+Year 1 has three goals, one for each part of the problem in section 1: **Engage** (readers who join must stay), **Reach** (people must get to know ReadChamp) and **Monetise** (engagement must become revenue). **Foundations** (safety, fair play, measurement) make the three possible and are not scored.
 
 The table is the whole roadmap: every initiative, the quarter it ships, the goal it serves with its 🎯 target, its RICE score and the evidence behind the score. Rows are grouped by quarter and ordered by RICE inside each quarter. Challenge clubs is the exception: it is the top priority of Q1 despite its lower score, because it tests the riskiest assumption (rule 1 in section 2).
 
@@ -90,7 +90,7 @@ The table is the whole roadmap: every initiative, the quarter it ships, the goal
 | Q3–Q4 · Later | **Partner and event revenue + cosmetic shop**<br>Sponsored publisher challenges (1 in Q3 on the existing challenge engine, 3 at Christmas), Fnac-sponsored Christmas challenge, affiliate "buy this book" links, Christmas cosmetic pack | **Monetise:** 4 paid publisher challenges + Fnac Christmas sponsorship; ≈ $64k collected in Year 1 (all streams) | 4 | 1 | 30% | 6 | **0.20** | Teacher feedback on revenue diversification. Q4 is the main book-buying season, when publishers and retailers spend on marketing. 30% because no retailer or publisher has agreed yet. |
 | Q4 · Later | **Host-made challenges and seasonal events**<br>Hosts create their own challenge formats; seasonal events (summer reading, Christmas) | **Engage:** ≥20% of WAR play a host-made challenge | 4 | 2 | 50% | 8 | **0.50** | The Year 1–3 strategy plan already calls for seasonal events and community-made games. Hosts create new content at no cost to us. |
 | Q4 · Later | **Ebook gifts**<br>Buy an ebook and send it to a friend or a club member as a gift | **Monetise:** ≥100 ebooks gifted in the Christmas season | 2 | 2 | 30% | 3 | **0.40** | Amazon lets Kindle users gift ebooks. Christmas is the main book-buying season. Depends on In-app ebooks (rule 2). |
-| Q4 · Later | **In-app ebooks (partners or licensed)**<br>Buy and read ebooks inside BookChamp from publisher or retailer partners (e.g. Fnac); the reading timer runs automatically while you read | **Monetise:** ≥300 ebooks sold in Q4 (commission per sale) | 3 | 3 | 30% | 12 | **0.23** | Removes the need to self-report reading time, so progress is verified automatically. Readium LCP is an open DRM standard for licensed ebooks. 30% because publisher licensing deals are slow and no partner has agreed yet. |
+| Q4 · Later | **In-app ebooks (partners or licensed)**<br>Buy and read ebooks inside ReadChamp from publisher or retailer partners (e.g. Fnac); the reading timer runs automatically while you read | **Monetise:** ≥300 ebooks sold in Q4 (commission per sale) | 3 | 3 | 30% | 12 | **0.23** | Removes the need to self-report reading time, so progress is verified automatically. Readium LCP is an open DRM standard for licensed ebooks. 30% because publisher licensing deals are slow and no partner has agreed yet. |
 
 
 
@@ -98,7 +98,7 @@ The table is the whole roadmap: every initiative, the quarter it ships, the goal
 
 ```mermaid
 gantt
-    title BookChamp Year 1 roadmap (2027)
+    title ReadChamp Year 1 roadmap (2027)
     dateFormat YYYY-MM-DD
     axisFormat %b
     tickInterval 1month

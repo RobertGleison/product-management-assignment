@@ -46,7 +46,7 @@ class Logic extends DCLogic {
         { t: 'A Map of Small Hours', a: 'Tomás Reis', bg: '#1F2A44', fg: '#F2C46D', ac: '#F2C46D', m: 'arch', pct: 48 },
         { t: 'Orbitfall', a: 'Kenji Arata', bg: '#0F3B4A', fg: '#A8E6E2', ac: '#A8E6E2', m: 'arch', pct: 12 },
       ],
-      groups: groups.map((g, i) => ({ ...g, line: i === 0 ? 'transparent' : '#F1EADF' })),
+      groups: groups.map((g, i) => ({ ...g, line: i === 0 ? 'transparent' : '#F1EADF', open: () => this.props.app.set((s) => ({ ...s, openChallenge: g.name })) })),
     };
   }
 }
@@ -227,7 +227,7 @@ export default function HomeScreen() {
           ))}
         </div>
         <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <h2 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '20px', fontWeight: '600' }}>Your groups</h2>
+          <h2 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '20px', fontWeight: '600' }}>Your challenges</h2>
           <A href="Compete.dc.html" style={{ fontSize: '14px', fontWeight: '700', textDecoration: 'none' }}>
             Compete
           </A>
@@ -237,6 +237,7 @@ export default function HomeScreen() {
             <Fragment key={g_i}>
               <A
                 href="GroupDetail.dc.html"
+                onClick={g?.open}
                 style={{
                   height: '54px',
                   padding: '0 14px',

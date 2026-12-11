@@ -6,6 +6,8 @@ export type ChatMsg = { kind: 'mine'; text: string };
 export type Timer = { startedAt: number | null; accMs: number };
 export type Session = { minutes: number; pages: number; fromPage: number; toPage: number; finished: boolean; goalJustMet: boolean; streakUp: boolean };
 export type NewGroup = { name: string; metric: string; days: number; members: string[] };
+export type BookRef = { t: string; a: string; bg: string; fg: string; ac: string; m: string };
+export type NewClub = { name: string; book: BookRef; members: number; isPublic: boolean; mine: boolean };
 export type NewGoal = { kind: string; target: number; period: string };
 export type NewLangGoal = { lang: string; title: string; target: number; unit: string };
 
@@ -25,6 +27,12 @@ export type AppState = {
   chats: Record<string, ChatMsg[]>;
   groups: NewGroup[];
   clubVote: string | null;
+  /** Name of the challenge whose leaderboard is open. */
+  openChallenge: string | null;
+  /** Clubs you joined or created. */
+  clubs: NewClub[];
+  /** Club opened from the Clubs list (null = the seeded club). */
+  openClub: NewClub | null;
   goals: NewGoal[];
   langGoals: NewLangGoal[];
 };
@@ -45,11 +53,14 @@ export const SEED: AppState = {
   chats: {},
   groups: [],
   clubVote: null,
+  openChallenge: null,
+  clubs: [],
+  openClub: null,
   goals: [],
   langGoals: [],
 };
 
-const KEY = 'bookchamp:v1';
+const KEY = 'readchamp:v1';
 
 function load(): AppState {
   try {

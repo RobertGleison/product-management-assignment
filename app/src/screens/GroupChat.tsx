@@ -24,6 +24,7 @@ class Logic extends DCLogic {
     const all = [...this.state.msgs, ...(this.props.app.state.chats[CHAT] ?? [])];
     const msgs = all.map((m) => ({ ...m, event: m.kind === 'event', them: m.kind === 'them', mine: m.kind === 'mine' }));
     return {
+      title: this.props.app.state.openChallenge ?? 'Winter Sprint',
       msgs,
       draft: this.state.draft,
       type: (e) => this.setState({ draft: e.target.value }),
@@ -90,12 +91,12 @@ export default function GroupChatScreen() {
           </A>
           <div style={{ flex: '1' }}>
             <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>
-              Winter Sprint
+              {v.title}
             </h1>
             <div style={{ fontSize: '13px', color: '#5E5868' }}>4 readers online</div>
           </div>
         </div>
-        <div role="tablist" aria-label="Group view" style={{ marginTop: '14px', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
+        <div role="tablist" aria-label="Challenge view" style={{ marginTop: '14px', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
           <A
             role="tab"
             aria-selected="false"
@@ -236,7 +237,7 @@ export default function GroupChatScreen() {
           type="text"
           value={v.draft}
           onChange={v.type}
-          placeholder="Message Winter Sprint"
+          placeholder={`Message ${v.title}`}
           style={{
             flex: '1',
             height: '48px',

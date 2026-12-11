@@ -1,17 +1,17 @@
-# Claude Design prompt: BookChamp mobile app
+# Claude Design prompt: ReadChamp mobile app
 
 Copy everything below the line into Claude Design.
 
 ---
 
-Design a high-fidelity **mobile app prototype (iOS, 390×844)** for **BookChamp**, a social reading game. Make it clickable: every nav tab and the main buttons lead to their screens.
+Design a high-fidelity **mobile app prototype (iOS, 390×844)** for **ReadChamp**, a social reading game. Make it clickable: every nav tab and the main buttons lead to their screens.
 
 ## What the product is
 
-BookChamp turns reading into a game you play with friends. Its job is **competitive social reading**: group challenges, leaderboards, live trivia and streaks. Tracking, the catalogue and discussion are there only to support that game loop.
+ReadChamp turns reading into a game you play with friends. Its job is **competitive social reading**: group challenges, leaderboards, live trivia and streaks. Tracking, the catalogue and discussion are there only to support that game loop.
 
 - **Vision:** "Turn reading into a shared adventure people play together, so no reader reads alone and no reading habit fades."
-- **Competitors:** Goodreads, StoryGraph and Fable. They try to do everything at once (tracking, reviews, clubs, stores, TV), so their screens are crowded and good features get buried. BookChamp wins by being **simpler**: open the app, log your reading, and see straight away how you compare with your friends.
+- **Competitors:** Goodreads, StoryGraph and Fable. They try to do everything at once (tracking, reviews, clubs, stores, TV), so their screens are crowded and good features get buried. ReadChamp wins by being **simpler**: open the app, log your reading, and see straight away how you compare with your friends.
 - **Primary persona: Inês, 27.** Reads 40+ books a year, uses Duolingo and Strava every day, and finds Goodreads "feels like a spreadsheet".
 - **Secondary persona: Marta, 34.** Hosts a 10-person book club and is tired of spoilers and juggling several chat apps.
 

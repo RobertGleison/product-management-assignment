@@ -74,7 +74,7 @@ class Logic extends DCLogic {
       copyLabel: st.copied ? 'Copied' : 'Copy link',
       copy: () => this.setState({ copied: true }),
       create: () => {
-        const name = st.name.trim() || 'New group';
+        const name = st.name.trim() || 'New challenge';
         const days = { '1w': 7, '2w': 14, '1m': 30, c: 21 }[st.dur];
         const metric = { minutes: 'Minutes', pages: 'Pages', books: 'Books' }[st.metric];
         this.props.app.set((s) => ({ ...s, groups: [{ name, metric, days, members: ['Inês'] }, ...s.groups] }));
@@ -122,7 +122,7 @@ export default function CreateGroupScreen() {
           </svg>
         </A>
         <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>
-          New challenge group
+          New challenge
         </h1>
       </div>
       <label
@@ -152,7 +152,7 @@ export default function CreateGroupScreen() {
         }}
       />
       <div style={{ marginTop: '20px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
-        Compete on
+        Compete on (one metric, fixed for the whole challenge)
       </div>
       <div role="radiogroup" aria-label="Metric" style={{ marginTop: '8px', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
         {(v.metrics ?? []).map((m: any, m_i: number) => (
@@ -227,7 +227,7 @@ export default function CreateGroupScreen() {
       >
         <div
           role="img"
-          aria-label="QR code to join the group"
+          aria-label="QR code to join the challenge"
           style={{
             width: '112px',
             height: '112px',
@@ -249,7 +249,7 @@ export default function CreateGroupScreen() {
         </div>
         <div style={{ flex: '1', minWidth: '0' }}>
           <div style={{ fontSize: '14px', color: '#5E5868' }}>Scan the code or share the link</div>
-          <div style={{ marginTop: '4px', fontWeight: '700', fontSize: '15px' }}>bookchamp.app/j/7KQ2</div>
+          <div style={{ marginTop: '4px', fontWeight: '700', fontSize: '15px' }}>readchamp.app/j/7KQ2</div>
           <button
             type="button"
             onClick={v.copy}
@@ -304,7 +304,7 @@ export default function CreateGroupScreen() {
           textDecoration: 'none',
         }}
       >
-        Create group
+        Create challenge
       </A>
     </div>
   );

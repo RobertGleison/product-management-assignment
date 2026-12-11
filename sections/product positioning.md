@@ -2,11 +2,11 @@
 
 #### Positioning statement
 
-For avid readers who treat reading as a lifestyle, BookChamp! is the social reading game that turns books into challenges played with friends and book clubs. Unlike Goodreads, StoryGraph and Fable, which focus on tracking reading and hosting discussion, BookChamp makes reading competitive, collective and rewarding on a daily basis.
+For avid readers who treat reading as a lifestyle, ReadChamp! is the social reading game that turns books into challenges played with friends and book clubs. Unlike Goodreads, StoryGraph and Fable, which focus on tracking reading and hosting discussion, ReadChamp makes reading competitive, collective and rewarding on a daily basis.
 
 #### Target audience and segmentation
 
-BookChamp is a B2C product in which the user and the buyer are the same person. It follows a freemium model: the core experience is free, and revenue comes from optional paid boosts and a premium subscription.
+ReadChamp is a B2C product in which the user and the buyer are the same person. It follows a freemium model: the core experience is free, and revenue comes from optional paid boosts and a premium subscription.
 
 The product deliberately targets **avid readers**, meaning people who read regularly and see reading as part of their identity and routine. Sporadic readers are excluded from the initial segment. Their low reading frequency does not sustain the daily engagement that the gamification model relies on, and serving them would dilute the product's focus [1].
 
@@ -35,9 +35,9 @@ Marta organises a book club of about ten members.
 
 #### Competitive benchmark
 
-The benchmark compares BookChamp with direct competitors (reading tracking and social reading apps) and indirect competitors (general-purpose channels readers currently use to read socially), using the same criteria for all [1].
+The benchmark compares ReadChamp with direct competitors (reading tracking and social reading apps) and indirect competitors (general-purpose channels readers currently use to read socially), using the same criteria for all [1].
 
-| Criteria | Goodreads | StoryGraph | Fable | Bookly | Chat groups / BookTok (indirect) | BookChamp |
+| Criteria | Goodreads | StoryGraph | Fable | Bookly | Chat groups / BookTok (indirect) | ReadChamp |
 | --- | --- | --- | --- | --- | --- | --- |
 | Reading tracking and catalogue | ✓ | ✓ (strong) | ✓ | ✓ | ✗ | ✓ |
 | Book clubs and spoiler-safe discussion | Forums | ✓ | ✓ | ✗ | Chat only, no spoiler control | ✓ |
@@ -47,13 +47,13 @@ The benchmark compares BookChamp with direct competitors (reading tracking and s
 
 The benchmark shows that challenges, streaks and spoiler-safe group reading already exist in the market. StoryGraph's reading challenges help you set up personal goals or join in with others [2], and its buddy reads let groups of up to 15 people read a book together and comment at any point in it [3]. Fable offers daily reading streaks and book clubs with spoiler-free chapter rooms [4]. Bookly uses achievements to motivate users to keep reading [5].
 
-However, the gamification in these products is individual, and their social features centre on discussion. None of them offers competition between readers, which is the gap BookChamp addresses.
+However, the gamification in these products is individual, and their social features centre on discussion. None of them offers competition between readers, which is the gap ReadChamp addresses.
 
 Moreover, where gamification does exist in these products, it is a secondary feature rather than the centre of the experience. Fable describes itself as an app designed to find, discuss, and track books and TV shows [4]. Alongside reading streaks, its product covers book and TV clubs, reviews, reading statistics and an in-app ebook store [4]. Streaks are one tool among many, and the core value proposition is built around discovery, clubs and reviewing. apple
 
 When a product combines this many core capabilities, secondary features tend to compete for the user's attention, which adds complexity and reduces their visibility and adoption. StoryGraph illustrates this: its founder acknowledged publicly that a lot of people don't know that there's a dedicated Buddy Reads section [7], and users have formally requested that the buddy read and readalong links be moved to a more prominent place [8]. Even a social feature the product actively invests in can go unused when it is not at the centre of the experience. buttondown
 
-BookChamp takes a deliberately different approach. Rather than adding gamification to a broad book-tracking platform, it makes competitive social reading the core of the product and keeps everything else to a minimum. Tracking, catalogue and discussion exist only to support the game loop. The result is a simple, direct experience: the user opens the app, logs their reading, and immediately sees their progress against friends and clubs. This focus is itself part of the differentiation. It lowers the learning curve, makes the main value obvious from the first session, and ensures that the features driving engagement are also the most visible ones.
+ReadChamp takes a deliberately different approach. Rather than adding gamification to a broad book-tracking platform, it makes competitive social reading the core of the product and keeps everything else to a minimum. Tracking, catalogue and discussion exist only to support the game loop. The result is a simple, direct experience: the user opens the app, logs their reading, and immediately sees their progress against friends and clubs. This focus is itself part of the differentiation. It lowers the learning curve, makes the main value obvious from the first session, and ensures that the features driving engagement are also the most visible ones.
 
 The benchmark leads to two product decisions:
 
@@ -71,14 +71,14 @@ The benchmark also confirms that readers already pay for products in this catego
 
 #### Key differentiators
 
-The main differentiator of BookChamp is **competitive social reading**: group challenges with shared stakes, weekly leagues, live book trivia, and reading goals in other languages. Their value comes from playing with and against other readers. Because this experience is the core of the product rather than one feature among many, it is also simpler to adopt than broader alternatives.
+The main differentiator of ReadChamp is **competitive social reading**: group challenges with shared stakes, weekly leagues, live book trivia, and reading goals in other languages. Their value comes from playing with and against other readers. Because this experience is the core of the product rather than one feature among many, it is also simpler to adopt than broader alternatives.
 
 This differentiator is hard for competitors to copy for two reasons:
 
 - **Network effects.** A league or group challenge is only valuable when a reader's friends and club take part. Once a club is active on the platform, switching requires the whole group to move, which increases retention.
 - **Positioning conflict for incumbents.** Current competitors position themselves as calm, low-pressure spaces for tracking and discussion. Adding rankings and competition would conflict with that positioning and risk alienating their existing users, which makes a fast imitation unlikely.
 
-Price is deliberately not a differentiator. BookChamp follows the market's existing freemium price range, because competing on price is not a sustainable advantage in the long term [1].
+Price is deliberately not a differentiator. ReadChamp follows the market's existing freemium price range, because competing on price is not a sustainable advantage in the long term [1].
 
 #### References
 

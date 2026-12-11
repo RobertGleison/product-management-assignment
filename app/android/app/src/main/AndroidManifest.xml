@@ -22,11 +22,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Tapping the reading notification opens bookchamp://timer -->
+            <!-- Tapping the reading notification opens readchamp://timer -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="bookchamp" />
+                <data android:scheme="readchamp" />
             </intent-filter>
 
         </activity>

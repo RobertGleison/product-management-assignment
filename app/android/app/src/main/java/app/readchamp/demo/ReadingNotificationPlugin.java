@@ -1,4 +1,4 @@
-package app.bookchamp.demo;
+package app.readchamp.demo;
 
 import android.Manifest;
 import android.app.NotificationChannel;
@@ -21,7 +21,7 @@ import com.getcapacitor.annotation.PermissionCallback;
 
 /**
  * Ongoing "Reading" notification with a live chronometer while the reading timer runs:
- * the Android stand-in for the iOS Live Activity. Tapping it opens bookchamp://timer.
+ * the Android stand-in for the iOS Live Activity. Tapping it opens readchamp://timer.
  */
 @CapacitorPlugin(
     name = "ReadingNotification",
@@ -62,7 +62,7 @@ public class ReadingNotificationPlugin extends Plugin {
         Context ctx = getContext();
         ensureChannel(ctx);
 
-        Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse("bookchamp://timer"));
+        Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse("readchamp://timer"));
         open.setPackage(ctx.getPackageName());
         PendingIntent tap = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
 
