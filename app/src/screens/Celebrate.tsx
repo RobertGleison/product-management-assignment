@@ -53,7 +53,9 @@ export default function CelebrateScreen() {
           'a{color:#C24A1A}a:hover{color:#9A3A14}\n@keyframes bc-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}60%{transform:translateY(-14px)}}\n@media (prefers-reduced-motion: reduce){*{animation:none !important}}'
         }
       </style>
-      <svg width="100%" height="420" viewBox="0 0 390 420" aria-hidden="true" style={{ position: 'absolute', left: '0', top: '40px' }}>
+      {/* Confetti circle and Pip share one box, so Pip stays centred on the circle (cy=210) at any width. */}
+      <div style={{ position: 'relative', width: 'calc(100% + 48px)', height: '390px', margin: '24px -24px 0', flexShrink: 0 }}>
+      <svg width="100%" height="420" viewBox="0 0 390 420" aria-hidden="true" style={{ position: 'absolute', left: '0', top: '0' }}>
         <circle cx="195" cy="210" r="140" fill="#EFE8FC" />
         <rect x="58" y="70" width="10" height="16" rx="3" fill="#E8692F" transform="rotate(-20 63 78)" />
         <circle cx="318" cy="96" r="6" fill="#A88FE6" />
@@ -64,13 +66,14 @@ export default function CelebrateScreen() {
         <rect x="300" y="330" width="8" height="12" rx="2" fill="#E8692F" transform="rotate(-30 304 336)" />
         <circle cx="70" cy="350" r="6" fill="#A88FE6" />
       </svg>
-      <div style={{ position: 'relative', marginTop: '70px' }}>
+      <div style={{ position: 'absolute', left: '50%', top: '105px', transform: 'translateX(-50%)' }}>
         <Pet mood={v.mood} size="210" />
+      </div>
       </div>
       <h1
         style={{
           position: 'relative',
-          margin: '34px 0 0',
+          margin: '0',
           fontFamily: 'Fraunces, Georgia, serif',
           fontSize: '48px',
           fontWeight: '600',
