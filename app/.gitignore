@@ -25,3 +25,10 @@ dist-ssr
 
 # Built APK
 ReadChamp.apk
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
