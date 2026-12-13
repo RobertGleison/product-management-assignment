@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Intro from './components/Intro';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { App as CapApp } from '@capacitor/app';
 import { SystemBars, SystemBarsStyle } from '@capacitor/core';
@@ -57,8 +58,10 @@ function Shell() {
 }
 
 export default function App() {
+  const [intro, setIntro] = useState(true);
   return (
     <AppProvider>
+      {intro && <Intro onDone={() => setIntro(false)} />}
       <HashRouter>
         <Shell />
       </HashRouter>

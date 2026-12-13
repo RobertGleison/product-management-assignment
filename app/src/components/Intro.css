@@ -1,0 +1,54 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fbf7f0;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+/* Soft warm ambient glow */
+.intro-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 202, 115, 0.3) 0%, rgba(255, 222, 175, 0.15) 45%, transparent 70%);
+  animation: warm-glow 2s ease-in-out infinite alternate;
+}
+
+/* Medal and book */
+.intro-icon {
+  position: relative;
+  z-index: 1;
+  /* Starts at the native splash icon's size (240dp icon, 300/432 of it drawn) so the handoff is seamless. */
+  width: 167px;
+  height: 167px;
+  animation: gentle-entrance 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro.intro-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes gentle-entrance {
+  0% { width: 167px; height: 167px; }
+  70% { width: calc(min(78vw, 360px) * 1.035); height: calc(min(78vw, 360px) * 1.035); }
+  100% { width: min(78vw, 360px); height: min(78vw, 360px); }
+}
+
+@keyframes warm-glow {
+  from { transform: scale(0.9); opacity: 0.65; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-icon, .intro-glow { animation: none; }
+  .intro { transition: none; }
+}

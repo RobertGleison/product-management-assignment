@@ -16,3 +16,4 @@ input, textarea { user-select: text; }
 .screen > * { height: 100%; }
 a { color: #C24A1A; }
 button { -webkit-tap-highlight-color: transparent; }
+
