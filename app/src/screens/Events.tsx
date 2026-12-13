@@ -8,7 +8,7 @@ import TopBar from '../components/TopBar';
 // All partners are fictional.
 type Ev = {
   id: string;
-  kind: 'trivia' | 'league' | 'live';
+  kind: 'trivia' | 'league' | 'readathon' | 'author';
   title: string;
   host: string;
   when: string;
@@ -78,19 +78,21 @@ const EVENTS: Ev[] = [
   },
   {
     id: 'live-readathon',
-    kind: 'live',
-    title: 'Winter Readathon Weekend',
-    host: 'ReadChamp community',
-    when: 'Sat 20 – Sun 21 Dec',
-    prize: 'Limited "Night Owl" badge + double XP',
-    meta: 'Read 300 minutes together in 48h',
+    kind: 'readathon',
+    title: 'Winter Readathon',
+    host: 'Lantern Press',
+    when: 'Until Sun 21 Dec',
+    prize: 'Everyone inside gets a 15% voucher to buy the ebook or book',
+    meta: '412 readers · reach 50,000 min together · only Lantern Press ebooks count',
+    rank: '38,420 / 50,000 min',
+    pct: 77,
     ini: 'RW',
     bg: '#FCE7DA',
     fg: '#8A3412',
   },
   {
     id: 'live-author',
-    kind: 'live',
+    kind: 'author',
     title: 'Ask the author: Maya Ellison',
     host: 'Lantern Press',
     when: 'Tue 6 Jan · 19:00',
@@ -106,7 +108,8 @@ const FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'trivia', label: 'Trivia' },
   { id: 'league', label: 'Leagues' },
-  { id: 'live', label: 'Live & readathons' },
+  { id: 'readathon', label: 'Readathons' },
+  { id: 'author', label: 'Author talks' },
 ];
 
 class Logic extends DCLogic {
@@ -133,7 +136,17 @@ class Logic extends DCLogic {
       return {
         ...e,
         isIn,
-        cta: e.href ? 'Join lobby' : isIn ? (e.kind === 'league' ? 'Competing' : 'Registered') : 'Register',
+        cta: e.href
+          ? 'Join lobby'
+          : isIn
+            ? e.kind === 'league'
+              ? 'Competing'
+              : e.kind === 'readathon'
+                ? 'Joined'
+                : 'Registered'
+            : e.kind === 'readathon'
+              ? 'Join'
+              : 'Register',
         toggle: () =>
           e.kind !== 'league' &&
           app.set((s) => ({
@@ -146,10 +159,150 @@ class Logic extends DCLogic {
   }
 }
 
-const label = { fontSize: '12px', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' } as const;
-
-export default function EventsScreen() {
+export default function EventsScreen({ embedded = false }: { embedded?: boolean }) {
   const v: any = useDC(Logic);
+  const body = (
+    <div style={{ flex: '1', overflow: 'auto', padding: '8px 0 16px' }}>
+      {/* Live now hero */}
+      <A
+        href="TriviaLobby.dc.html"
+        style={{
+          margin: '4px 20px 0',
+          padding: '18px',
+          borderRadius: '22px',
+          background: '#1F1B2D',
+          color: '#FFFFFF',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '6px',
+          textDecoration: 'none',
+        }}
+      >
+        <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', color: '#F2C46D' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#E8692F' }} />
+          LIVE IN 2H 14M
+        </span>
+        <span style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '24px', fontWeight: 600 }}>Fantasy Friday Trivia</span>
+        <span style={{ fontSize: '14px', color: '#D9D3E6' }}>20 questions · 128 readers · prize: €10 book voucher</span>
+        <span
+          style={{
+            marginTop: '8px',
+            alignSelf: 'flex-start',
+            height: '40px',
+            padding: '0 18px',
+            borderRadius: '20px',
+            background: '#E8692F',
+            display: 'flex',
+            alignItems: 'center',
+            fontWeight: 700,
+            fontSize: '15px',
+          }}
+        >
+          Enter lobby
+        </span>
+      </A>
+
+      {/* Filters */}
+      <div
+        role="tablist"
+        aria-label="Event type"
+        style={{ margin: '22px 0 0', padding: '0 20px', display: 'flex', gap: '8px', overflowX: 'auto', scrollbarWidth: 'none' }}
+      >
+        {(v.filters ?? []).map((f: any) => (
+          <button
+            key={f.id}
+            type="button"
+            role="tab"
+            aria-selected={f.sel}
+            onClick={f.pick}
+            style={{
+              flex: 'none',
+              height: '36px',
+              padding: '0 14px',
+              borderRadius: '18px',
+              border: `1px solid ${f.border}`,
+              background: f.bg,
+              color: f.color,
+              fontFamily: 'inherit',
+              fontSize: '14px',
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+              cursor: 'pointer',
+            }}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ margin: '14px 20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        {(v.events ?? []).map((e: any) => (
+          <div key={e.id} style={{ padding: '16px', borderRadius: '20px', background: '#FFFFFF', border: '1px solid #ECE5DA' }}>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <span
+                style={{
+                  width: '46px',
+                  height: '46px',
+                  borderRadius: '14px',
+                  background: e.bg,
+                  color: e.fg,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontFamily: 'Fraunces, Georgia, serif',
+                  fontSize: '18px',
+                  fontWeight: 700,
+                  flex: 'none',
+                }}
+              >
+                {e.ini}
+              </span>
+              <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                <span style={{ fontWeight: 700, fontSize: '16px' }}>{e.title}</span>
+                <span style={{ fontSize: '13px', color: '#5E5868' }}>{e.host}</span>
+              </span>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: '#8A3412', textAlign: 'right' }}>{e.when}</span>
+            </div>
+            <div style={{ marginTop: '10px', fontSize: '14px', color: '#5E5868' }}>{e.meta}</div>
+            {(e.kind === 'league' || e.kind === 'readathon') && (
+              <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span style={{ flex: 1, height: '8px', borderRadius: '4px', background: '#F1EADF' }}>
+                  <span style={{ display: 'block', height: '8px', borderRadius: '4px', background: '#E8692F', width: `${e.pct}%` }} />
+                </span>
+                <span style={{ fontSize: '13px', fontWeight: 800 }}>{e.rank}</span>
+              </div>
+            )}
+            <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  padding: '8px 10px',
+                  borderRadius: '12px',
+                  background: '#FBF3E2',
+                  color: '#6B4A0A',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                }}
+              >
+                🏆 {e.prize}
+              </span>
+              {e.href ? (
+                <A href={e.href} style={ctaStyle(false)}>
+                  {txt(e.cta)}
+                </A>
+              ) : (
+                <button type="button" onClick={e.toggle} aria-pressed={e.isIn} style={ctaStyle(e.isIn)}>
+                  {txt(e.cta)}
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  if (embedded) return body;
   return (
     <div
       style={{
@@ -167,155 +320,7 @@ export default function EventsScreen() {
     >
       <div style={{ height: 'calc(var(--sat) + 4px)', flex: 'none' }} />
       <TopBar heading="Events" />
-      <div style={{ flex: '1', overflow: 'auto', padding: '8px 0 16px' }}>
-        {/* Live now hero */}
-        <A
-          href="TriviaLobby.dc.html"
-          style={{
-            margin: '4px 20px 0',
-            padding: '18px',
-            borderRadius: '22px',
-            background: '#1F1B2D',
-            color: '#FFFFFF',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
-            textDecoration: 'none',
-          }}
-        >
-          <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', color: '#F2C46D' }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#E8692F' }} />
-            LIVE IN 2H 14M
-          </span>
-          <span style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '24px', fontWeight: 600 }}>Fantasy Friday Trivia</span>
-          <span style={{ fontSize: '14px', color: '#D9D3E6' }}>20 questions · 128 readers · prize: €10 book voucher</span>
-          <span
-            style={{
-              marginTop: '8px',
-              alignSelf: 'flex-start',
-              height: '40px',
-              padding: '0 18px',
-              borderRadius: '20px',
-              background: '#E8692F',
-              display: 'flex',
-              alignItems: 'center',
-              fontWeight: 700,
-              fontSize: '15px',
-            }}
-          >
-            Enter lobby
-          </span>
-        </A>
-
-        {/* Your prizes */}
-        <div style={{ margin: '22px 20px 10px', ...label }}>Your prizes</div>
-        <div style={{ margin: '0 20px', display: 'flex', gap: '10px', overflowX: 'auto' }}>
-          {[
-            { t: '€5 voucher', s: 'Harbour Books · code HB-5Q2K', bg: '#DCE6F5', fg: '#1F3E73' },
-            { t: 'Free ebook', s: 'Lantern Press · redeem by 31 Dec', bg: '#FBEBC7', fg: '#6B4A0A' },
-          ].map((p) => (
-            <div key={p.t} style={{ flex: 'none', width: '200px', padding: '14px', borderRadius: '18px', background: p.bg, color: p.fg }}>
-              <div style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '20px', fontWeight: 700 }}>{p.t}</div>
-              <div style={{ marginTop: '4px', fontSize: '13px', fontWeight: 600 }}>{p.s}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Filters */}
-        <div role="tablist" aria-label="Event type" style={{ margin: '22px 0 0', padding: '0 20px', display: 'flex', gap: '8px', overflowX: 'auto', scrollbarWidth: 'none' }}>
-          {(v.filters ?? []).map((f: any) => (
-            <button
-              key={f.id}
-              type="button"
-              role="tab"
-              aria-selected={f.sel}
-              onClick={f.pick}
-              style={{
-                flex: 'none',
-                height: '36px',
-                padding: '0 14px',
-                borderRadius: '18px',
-                border: `1px solid ${f.border}`,
-                background: f.bg,
-                color: f.color,
-                fontFamily: 'inherit',
-                fontSize: '14px',
-                fontWeight: 700,
-                whiteSpace: 'nowrap',
-                cursor: 'pointer',
-              }}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div style={{ margin: '14px 20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {(v.events ?? []).map((e: any) => (
-            <div key={e.id} style={{ padding: '16px', borderRadius: '20px', background: '#FFFFFF', border: '1px solid #ECE5DA' }}>
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                <span
-                  style={{
-                    width: '46px',
-                    height: '46px',
-                    borderRadius: '14px',
-                    background: e.bg,
-                    color: e.fg,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontFamily: 'Fraunces, Georgia, serif',
-                    fontSize: '18px',
-                    fontWeight: 700,
-                    flex: 'none',
-                  }}
-                >
-                  {e.ini}
-                </span>
-                <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <span style={{ fontWeight: 700, fontSize: '16px' }}>{e.title}</span>
-                  <span style={{ fontSize: '13px', color: '#5E5868' }}>{e.host}</span>
-                </span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#8A3412', textAlign: 'right' }}>{e.when}</span>
-              </div>
-              <div style={{ marginTop: '10px', fontSize: '14px', color: '#5E5868' }}>{e.meta}</div>
-              {e.kind === 'league' && (
-                <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ flex: 1, height: '8px', borderRadius: '4px', background: '#F1EADF' }}>
-                    <span style={{ display: 'block', height: '8px', borderRadius: '4px', background: '#E8692F', width: `${e.pct}%` }} />
-                  </span>
-                  <span style={{ fontSize: '13px', fontWeight: 800 }}>{e.rank}</span>
-                </div>
-              )}
-              <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span
-                  style={{
-                    flex: 1,
-                    minWidth: 0,
-                    padding: '8px 10px',
-                    borderRadius: '12px',
-                    background: '#FBF3E2',
-                    color: '#6B4A0A',
-                    fontSize: '13px',
-                    fontWeight: 700,
-                  }}
-                >
-                  🏆 {e.prize}
-                </span>
-                {e.href ? (
-                  <A href={e.href} style={ctaStyle(false)}>
-                    {txt(e.cta)}
-                  </A>
-                ) : (
-                  <button type="button" onClick={e.toggle} aria-pressed={e.isIn} style={ctaStyle(e.isIn)}>
-                    {txt(e.cta)}
-                  </button>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      {body}
       <NowPill />
       <TabBar active="events" />
     </div>

@@ -276,6 +276,18 @@ export default function ProfileScreen() {
             </Fragment>
           ))}
         </div>
+        <h2 style={{ margin: '26px 0 0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '20px', fontWeight: '600' }}>Your prizes</h2>
+        <div style={{ marginTop: '12px', display: 'flex', gap: '10px', overflowX: 'auto' }}>
+          {[
+            { t: '€5 voucher', s: 'Harbour Books · code HB-5Q2K', bg: '#DCE6F5', fg: '#1F3E73' },
+            { t: 'Free ebook', s: 'Lantern Press · redeem by 31 Dec', bg: '#FBEBC7', fg: '#6B4A0A' },
+          ].map((p) => (
+            <div key={p.t} style={{ flex: 'none', width: '200px', padding: '14px', borderRadius: '18px', background: p.bg, color: p.fg }}>
+              <div style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '20px', fontWeight: 700 }}>{p.t}</div>
+              <div style={{ marginTop: '4px', fontSize: '13px', fontWeight: 600 }}>{p.s}</div>
+            </div>
+          ))}
+        </div>
         <div style={{ marginTop: '26px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <h2 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '20px', fontWeight: '600' }}>Friends</h2>
           <A href="Search.dc.html" style={{ fontSize: '14px', fontWeight: '700', textDecoration: 'none' }}>

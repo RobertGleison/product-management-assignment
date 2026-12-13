@@ -3,6 +3,7 @@ import { DCLogic, useDC, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
 import Cover from '../components/Cover';
 import TabBar from '../components/TabBar';
+import CompeteTabs from '../components/CompeteTabs';
 import TopBar from '../components/TopBar';
 
 // Converted from mockup/Trivia.dc.html
@@ -44,46 +45,8 @@ export default function TriviaScreen() {
     >
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
       <div style={{ height: 'calc(var(--sat) + 4px)', flex: 'none' }} />
-      <TopBar heading="Compete" />
-      <div role="tablist" aria-label="Compete" style={{ margin: '12px 20px 0', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}>
-        <A
-          role="tab"
-          aria-selected="false"
-          href="Compete.dc.html"
-          style={{
-            flex: '1',
-            height: '40px',
-            borderRadius: '11px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: '600',
-            fontSize: '15px',
-            color: '#5E5868',
-            textDecoration: 'none',
-          }}
-        >
-          Challenges
-        </A>
-        <span
-          role="tab"
-          aria-selected="true"
-          style={{
-            flex: '1',
-            height: '40px',
-            borderRadius: '11px',
-            background: '#FFFFFF',
-            boxShadow: '0 1px 3px rgba(31,27,45,0.1)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: '700',
-            fontSize: '15px',
-          }}
-        >
-          Trivia
-        </span>
-      </div>
+      <TopBar heading="Groups" />
+      <CompeteTabs active="trivia" />
       <div style={{ flex: '1', padding: '18px 20px 0', display: 'flex', flexDirection: 'column' }}>
         <div style={{ padding: '16px', borderRadius: '20px', background: '#EFE8FC', display: 'flex', alignItems: 'center', gap: '14px' }}>
           <Cover t="Orbitfall" a="Kenji Arata" bg="#0F3B4A" fg="#A8E6E2" ac="#A8E6E2" m="arch" w="44" />

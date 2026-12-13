@@ -40,6 +40,12 @@ export type AppState = {
   shelves: Shelf[];
   /** Event ids you joined in the Events tab. */
   joinedEvents: string[];
+  /** Section open in the Compete tab. */
+  competeView: 'feed' | 'challenges' | 'clubs';
+  /** Section open in the Goals tab. */
+  goalsView: 'reading' | 'languages' | 'badges';
+  /** Feed posts you liked. */
+  liked: string[];
 };
 
 export const BOOK = { t: 'Letters to a Quiet Harbour', a: 'Maya Ellison', bg: '#EBC1B0', fg: '#4A1E22', ac: '#C24A1A', m: 'wave' };
@@ -65,6 +71,9 @@ export const SEED: AppState = {
   langGoals: [],
   shelves: [{ id: 'fav', name: 'Favourites', books: ['Summer at Casa Azul', 'The Salt Orchard', 'Pride and Prejudice'] }],
   joinedEvents: [],
+  competeView: 'feed',
+  goalsView: 'reading',
+  liked: [],
 };
 
 const KEY = 'readchamp:v1';

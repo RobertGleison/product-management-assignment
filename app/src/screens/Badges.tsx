@@ -46,6 +46,8 @@ class Logic extends DCLogic {
             { n: 'Club Regular', icon: 'people', tier: 'silver', tint: '#E3F1E6' },
             { n: 'Trivia Champ', icon: 'trophy', tier: 'none', hint: '2/5 wins' },
             { n: 'Polyglot Starter', icon: 'globe', tier: 'bronze', tint: '#DCE6F5' },
+            { n: 'Bonjour Reader', icon: 'book', tier: 'silver', tint: '#E3ECFA' },
+            { n: 'Bilingual Bookworm', icon: 'globe', tier: 'none', hint: '1/2 languages' },
           ].map(mk),
         },
       ],
@@ -53,8 +55,49 @@ class Logic extends DCLogic {
   }
 }
 
-export default function BadgesScreen() {
+export default function BadgesScreen({ embedded = false }: { embedded?: boolean }) {
   const v: any = useDC(Logic);
+  const body = (
+    <div style={{ flex: '1', overflow: 'auto', padding: '8px 20px 30px' }}>
+      {(v.sections ?? []).map((s: any, s_i: number) => (
+        <Fragment key={s_i}>
+          <section style={{ marginTop: '14px' }}>
+            <h2 style={{ margin: '0 0 12px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
+              {txt(s?.title)}
+            </h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px' }}>
+              {(s?.items ?? []).map((b: any, b_i: number) => (
+                <Fragment key={b_i}>
+                  <A
+                    href={b?.href}
+                    aria-disabled={b?.locked}
+                    style={{
+                      padding: '14px 6px 12px',
+                      borderRadius: '18px',
+                      background: b?.card,
+                      border: '1px solid #ECE5DA',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '8px',
+                      textAlign: 'center',
+                      color: '#1F1B2D',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <Medal icon={b?.icon} tier={b?.tier} tint={b?.tint} locked={b?.locked} size="64" />
+                    <span style={{ fontSize: '13px', fontWeight: '700', lineHeight: '1.25', color: b?.ink }}>{txt(b?.n)}</span>
+                    <span style={{ fontSize: '11px', fontWeight: '700', color: b?.capInk }}>{txt(b?.cap)}</span>
+                  </A>
+                </Fragment>
+              ))}
+            </div>
+          </section>
+        </Fragment>
+      ))}
+    </div>
+  );
+  if (embedded) return body;
   return (
     <div
       style={{
@@ -106,44 +149,7 @@ export default function BadgesScreen() {
           <div style={{ fontSize: '13px', color: '#5E5868' }}>11 of 24 unlocked · tiers at 5, 15 and 30 books</div>
         </div>
       </div>
-      <div style={{ flex: '1', overflow: 'auto', padding: '8px 20px 30px' }}>
-        {(v.sections ?? []).map((s: any, s_i: number) => (
-          <Fragment key={s_i}>
-            <section style={{ marginTop: '14px' }}>
-              <h2 style={{ margin: '0 0 12px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
-                {txt(s?.title)}
-              </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px' }}>
-                {(s?.items ?? []).map((b: any, b_i: number) => (
-                  <Fragment key={b_i}>
-                    <A
-                      href={b?.href}
-                      aria-disabled={b?.locked}
-                      style={{
-                        padding: '14px 6px 12px',
-                        borderRadius: '18px',
-                        background: b?.card,
-                        border: '1px solid #ECE5DA',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: '8px',
-                        textAlign: 'center',
-                        color: '#1F1B2D',
-                        textDecoration: 'none',
-                      }}
-                    >
-                      <Medal icon={b?.icon} tier={b?.tier} tint={b?.tint} locked={b?.locked} size="64" />
-                      <span style={{ fontSize: '13px', fontWeight: '700', lineHeight: '1.25', color: b?.ink }}>{txt(b?.n)}</span>
-                      <span style={{ fontSize: '11px', fontWeight: '700', color: b?.capInk }}>{txt(b?.cap)}</span>
-                    </A>
-                  </Fragment>
-                ))}
-              </div>
-            </section>
-          </Fragment>
-        ))}
-      </div>
+      {body}
     </div>
   );
 }

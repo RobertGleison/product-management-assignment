@@ -50,23 +50,25 @@ class Logic extends DCLogic {
     const all = [...shelves.reading, ...shelves.want, ...shelves.read];
     const st = this.state;
     const seg = st.seg === 'reading' || st.seg === 'want' || st.seg === 'read' || custom.some((c) => c.id === st.seg) ? st.seg : 'reading';
-    const chip = (id: string, label: string) => {
-      const on = id === seg;
-      return {
-        id,
-        label,
-        sel: on ? 'true' : 'false',
-        bg: on ? '#1F1B2D' : '#FFFFFF',
-        border: on ? '#1F1B2D' : '#E2D9CB',
-        color: on ? '#FFFFFF' : '#1F1B2D',
-        pick: () => this.setState({ seg: id }),
-      };
+    const icons = {
+      reading: 'M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13',
+      want: 'M6 3h12v18l-6-4-6 4z',
+      read: 'M5 12l4 4 10-10',
+      folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
     };
+    const chip = (id: string, label: string, n: number, icon: string) => ({
+      id,
+      label,
+      n,
+      icon,
+      sel: id === seg ? 'true' : 'false',
+      pick: () => this.setState({ seg: id, menu: false }),
+    });
     const segs = [
-      chip('reading', 'Reading'),
-      chip('want', 'Want to read'),
-      chip('read', 'Read'),
-      ...custom.map((c) => ({ ...chip(c.id, c.name), custom: true })),
+      chip('reading', 'Reading', shelves.reading.length, icons.reading),
+      chip('want', 'Want to read', shelves.want.length, icons.want),
+      chip('read', 'Read', 38, icons.read),
+      ...custom.map((c) => ({ ...chip(c.id, c.name, c.books.length, icons.folder), custom: true })),
     ];
     const shelf = custom.find((c) => c.id === seg);
     const list = shelf ? all.filter((b) => shelf.books.includes(b.t)) : shelves[seg];
@@ -77,6 +79,10 @@ class Logic extends DCLogic {
     const picked: string[] = st.picked ?? [];
     return {
       segs,
+      shelfName: segs.find((x) => x.id === seg)?.label,
+      menu: !!st.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false }),
       books,
       count: shelf ? `${n} book${n === 1 ? '' : 's'} on this shelf` : counts[seg],
       isCustom: !!shelf,
@@ -86,7 +92,7 @@ class Logic extends DCLogic {
         this.setState({ seg: 'reading' });
       },
       editShelf: () => this.setState({ sheet: true, editing: seg, draftName: shelf?.name, picked: shelf?.books ?? [] }),
-      openSheet: () => this.setState({ sheet: true, editing: null, draftName: '', picked: [] }),
+      openSheet: () => this.setState({ menu: false, sheet: true, editing: null, draftName: '', picked: [] }),
       closeSheet: () => this.setState({ sheet: false }),
       sheet: !!st.sheet,
       sheetTitle: st.editing ? 'Edit shelf' : 'New shelf',
@@ -148,66 +154,157 @@ export default function LibraryScreen() {
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
       <div style={{ height: 'calc(var(--sat) + 4px)', flex: 'none' }} />
       <TopBar heading="Library" />
-      <div
-        role="tablist"
-        aria-label="Shelves"
-        style={{ margin: '12px 0 0', padding: '0 20px', display: 'flex', gap: '8px', overflowX: 'auto', flex: 'none', scrollbarWidth: 'none' }}
-      >
-        {(v.segs ?? []).map((s: any) => (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={s.sel}
-            onClick={s.pick}
-            style={{
-              flex: 'none',
-              height: '38px',
-              padding: '0 16px',
-              borderRadius: '19px',
-              border: `1px solid ${s.border}`,
-              background: s.bg,
-              color: s.color,
-              fontFamily: 'inherit',
-              fontSize: '14px',
-              fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {s.custom && (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              </svg>
-            )}
-            {txt(s.label)}
-          </button>
-        ))}
+      {/* Shelf picker: the hamburger opens the list of shelves (folders). */}
+      <div style={{ margin: '8px 20px 0', display: 'flex', alignItems: 'center', gap: '10px', flex: 'none' }}>
         <button
           type="button"
-          onClick={v.openSheet}
+          onClick={v.openMenu}
+          aria-label="Choose shelf"
+          aria-expanded={v.menu}
           style={{
+            width: '44px',
+            height: '44px',
+            borderRadius: '14px',
+            border: '1px solid #E2D9CB',
+            background: '#FFFFFF',
+            color: '#1F1B2D',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
             flex: 'none',
-            height: '38px',
-            padding: '0 14px',
-            borderRadius: '19px',
-            border: '1px dashed #C24A1A',
+          }}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={v.openMenu}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            border: 0,
             background: 'transparent',
-            color: '#C24A1A',
+            padding: 0,
+            textAlign: 'left',
             fontFamily: 'inherit',
-            fontSize: '14px',
-            fontWeight: 700,
-            whiteSpace: 'nowrap',
+            color: '#1F1B2D',
             cursor: 'pointer',
           }}
         >
-          + New shelf
+          <span
+            style={{
+              display: 'block',
+              fontFamily: 'Fraunces, Georgia, serif',
+              fontSize: '22px',
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {txt(v.shelfName)}
+          </span>
         </button>
       </div>
-      <div style={{ flex: '1', overflow: 'auto', padding: '18px 20px 16px' }}>
+      {v.menu && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shelves"
+          onClick={v.closeMenu}
+          style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(31,27,45,0.45)', display: 'flex' }}
+        >
+          <nav
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '78%',
+              maxWidth: '320px',
+              height: '100%',
+              boxSizing: 'border-box',
+              padding: 'calc(var(--sat) + 20px) 14px calc(var(--sab) + 20px)',
+              background: '#FBF7F0',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '4px',
+              overflowY: 'auto',
+              boxShadow: '4px 0 24px rgba(31,27,45,0.18)',
+              animation: 'shelf-in .22s ease-out',
+            }}
+          >
+            <style>{'@keyframes shelf-in{from{transform:translateX(-100%)}to{transform:none}}'}</style>
+            <h2 style={{ margin: '0 6px 12px', fontFamily: 'Fraunces, Georgia, serif', fontSize: '24px', fontWeight: 600 }}>Shelves</h2>
+            {(v.segs ?? []).map((s: any) => (
+              <button
+                key={s.id}
+                type="button"
+                aria-current={s.sel === 'true' ? 'page' : undefined}
+                onClick={s.pick}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  height: '50px',
+                  padding: '0 12px',
+                  borderRadius: '14px',
+                  border: 0,
+                  background: s.sel === 'true' ? '#FCE7DA' : 'transparent',
+                  color: s.sel === 'true' ? '#C24A1A' : '#1F1B2D',
+                  fontFamily: 'inherit',
+                  fontSize: '16px',
+                  fontWeight: 700,
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                }}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={s.icon} />
+                </svg>
+                <span style={{ flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{txt(s.label)}</span>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: '#5E5868' }}>{s.n}</span>
+              </button>
+            ))}
+            <div style={{ height: '1px', background: '#ECE5DA', margin: '8px 6px' }} />
+            <button
+              type="button"
+              onClick={v.openSheet}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                height: '50px',
+                padding: '0 12px',
+                borderRadius: '14px',
+                border: 0,
+                background: 'transparent',
+                color: '#C24A1A',
+                fontFamily: 'inherit',
+                fontSize: '16px',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              New shelf
+            </button>
+          </nav>
+        </div>
+      )}
+      <div style={{ flex: '1', overflow: 'auto', padding: '6px 20px 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ flex: '1', fontSize: '13px', fontWeight: '700', color: '#5E5868' }}>{txt(v.count)}</div>
           {v.isCustom && (
@@ -222,9 +319,7 @@ export default function LibraryScreen() {
           )}
         </div>
         {v.empty && (
-          <div style={{ padding: '32px 8px', textAlign: 'center', color: '#5E5868', fontSize: '14px' }}>
-            This shelf is empty. Tap Edit to add books.
-          </div>
+          <div style={{ padding: '32px 8px', textAlign: 'center', color: '#5E5868', fontSize: '14px' }}>This shelf is empty. Tap Edit to add books.</div>
         )}
         <div style={{ marginTop: '12px', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: '14px', rowGap: '20px' }}>
           {(v.books ?? []).map((b: any, b_i: number) => (

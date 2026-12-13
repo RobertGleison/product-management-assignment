@@ -3,6 +3,7 @@ import { DCLogic, useDC, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
 import Cover from '../components/Cover';
 import TabBar from '../components/TabBar';
+import CompeteTabs from '../components/CompeteTabs';
 import TopBar from '../components/TopBar';
 
 // Converted from mockup/Clubs.dc.html
@@ -91,7 +92,8 @@ export default function ClubsScreen() {
     >
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
       <div style={{ height: 'calc(var(--sat) + 4px)', flex: 'none' }} />
-      <TopBar heading="Clubs" />
+      <TopBar heading="Groups" />
+      <CompeteTabs active="clubs" />
       <div style={{ flex: '1', padding: '16px 20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {(v.clubs ?? []).map((c: any, c_i: number) => (
           <Fragment key={c_i}>
@@ -172,7 +174,7 @@ export default function ClubsScreen() {
           Start or join a club
         </A>
       </div>
-      <TabBar active="clubs" />
+      <TabBar active="compete" />
     </div>
   );
 }

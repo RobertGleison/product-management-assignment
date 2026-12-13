@@ -1,3 +1,4 @@
+import ClubVoucher from '../components/ClubVoucher';
 import { Fragment } from 'react';
 import { DCLogic, useDC, s as txt } from '../dc/runtime';
 import { A } from '../dc/A';
@@ -114,9 +115,7 @@ export default function ClubDetailScreen() {
           </svg>
         </A>
         <div>
-          <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>
-            {txt(v.title)}
-          </h1>
+          <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>{txt(v.title)}</h1>
           <div style={{ fontSize: '13px', color: '#5E5868' }}>{txt(v.sub)}</div>
         </div>
       </div>
@@ -134,15 +133,14 @@ export default function ClubDetailScreen() {
       >
         <Cover {...v.book} w="80" />
         <div style={{ flex: '1' }}>
-          <div style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A3412' }}>
-            {txt(v.round)}
-          </div>
+          <div style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A3412' }}>{txt(v.round)}</div>
           <div style={{ marginTop: '4px', fontFamily: 'Fraunces, Georgia, serif', fontSize: '21px', fontWeight: '600', lineHeight: '1.2' }}>
             {txt(v.book?.t)}
           </div>
           <div style={{ marginTop: '4px', fontSize: '14px', color: '#5E5868' }}>{txt(v.chapters)}</div>
         </div>
       </div>
+      <ClubVoucher />
       <h2 style={{ margin: '24px 0 10px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
         Everyone's progress
       </h2>

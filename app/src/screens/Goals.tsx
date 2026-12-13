@@ -35,7 +35,7 @@ class Logic extends DCLogic {
   }
 }
 
-export default function GoalsScreen() {
+export default function GoalsScreen({ embedded = false }: { embedded?: boolean }) {
   const v: any = useDC(Logic);
   return (
     <div
@@ -50,41 +50,43 @@ export default function GoalsScreen() {
         flexDirection: 'column',
         overflowX: 'hidden',
         overflowY: 'auto',
-        padding: 'calc(var(--sat) + 8px) 20px 34px',
+        padding: embedded ? '4px 20px 18px' : 'calc(var(--sat) + 8px) 20px 34px',
       }}
     >
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
-      <div style={{ height: '56px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <A
-          href="Profile.dc.html"
-          aria-label="Back to profile"
-          style={{
-            width: '44px',
-            height: '44px',
-            marginLeft: '-10px',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#1F1B2D',
-          }}
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+      {!embedded && (
+        <div style={{ height: '56px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <A
+            href="Profile.dc.html"
+            aria-label="Back to profile"
+            style={{
+              width: '44px',
+              height: '44px',
+              marginLeft: '-10px',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#1F1B2D',
+            }}
           >
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
-        </A>
-        <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>Goals</h1>
-      </div>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </A>
+          <h1 style={{ margin: '0', fontFamily: 'Fraunces, Georgia, serif', fontSize: '26px', fontWeight: '600', letterSpacing: '-0.01em' }}>Goals</h1>
+        </div>
+      )}
       <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {(v.goals ?? []).map((g: any, g_i: number) => (
           <Fragment key={g_i}>
@@ -130,49 +132,51 @@ export default function GoalsScreen() {
           </Fragment>
         ))}
       </div>
-      <A
-        href="Languages.dc.html"
-        style={{
-          marginTop: '14px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          padding: '14px 16px',
-          borderRadius: '18px',
-          background: '#F1EADF',
-          color: '#1F1B2D',
-          textDecoration: 'none',
-        }}
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+      {!embedded && (
+        <A
+          href="Languages.dc.html"
+          style={{
+            marginTop: '14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            padding: '14px 16px',
+            borderRadius: '18px',
+            background: '#F1EADF',
+            color: '#1F1B2D',
+            textDecoration: 'none',
+          }}
         >
-          <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" />
-        </svg>
-        <span style={{ flex: '1', fontSize: '14px', fontWeight: '600' }}>Language goals live in the Languages tab</span>
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 6l6 6-6 6" />
-        </svg>
-      </A>
-      <div style={{ flex: '1' }} />
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" />
+          </svg>
+          <span style={{ flex: '1', fontSize: '14px', fontWeight: '600' }}>Language goals live in the Languages tab</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </A>
+      )}
+      <div style={{ flex: '1', minHeight: '16px' }} />
       <A
         href="NewGoal.dc.html"
         style={{

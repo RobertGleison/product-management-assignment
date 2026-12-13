@@ -5,6 +5,9 @@ import Cover from '../components/Cover';
 import Medal from '../components/Medal';
 import TabBar from '../components/TabBar';
 import TopBar from '../components/TopBar';
+import Segmented from '../components/Segmented';
+import GoalsScreen from './Goals';
+import BadgesScreen from './Badges';
 
 // Converted from mockup/Languages.dc.html
 class Logic extends DCLogic {
@@ -76,7 +79,6 @@ class Logic extends DCLogic {
     const tabs = [
       { id: 'goals', label: 'Goals' },
       { id: 'discover', label: 'Discover' },
-      { id: 'badges', label: 'Badges' },
     ].map((t) => {
       const on = t.id === st.view;
       return {
@@ -88,7 +90,16 @@ class Logic extends DCLogic {
         pick: () => this.setState({ view: t.id }),
       };
     });
+    const app = this.props.app;
     return {
+      hub: app.state.goalsView ?? 'reading',
+      hubs: (
+        [
+          { id: 'reading', label: 'Reading' },
+          { id: 'languages', label: 'Languages' },
+          { id: 'badges', label: 'Badges' },
+        ] as const
+      ).map((h) => ({ ...h, pick: () => app.set((s) => ({ ...s, goalsView: h.id })) })),
       langs,
       tabs,
       langName: cur.name,
@@ -120,239 +131,248 @@ export default function LanguagesScreen() {
     >
       <style>{'a{color:#C24A1A}a:hover{color:#9A3A14}'}</style>
       <div style={{ height: 'calc(var(--sat) + 4px)', flex: 'none' }} />
-      <TopBar heading="Languages" />
-      <div role="radiogroup" aria-label="Language" style={{ marginTop: '12px', padding: '0 20px', display: 'flex', gap: '8px' }}>
-        {(v.langs ?? []).map((l: any, l_i: number) => (
-          <Fragment key={l_i}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={l?.sel}
-              onClick={l?.pick}
-              style={{
-                flex: '1',
-                minWidth: '0',
-                padding: '10px 10px 10px',
-                borderRadius: '18px',
-                border: `2px solid ${txt(l?.ring)}`,
-                background: '#FFFFFF',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '6px',
-                fontFamily: 'inherit',
-                color: '#1F1B2D',
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-            >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                {truthy(l?.gb) && (
-                  <>
-                    <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style={{ borderRadius: '3px' }}>
-                      <rect width="30" height="20" fill="#1F3E8F" />
-                      <path d="M0 0L30 20M30 0L0 20" stroke="#FFFFFF" strokeWidth="4" />
-                      <path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" strokeWidth="1.4" />
-                      <rect x="12" width="6" height="20" fill="#FFFFFF" />
-                      <rect y="7" width="30" height="6" fill="#FFFFFF" />
-                      <rect x="13.3" width="3.4" height="20" fill="#C8102E" />
-                      <rect y="8.3" width="30" height="3.4" fill="#C8102E" />
-                    </svg>
-                  </>
-                )}
-                {truthy(l?.fr) && (
-                  <>
-                    <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true">
-                      <rect width="10" height="20" fill="#1F4BA5" />
-                      <rect x="10" width="10" height="20" fill="#FFFFFF" />
-                      <rect x="20" width="10" height="20" fill="#D7263D" />
-                      <rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="#E2D9CB" />
-                    </svg>
-                  </>
-                )}
-                {truthy(l?.es) && (
-                  <>
-                    <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true">
-                      <rect width="30" height="20" fill="#C8102E" />
-                      <rect y="5" width="30" height="10" fill="#F4C300" />
-                    </svg>
-                  </>
-                )}
-                <span style={{ fontWeight: '800', fontSize: '15px' }}>{txt(l?.name)}</span>
-              </span>
-              <span style={{ fontSize: '12px', color: '#5E5868', lineHeight: '1.3' }}>
-                {txt(l?.books)}
-                <br />
-                {txt(l?.mins)}
-              </span>
-            </button>
-          </Fragment>
-        ))}
-      </div>
-      <div
-        role="tablist"
-        aria-label="Language view"
-        style={{ margin: '16px 20px 0', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}
-      >
-        {(v.tabs ?? []).map((t: any, t_i: number) => (
-          <Fragment key={t_i}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={t?.sel}
-              onClick={t?.pick}
-              style={{
-                flex: '1',
-                height: '38px',
-                border: '0',
-                borderRadius: '11px',
-                background: t?.bg,
-                boxShadow: t?.shadow,
-                color: t?.color,
-                fontFamily: 'inherit',
-                fontSize: '15px',
-                fontWeight: '700',
-                cursor: 'pointer',
-              }}
-            >
-              {txt(t?.label)}
-            </button>
-          </Fragment>
-        ))}
-      </div>
-      <div style={{ flex: '1', padding: '16px 20px 0', display: 'flex', flexDirection: 'column', overflow: 'auto' }}>
-        {truthy(v.vGoals) && (
-          <>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {(v.goals ?? []).map((g: any, g_i: number) => (
-                <Fragment key={g_i}>
-                  <div style={{ padding: '16px', borderRadius: '20px', background: '#FFFFFF', border: '1px solid #ECE5DA' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'baseline' }}>
-                      <span style={{ fontWeight: '700', fontSize: '15px', lineHeight: '1.35' }}>{txt(g?.title)}</span>
-                      <span style={{ flex: 'none', fontSize: '13px', fontWeight: '800', color: '#5E5868' }}>{txt(g?.prog)}</span>
-                    </div>
-                    <div style={{ marginTop: '12px', height: '8px', borderRadius: '4px', background: '#F1EADF' }}>
-                      <div style={{ height: '8px', borderRadius: '4px', background: '#E8692F', width: `${txt(g?.pct)}%` }} />
-                    </div>
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-            <div style={{ flex: '1', minHeight: '16px' }} />
-            <A
-              href="LangGoal.dc.html"
-              style={{
-                marginBottom: '18px',
-                height: '56px',
-                borderRadius: '28px',
-                background: '#C24A1A',
-                color: '#FFFFFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                fontSize: '17px',
-                fontWeight: '700',
-                textDecoration: 'none',
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-              New language goal
-            </A>
-          </>
-        )}
-        {truthy(v.vDiscover) && (
-          <>
-            <p style={{ margin: '0 0 12px', fontSize: '14px', color: '#5E5868' }}>Picked for your {txt(v.langName)} level, easiest first</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '16px' }}>
-              {(v.discover ?? []).map((d: any, d_i: number) => (
-                <Fragment key={d_i}>
-                  <A
-                    href="BookDetail.dc.html"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '14px',
-                      padding: '12px',
-                      borderRadius: '18px',
-                      background: '#FFFFFF',
-                      border: '1px solid #ECE5DA',
-                      color: '#1F1B2D',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <Cover t={d?.t} a={d?.a} bg={d?.bg} fg={d?.fg} ac={d?.ac} m={d?.m} w="56" />
-                    <span style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <span
+      <TopBar heading="Goals" />
+      <Segmented items={v.hubs} active={v.hub} label="Goals" />
+      {v.hub === 'reading' && <GoalsScreen embedded />}
+      {v.hub === 'badges' && <BadgesScreen embedded />}
+      {v.hub === 'languages' && (
+        <>
+          <div role="radiogroup" aria-label="Language" style={{ marginTop: '16px', padding: '0 20px', display: 'flex', gap: '8px' }}>
+            {(v.langs ?? []).map((l: any, l_i: number) => (
+              <Fragment key={l_i}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={l?.sel}
+                  onClick={l?.pick}
+                  style={{
+                    flex: '1',
+                    minWidth: '0',
+                    padding: '10px 10px 10px',
+                    borderRadius: '18px',
+                    border: `2px solid ${txt(l?.ring)}`,
+                    background: '#FFFFFF',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    gap: '6px',
+                    fontFamily: 'inherit',
+                    color: '#1F1B2D',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {truthy(l?.gb) && (
+                      <>
+                        <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style={{ borderRadius: '3px' }}>
+                          <rect width="30" height="20" fill="#1F3E8F" />
+                          <path d="M0 0L30 20M30 0L0 20" stroke="#FFFFFF" strokeWidth="4" />
+                          <path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" strokeWidth="1.4" />
+                          <rect x="12" width="6" height="20" fill="#FFFFFF" />
+                          <rect y="7" width="30" height="6" fill="#FFFFFF" />
+                          <rect x="13.3" width="3.4" height="20" fill="#C8102E" />
+                          <rect y="8.3" width="30" height="3.4" fill="#C8102E" />
+                        </svg>
+                      </>
+                    )}
+                    {truthy(l?.fr) && (
+                      <>
+                        <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true">
+                          <rect width="10" height="20" fill="#1F4BA5" />
+                          <rect x="10" width="10" height="20" fill="#FFFFFF" />
+                          <rect x="20" width="10" height="20" fill="#D7263D" />
+                          <rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="#E2D9CB" />
+                        </svg>
+                      </>
+                    )}
+                    {truthy(l?.es) && (
+                      <>
+                        <svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true">
+                          <rect width="30" height="20" fill="#C8102E" />
+                          <rect y="5" width="30" height="10" fill="#F4C300" />
+                        </svg>
+                      </>
+                    )}
+                    <span style={{ fontWeight: '800', fontSize: '15px' }}>{txt(l?.name)}</span>
+                  </span>
+                  <span style={{ fontSize: '12px', color: '#5E5868', lineHeight: '1.3' }}>
+                    {txt(l?.books)}
+                    <br />
+                    {txt(l?.mins)}
+                  </span>
+                </button>
+              </Fragment>
+            ))}
+          </div>
+          <div
+            role="tablist"
+            aria-label="Language view"
+            style={{ margin: '16px 20px 0', padding: '4px', borderRadius: '14px', background: '#F1EADF', display: 'flex' }}
+          >
+            {(v.tabs ?? []).map((t: any, t_i: number) => (
+              <Fragment key={t_i}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={t?.sel}
+                  onClick={t?.pick}
+                  style={{
+                    flex: '1',
+                    height: '38px',
+                    border: '0',
+                    borderRadius: '11px',
+                    background: t?.bg,
+                    boxShadow: t?.shadow,
+                    color: t?.color,
+                    fontFamily: 'inherit',
+                    fontSize: '15px',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {txt(t?.label)}
+                </button>
+              </Fragment>
+            ))}
+          </div>
+          <div style={{ flex: '1', padding: '16px 20px 0', display: 'flex', flexDirection: 'column', overflow: 'auto' }}>
+            {truthy(v.vGoals) && (
+              <>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {(v.goals ?? []).map((g: any, g_i: number) => (
+                    <Fragment key={g_i}>
+                      <div style={{ padding: '16px', borderRadius: '20px', background: '#FFFFFF', border: '1px solid #ECE5DA' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'baseline' }}>
+                          <span style={{ fontWeight: '700', fontSize: '15px', lineHeight: '1.35' }}>{txt(g?.title)}</span>
+                          <span style={{ flex: 'none', fontSize: '13px', fontWeight: '800', color: '#5E5868' }}>{txt(g?.prog)}</span>
+                        </div>
+                        <div style={{ marginTop: '12px', height: '8px', borderRadius: '4px', background: '#F1EADF' }}>
+                          <div style={{ height: '8px', borderRadius: '4px', background: '#E8692F', width: `${txt(g?.pct)}%` }} />
+                        </div>
+                      </div>
+                    </Fragment>
+                  ))}
+                </div>
+                <div style={{ flex: '1', minHeight: '16px' }} />
+                <A
+                  href="LangGoal.dc.html"
+                  style={{
+                    marginBottom: '18px',
+                    height: '56px',
+                    borderRadius: '28px',
+                    background: '#C24A1A',
+                    color: '#FFFFFF',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    fontSize: '17px',
+                    fontWeight: '700',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  New language goal
+                </A>
+              </>
+            )}
+            {truthy(v.vDiscover) && (
+              <>
+                <p style={{ margin: '0 0 12px', fontSize: '14px', color: '#5E5868' }}>Picked for your {txt(v.langName)} level, easiest first</p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '16px' }}>
+                  {(v.discover ?? []).map((d: any, d_i: number) => (
+                    <Fragment key={d_i}>
+                      <A
+                        href="BookDetail.dc.html"
                         style={{
-                          alignSelf: 'flex-start',
-                          padding: '3px 8px',
-                          borderRadius: '999px',
-                          background: d?.lvBg,
-                          color: d?.lvInk,
-                          fontSize: '11px',
-                          fontWeight: '800',
-                          letterSpacing: '0.04em',
-                          textTransform: 'uppercase',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '14px',
+                          padding: '12px',
+                          borderRadius: '18px',
+                          background: '#FFFFFF',
+                          border: '1px solid #ECE5DA',
+                          color: '#1F1B2D',
+                          textDecoration: 'none',
                         }}
                       >
-                        {txt(d?.lv)}
-                      </span>
-                      <span style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '17px', fontWeight: '600' }}>{txt(d?.t)}</span>
-                      <span style={{ fontSize: '13px', color: '#5E5868' }}>{txt(d?.a)}</span>
-                    </span>
-                  </A>
-                </Fragment>
-              ))}
-            </div>
-          </>
-        )}
-        {truthy(v.vBadges) && (
-          <>
-            <h2 style={{ margin: '0 0 12px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
-              Earned
-            </h2>
-            <div style={{ display: 'flex', gap: '18px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '96px', textAlign: 'center' }}>
-                <Medal icon="globe" tier="bronze" tint="#DCE6F5" size="72" />
-                <span style={{ fontSize: '13px', fontWeight: '700' }}>Polyglot Starter</span>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '96px', textAlign: 'center' }}>
-                <Medal icon="book" tier="silver" tint="#E3ECFA" size="72" />
-                <span style={{ fontSize: '13px', fontWeight: '700' }}>Bonjour Reader</span>
-              </div>
-            </div>
-            <h2 style={{ margin: '24px 0 12px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
-              Next to unlock
-            </h2>
-            <div
-              style={{
-                padding: '16px',
-                borderRadius: '20px',
-                background: '#FFFFFF',
-                border: '1px solid #ECE5DA',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '14px',
-              }}
-            >
-              <Medal icon="globe" tier="none" locked="true" size="60" />
-              <div style={{ flex: '1' }}>
-                <div style={{ fontWeight: '700', fontSize: '15px' }}>Bilingual Bookworm</div>
-                <div style={{ fontSize: '13px', color: '#5E5868' }}>Finish a book in two languages</div>
-                <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ flex: '1', height: '6px', borderRadius: '3px', background: '#F1EADF' }}>
-                    <span style={{ display: 'block', width: '50%', height: '6px', borderRadius: '3px', background: '#B9A6E8' }} />
-                  </span>
-                  <span style={{ fontSize: '12px', fontWeight: '800', color: '#5E5868' }}>1 / 2</span>
+                        <Cover t={d?.t} a={d?.a} bg={d?.bg} fg={d?.fg} ac={d?.ac} m={d?.m} w="56" />
+                        <span style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <span
+                            style={{
+                              alignSelf: 'flex-start',
+                              padding: '3px 8px',
+                              borderRadius: '999px',
+                              background: d?.lvBg,
+                              color: d?.lvInk,
+                              fontSize: '11px',
+                              fontWeight: '800',
+                              letterSpacing: '0.04em',
+                              textTransform: 'uppercase',
+                            }}
+                          >
+                            {txt(d?.lv)}
+                          </span>
+                          <span style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '17px', fontWeight: '600' }}>{txt(d?.t)}</span>
+                          <span style={{ fontSize: '13px', color: '#5E5868' }}>{txt(d?.a)}</span>
+                        </span>
+                      </A>
+                    </Fragment>
+                  ))}
                 </div>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+              </>
+            )}
+            {truthy(v.vBadges) && (
+              <>
+                <h2 style={{ margin: '0 0 12px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}>
+                  Earned
+                </h2>
+                <div style={{ display: 'flex', gap: '18px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '96px', textAlign: 'center' }}>
+                    <Medal icon="globe" tier="bronze" tint="#DCE6F5" size="72" />
+                    <span style={{ fontSize: '13px', fontWeight: '700' }}>Polyglot Starter</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '96px', textAlign: 'center' }}>
+                    <Medal icon="book" tier="silver" tint="#E3ECFA" size="72" />
+                    <span style={{ fontSize: '13px', fontWeight: '700' }}>Bonjour Reader</span>
+                  </div>
+                </div>
+                <h2
+                  style={{ margin: '24px 0 12px', fontSize: '13px', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5E5868' }}
+                >
+                  Next to unlock
+                </h2>
+                <div
+                  style={{
+                    padding: '16px',
+                    borderRadius: '20px',
+                    background: '#FFFFFF',
+                    border: '1px solid #ECE5DA',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '14px',
+                  }}
+                >
+                  <Medal icon="globe" tier="none" locked="true" size="60" />
+                  <div style={{ flex: '1' }}>
+                    <div style={{ fontWeight: '700', fontSize: '15px' }}>Bilingual Bookworm</div>
+                    <div style={{ fontSize: '13px', color: '#5E5868' }}>Finish a book in two languages</div>
+                    <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ flex: '1', height: '6px', borderRadius: '3px', background: '#F1EADF' }}>
+                        <span style={{ display: 'block', width: '50%', height: '6px', borderRadius: '3px', background: '#B9A6E8' }} />
+                      </span>
+                      <span style={{ fontSize: '12px', fontWeight: '800', color: '#5E5868' }}>1 / 2</span>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </>
+      )}
       <TabBar active="languages" />
     </div>
   );
