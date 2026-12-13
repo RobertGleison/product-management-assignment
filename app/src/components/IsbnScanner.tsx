@@ -48,7 +48,16 @@ export default function IsbnScanner({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close scanner"
-          style={{ width: '44px', height: '44px', borderRadius: '50%', border: '0', background: 'rgba(255,255,255,0.14)', color: '#FFFFFF', fontSize: '22px', cursor: 'pointer' }}
+          style={{
+            width: '44px',
+            height: '44px',
+            borderRadius: '50%',
+            border: '0',
+            background: 'rgba(255,255,255,0.14)',
+            color: '#FFFFFF',
+            fontSize: '22px',
+            cursor: 'pointer',
+          }}
         >
           ×
         </button>
@@ -76,7 +85,15 @@ export default function IsbnScanner({ onClose }: { onClose: () => void }) {
           </div>
           {!found && (
             <span
-              style={{ position: 'absolute', left: '6%', right: '6%', height: '2px', background: '#FF5A2A', boxShadow: '0 0 12px #FF5A2A', animation: 'isbnScan 1.8s ease-in-out infinite' }}
+              style={{
+                position: 'absolute',
+                left: '6%',
+                right: '6%',
+                height: '2px',
+                background: '#FF5A2A',
+                boxShadow: '0 0 12px #FF5A2A',
+                animation: 'isbnScan 1.8s ease-in-out infinite',
+              }}
             />
           )}
         </div>
@@ -86,7 +103,18 @@ export default function IsbnScanner({ onClose }: { onClose: () => void }) {
       </div>
 
       {found && (
-        <div style={{ margin: '0 16px', padding: '14px', borderRadius: '20px', background: '#FBF7F0', color: '#1F1B2D', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div
+          style={{
+            margin: '0 16px',
+            padding: '14px',
+            borderRadius: '20px',
+            background: '#FBF7F0',
+            color: '#1F1B2D',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '12px',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <Cover t={FOUND.t} a={FOUND.a} bg={FOUND.bg} fg={FOUND.fg} ac={FOUND.ac} m={FOUND.m} w="60" />
             <span style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: '3px' }}>
@@ -99,13 +127,36 @@ export default function IsbnScanner({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => setFound(false)}
-              style={{ flex: '1', height: '48px', borderRadius: '24px', border: '1.5px solid #1F1B2D', background: '#FFFFFF', color: '#1F1B2D', fontFamily: 'inherit', fontSize: '15px', fontWeight: '700', cursor: 'pointer' }}
+              style={{
+                flex: '1',
+                height: '48px',
+                borderRadius: '24px',
+                border: '1.5px solid #1F1B2D',
+                background: '#FFFFFF',
+                color: '#1F1B2D',
+                fontFamily: 'inherit',
+                fontSize: '15px',
+                fontWeight: '700',
+                cursor: 'pointer',
+              }}
             >
               Scan again
             </button>
             <A
               href="BookDetail.dc.html"
-              style={{ flex: '1', height: '48px', borderRadius: '24px', background: '#C24A1A', color: '#FFFFFF', fontSize: '15px', fontWeight: '700', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              style={{
+                flex: '1',
+                height: '48px',
+                borderRadius: '24px',
+                background: '#C24A1A',
+                color: '#FFFFFF',
+                fontSize: '15px',
+                fontWeight: '700',
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
               View book
             </A>
